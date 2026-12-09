@@ -1,0 +1,25 @@
+:root {
+  --bg: #f7f7f5;
+  --fg: #16181d;
+  --muted: #5c6270;
+  --surface: #ffffff;
+  --border: #e1e1dc;
+  --accent: #2f6f4e;
+  --accent-fg: #ffffff;
+  --radius: 0.75rem;
+  --font-stack:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+[data-variant='baseline'] {
+  --bg: #f6f4ef;
+  --fg: #1a1917;
+  --muted: #5f5b52;
+  --surface: #fffdf8;
+  --border: #e4dfd4;
+  --accent: #2f6f4e;
+  --accent-fg: #ffffff;
+  --radius: 0.75rem;
+  --font-stack:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
