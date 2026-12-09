@@ -5,7 +5,7 @@ choosing one. It is a static SPA (no SSR), ready for GitHub Pages.
 
 - `/` — gallery of design variants.
 - `/preview/<slug>` — a single variant rendered full-page.
-- Content is placeholder for now; the final content model will be defined later.
+- Portfolio data is typed in `src/content/types.ts` and filled in `src/content/index.ts`.
 
 ## Stack
 
@@ -48,12 +48,19 @@ src/
 ├─ components/
 │  ├─ dev/              # DevToolbar (locale, variant, gallery)
 │  └─ ui/               # Container, SkipLink, PageFallback
-├─ content/             # placeholder content model + id/en data
+├─ assets/              # placeholder images imported by content
+├─ content/             # types.ts (model) + index.ts (one bilingual portfolio)
 ├─ designs/
 │  ├─ registry.ts       # single source of truth for variants
-│  └─ baseline/         # reference variant (hero, projects, footer)
-├─ i18n/                # locales, dictionaries, provider, resolution
-├─ lib/cn.ts            # clsx + tailwind-merge
+│  └─ baseline/         # reference variant (hero, specializations, experience,
+│                       # projects, education, footer)
+├─ i18n/                # locales, dictionaries, provider, localize.ts
+├─ lib/
+│  ├─ cn.ts             # clsx + tailwind-merge
+│  ├─ skills.ts         # skill/category id-to-label lookups
+│  ├─ format-period.ts  # locale-aware date-range labels
+│  ├─ format-place.ts   # "city, country" label
+│  └─ links.ts          # new-tab props only for http(s) links
 ├─ styles/              # tailwind entry + design tokens
 ├─ test/setup.ts
 └─ main.tsx
@@ -62,6 +69,18 @@ src/
 Design tokens live in `src/styles/tokens.css` (`:root` neutral set plus `[data-variant='baseline']` overrides) and
 are exposed to Tailwind utilities through `@theme inline` in `src/styles/index.css`, e.g. `--color-bg: var(--bg)`
 gives `bg-bg`, `text-fg`, `border-border`, `bg-accent`, `text-accent-fg`, `rounded-base`.
+
+## Content model
+
+All portfolio data lives in a single `portfolio` object in `src/content/index.ts`; `src/content/types.ts`
+is the source of truth for the shape. Prose is stored as `LocalizedText` (`{ id, en }`); proper nouns and
+brand names stay single strings. Images are imported from `src/assets` so Vite handles hashing and the
+GitHub Pages base path.
+
+At runtime, `LocaleProvider` runs `localizeContent(portfolio, locale)` from `src/i18n/localize.ts`, so
+`useLocale().content` already exposes plain strings for the active language. Variants read that resolved
+object and must not import `@/content` directly. Tech and project categories are referenced by
+`skillIds`/`categoryIds`, never free-form strings.
 
 ## Adding a design variant
 

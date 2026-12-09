@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
-import { contentByLocale } from '@/content'
+import { portfolio } from '@/content'
 
+import { localizeContent } from './localize'
 import { LocaleContext, type LocaleContextValue } from './locale-context'
 import { persistLocale, resolveInitialLocale } from './locale-storage'
 import { dictionaries, type UiStringKey } from './dictionaries'
@@ -25,7 +26,7 @@ export const LocaleProvider = ({ children }: LocaleProviderProps) => {
       locale,
       setLocale,
       t: (key: UiStringKey) => dictionaries[locale][key],
-      content: contentByLocale[locale],
+      content: localizeContent(portfolio, locale),
     }),
     [locale],
   )

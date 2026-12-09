@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 
+import { portfolio } from '@/content'
 import { LocaleProvider } from '@/i18n/LocaleProvider'
 
 import { PreviewPage } from './PreviewPage'
@@ -26,10 +27,14 @@ describe('PreviewPage', () => {
     expect(screen.getByRole('link', { name: /kembali ke galeri/i })).toHaveAttribute('href', '/')
   })
 
-  it('renders the baseline variant from placeholder content', async () => {
+  it('renders the baseline variant from the content model', async () => {
     renderPreview('/preview/baseline')
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Nama Anda' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: portfolio.hero.headline.id }),
+    ).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getAllByRole('heading', { level: 2 }).length).toBeGreaterThan(0)
+    expect(screen.getByText(portfolio.profile.name)).toBeInTheDocument()
   })
 })

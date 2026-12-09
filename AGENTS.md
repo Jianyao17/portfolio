@@ -33,24 +33,27 @@ npm run test:watch
 
 ## 3. Repository map
 
-| Path                                | Responsibility                                                         |
-| ----------------------------------- | ---------------------------------------------------------------------- |
-| `src/main.tsx`                      | DOM entry; mounts `<App />` in StrictMode.                             |
-| `src/app/App.tsx`                   | Provider shell around `RouterProvider`.                                |
-| `src/app/providers.tsx`             | Composes app-wide providers (locale).                                  |
-| `src/app/router.tsx`                | `createBrowserRouter` + base-path normalisation.                       |
-| `src/app/routes/`                   | Page components (gallery, preview, not-found) and lazy route wrappers. |
-| `src/components/dev/DevToolbar.tsx` | Dev-only locale/variant/gallery controls.                              |
-| `src/components/ui/`                | Tiny shared primitives (`Container`, `SkipLink`, `PageFallback`).      |
-| `src/content/`                      | Placeholder content model and per-locale content objects.              |
-| `src/designs/registry.ts`           | Single source of truth for variants (lazy components).                 |
-| `src/designs/baseline/`             | Reference variant composed of section components.                      |
-| `src/i18n/`                         | Locales, UI dictionaries, locale provider/hook, storage resolution.    |
-| `src/lib/cn.ts`                     | `clsx` + `tailwind-merge` class helper.                                |
-| `src/styles/`                       | Tailwind entry (`index.css`) and design tokens (`tokens.css`).         |
-| `src/test/setup.ts`                 | jest-dom, cleanup, jsdom polyfills.                                    |
-| `scripts/postbuild.mjs`             | Copies `dist/index.html` to `dist/404.html`.                           |
-| `.github/workflows/deploy.yml`      | GitHub Pages build + deploy.                                           |
+| Path                                | Responsibility                                                                     |
+| ----------------------------------- | ---------------------------------------------------------------------------------- |
+| `src/main.tsx`                      | DOM entry; mounts `<App />` in StrictMode.                                         |
+| `src/app/App.tsx`                   | Provider shell around `RouterProvider`.                                            |
+| `src/app/providers.tsx`             | Composes app-wide providers (locale).                                              |
+| `src/app/router.tsx`                | `createBrowserRouter` + base-path normalisation.                                   |
+| `src/app/routes/`                   | Page components (gallery, preview, not-found) and lazy route wrappers.             |
+| `src/components/dev/DevToolbar.tsx` | Dev-only locale/variant/gallery controls.                                          |
+| `src/components/ui/`                | Tiny shared primitives (`Container`, `SkipLink`, `PageFallback`).                  |
+| `src/assets/`                       | Placeholder images imported by content (profile, projects, experience, education). |
+| `src/content/`                      | `types.ts` (content model) + `index.ts` (one bilingual `portfolio` object).        |
+| `src/designs/registry.ts`           | Single source of truth for variants (lazy components).                             |
+| `src/designs/baseline/`             | Reference variant composed of section components.                                  |
+| `src/i18n/`                         | Locales, dictionaries, provider/hook, storage, and `localize.ts`.                  |
+| `src/lib/cn.ts`                     | `clsx` + `tailwind-merge` class helper.                                            |
+| `src/lib/skills.ts`                 | Id-to-label lookups for skills and project categories.                             |
+| `src/lib/format-period.ts`          | Locale-aware `YYYY-MM` range formatting ("Agu 2025 – Sekarang").                   |
+| `src/styles/`                       | Tailwind entry (`index.css`) and design tokens (`tokens.css`).                     |
+| `src/test/setup.ts`                 | jest-dom, cleanup, jsdom polyfills.                                                |
+| `scripts/postbuild.mjs`             | Copies `dist/index.html` to `dist/404.html`.                                       |
+| `.github/workflows/deploy.yml`      | GitHub Pages build + deploy.                                                       |
 
 ## 4. React best practices
 
@@ -92,6 +95,23 @@ npm run test:watch
 - Read content through `useLocale().content`; never hardcode portfolio data in a variant.
 - Locale resolution order: `?lang=` → `localStorage` → default. Keep `<html lang>` in sync.
 - Use `t('key')` for UI strings; keys are typed, so a missing key is a compile error.
+
+### Content model rules
+
+- All portfolio data lives in one `portfolio` object in `src/content/index.ts`; `src/content/types.ts` is
+  the source of truth for the model.
+- Prose is `LocalizedText` (`{ id, en }`); proper nouns and brand names stay single strings.
+- IDs are stable, ASCII kebab-case, and never translated or reused.
+- Tech and categories are referenced by `skillIds` / `categoryIds` into the catalogs — never free-form
+  tech strings.
+- Images are imported from `src/assets` (`import cover from '@/assets/...'`), never string paths, so Vite
+  applies hashing and the GitHub Pages base path.
+- Variants read `useLocale().content`, which is already resolved to strings via `localize.ts`. Variants must
+  never import `@/content` directly.
+- `content.sections` owns section order and visibility; variants render in that order unless they deliberately
+  reorder. Project type filters are OR inside the facet and only offer categories that are in use.
+- The integrity test in `src/content/content.test.ts` must stay green: unique ids, valid references, used
+  categories, complete images, and valid dates.
 
 ## 8. Accessibility and motion
 
