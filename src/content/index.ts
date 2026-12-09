@@ -1,4 +1,5 @@
 import avatarImage from '@/assets/profile/avatar.svg'
+import heroIllustration from '@/assets/hero/illustration.svg'
 import internshipDemo from '@/assets/experience/internship-frontend/demo.svg'
 import hackathonAward from '@/assets/experience/hackathon-2025/award.svg'
 import hackathonDemo from '@/assets/experience/hackathon-2025/demo.svg'
@@ -57,7 +58,6 @@ export const portfolio: PortfolioContent = {
   },
 
   hero: {
-    eyebrow: { id: 'Portofolio 2026', en: 'Portfolio 2026' },
     headline: {
       id: 'Membangun antarmuka web yang cepat, aksesibel, dan menyenangkan dipakai.',
       en: 'Building web interfaces that are fast, accessible, and a joy to use.',
@@ -66,23 +66,25 @@ export const portfolio: PortfolioContent = {
       id: 'Saya pengembang frontend yang suka mengubah kebutuhan rumit menjadi antarmuka sederhana. Sehari-hari saya menyeimbangkan detail visual dengan performa dan aksesibilitas.',
       en: 'I am a frontend developer who enjoys turning complicated requirements into simple interfaces. Day to day I balance visual detail with performance and accessibility.',
     },
-    primaryCta: { label: { id: 'Lihat karya', en: 'View work' }, href: '#projects' },
-    secondaryCta: {
-      label: { id: 'Hubungi saya', en: 'Get in touch' },
-      href: 'mailto:halo@contoh.com',
+    illustration: {
+      src: heroIllustration,
+      alt: { id: '', en: '' },
+      width: 720,
+      height: 560,
+      decorative: true,
     },
   },
 
   skills: [
-    { id: 'react', name: 'React', categoryId: 'frontend' },
-    { id: 'typescript', name: 'TypeScript', categoryId: 'frontend' },
-    { id: 'tailwind-css', name: 'Tailwind CSS', categoryId: 'frontend' },
-    { id: 'nextjs', name: 'Next.js', categoryId: 'frontend' },
-    { id: 'nodejs', name: 'Node.js', categoryId: 'backend' },
-    { id: 'postgresql', name: 'PostgreSQL', categoryId: 'backend' },
-    { id: 'figma', name: 'Figma', categoryId: 'design' },
-    { id: 'git', name: 'Git', categoryId: 'tooling' },
-    { id: 'vitest', name: 'Vitest', categoryId: 'tooling' },
+    { id: 'react', name: 'React', categoryId: 'frontend', iconKey: 'react' },
+    { id: 'typescript', name: 'TypeScript', categoryId: 'frontend', iconKey: 'typescript' },
+    { id: 'tailwind-css', name: 'Tailwind CSS', categoryId: 'frontend', iconKey: 'tailwind-css' },
+    { id: 'nextjs', name: 'Next.js', categoryId: 'frontend', iconKey: 'nextjs' },
+    { id: 'nodejs', name: 'Node.js', categoryId: 'backend', iconKey: 'nodejs' },
+    { id: 'postgresql', name: 'PostgreSQL', categoryId: 'backend', iconKey: 'postgresql' },
+    { id: 'figma', name: 'Figma', categoryId: 'design', iconKey: 'figma' },
+    { id: 'git', name: 'Git', categoryId: 'tooling', iconKey: 'git' },
+    { id: 'vitest', name: 'Vitest', categoryId: 'tooling', iconKey: 'vitest' },
   ],
 
   skillCategories: [
@@ -100,6 +102,7 @@ export const portfolio: PortfolioContent = {
         id: 'Membangun antarmuka yang aksesibel, responsif, dan mudah dirawat dengan React dan TypeScript.',
         en: 'Building accessible, responsive, and maintainable interfaces with React and TypeScript.',
       },
+      iconKey: 'code',
       skillIds: ['react', 'typescript', 'tailwind-css'],
     },
     {
@@ -109,6 +112,7 @@ export const portfolio: PortfolioContent = {
         id: 'Menghubungkan antarmuka ke API dan basis data agar fitur benar-benar sampai ke pengguna akhir.',
         en: 'Connecting interfaces to APIs and databases so features actually reach the end user.',
       },
+      iconKey: 'layers',
       skillIds: ['nextjs', 'nodejs', 'postgresql'],
     },
   ],

@@ -1,12 +1,13 @@
 import { useState } from 'react'
 
 import { Container } from '@/components/ui/Container'
+import { SkillIcon } from '@/components/ui/icons/SkillIcon'
 import type { ProjectCategoryId } from '@/content/types'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'
 import { cn } from '@/lib/cn'
 import { externalLinkProps } from '@/lib/links'
-import { getCategoryLabels, getSkillNames } from '@/lib/skills'
+import { getCategoryLabels, getSkills } from '@/lib/skills'
 
 type ProjectsProps = {
   readonly projects: LocalizedPortfolioContent['projects']
@@ -117,12 +118,16 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
                       ))}
                     </ul>
                     <ul className="mt-2 flex flex-wrap gap-2">
-                      {getSkillNames(skills, project.skillIds).map((name) => (
+                      {getSkills(skills, project.skillIds).map((skill) => (
                         <li
-                          key={name}
-                          className="rounded-full bg-bg px-2 py-0.5 text-xs text-muted"
+                          key={skill.id}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-bg px-2 py-0.5 text-xs text-muted"
                         >
-                          {name}
+                          <SkillIcon
+                            icon={skill.iconKey}
+                            className="h-3.5 w-3.5 shrink-0 text-muted"
+                          />
+                          {skill.name}
                         </li>
                       ))}
                     </ul>

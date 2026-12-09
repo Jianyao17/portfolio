@@ -47,7 +47,7 @@ src/
 ├─ app/                 # shell: providers, router, routes/
 ├─ components/
 │  ├─ dev/              # DevToolbar (locale, variant, gallery)
-│  └─ ui/               # Container, SkipLink, PageFallback
+│  └─ ui/               # Container, SkipLink, PageFallback, ExpandableCard, icons
 ├─ assets/              # placeholder images imported by content
 ├─ content/             # types.ts (model) + index.ts (one bilingual portfolio)
 ├─ designs/

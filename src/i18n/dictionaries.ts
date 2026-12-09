@@ -54,6 +54,9 @@ const id = {
   'social.email': 'Email',
   'social.website': 'Website',
   'social.link': 'Link',
+  'hero.socialsLabel': 'Tautan sosial',
+  'ui.showDetails': 'Lihat detail',
+  'ui.hideDetails': 'Sembunyikan detail',
   'baseline.footerNote': 'Dibangun sebagai pratinjau desain.',
 } as const
 
@@ -112,6 +115,9 @@ const en: Record<UiStringKey, string> = {
   'social.email': 'Email',
   'social.website': 'Website',
   'social.link': 'Link',
+  'hero.socialsLabel': 'Social links',
+  'ui.showDetails': 'Show details',
+  'ui.hideDetails': 'Hide details',
   'baseline.footerNote': 'Built as a design preview.',
 }
 

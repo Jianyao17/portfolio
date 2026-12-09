@@ -1,14 +1,14 @@
 import type { ProjectCategory, ProjectCategoryId, Skill, SkillId } from '@/content/types'
 import type { Resolved } from '@/i18n/localize'
 
-/** Display names for `skillIds`, in request order, skipping unknown ids. */
-export const getSkillNames = (
+/** Skill records for `skillIds`, in request order, skipping unknown ids. */
+export const getSkills = (
   skills: readonly Skill[],
   skillIds: readonly SkillId[],
-): readonly string[] =>
+): readonly Skill[] =>
   skillIds.flatMap((id) => {
     const skill = skills.find((item) => item.id === id)
-    return skill ? [skill.name] : []
+    return skill ? [skill] : []
   })
 
 /** Localized labels for `categoryIds`, in request order, skipping unknown ids. */

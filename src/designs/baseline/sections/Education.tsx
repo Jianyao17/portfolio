@@ -1,4 +1,5 @@
 import { Container } from '@/components/ui/Container'
+import { ExpandableCard } from '@/components/ui/ExpandableCard'
 import type { UiStringKey } from '@/i18n/dictionaries'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'
@@ -28,18 +29,11 @@ export const Education = ({ education }: EducationProps) => {
         <ul className="mt-8 space-y-6">
           {education.map((entry) => (
             <li key={entry.id}>
-              <article className="rounded-base border border-border bg-surface p-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-base font-semibold text-fg">{entry.title}</h3>
-                  {entry.status ? (
-                    <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted">
-                      {t(STATUS_LABEL_KEYS[entry.status])}
-                    </span>
-                  ) : null}
-                </div>
-
-                <p className="mt-1 text-sm text-muted">
-                  {entry.institution.href ? (
+              <ExpandableCard
+                title={entry.title}
+                badge={entry.status ? t(STATUS_LABEL_KEYS[entry.status]) : undefined}
+                subtitle={
+                  entry.institution.href ? (
                     <a
                       href={entry.institution.href}
                       {...externalLinkProps(entry.institution.href)}
@@ -49,20 +43,17 @@ export const Education = ({ education }: EducationProps) => {
                     </a>
                   ) : (
                     entry.institution.name
-                  )}
-                  {' · '}
-                  {formatPeriod(entry.period, locale, t('experience.present'))}
-                </p>
+                  )
+                }
+                meta={formatPeriod(entry.period, locale, t('experience.present'))}
+                preview={entry.description}
+              >
                 {entry.location ? (
-                  <p className="mt-1 text-xs text-muted">{formatPlace(entry.location)}</p>
-                ) : null}
-
-                {entry.description ? (
-                  <p className="mt-3 text-sm text-muted">{entry.description}</p>
+                  <p className="text-xs text-muted">{formatPlace(entry.location)}</p>
                 ) : null}
 
                 {entry.degree ? (
-                  <p className="mt-2 text-sm text-fg">
+                  <p className="text-sm text-fg">
                     {entry.degree.level} · {entry.degree.field}
                     {entry.degree.gpa
                       ? ` · ${t('education.gpa')} ${entry.degree.gpa.value}/${entry.degree.gpa.scale}`
@@ -71,7 +62,7 @@ export const Education = ({ education }: EducationProps) => {
                 ) : null}
 
                 {entry.highlights && entry.highlights.length > 0 ? (
-                  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
                     {entry.highlights.map((highlight) => (
                       <li key={highlight}>{highlight}</li>
                     ))}
@@ -79,7 +70,7 @@ export const Education = ({ education }: EducationProps) => {
                 ) : null}
 
                 {entry.credential?.url ? (
-                  <p className="mt-3">
+                  <p>
                     <a
                       href={entry.credential.url}
                       {...externalLinkProps(entry.credential.url)}
@@ -91,7 +82,7 @@ export const Education = ({ education }: EducationProps) => {
                 ) : null}
 
                 {entry.media && entry.media.length > 0 ? (
-                  <ul className="mt-4 flex flex-wrap gap-3">
+                  <ul className="flex flex-wrap gap-3">
                     {entry.media.map((media) => (
                       <li key={media.src}>
                         <img
@@ -106,7 +97,7 @@ export const Education = ({ education }: EducationProps) => {
                     ))}
                   </ul>
                 ) : null}
-              </article>
+              </ExpandableCard>
             </li>
           ))}
         </ul>

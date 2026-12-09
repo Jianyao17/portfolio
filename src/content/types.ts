@@ -96,16 +96,27 @@ export type SocialLink = {
 }
 
 export type Hero = {
-  readonly eyebrow?: LocalizedText
   readonly headline: LocalizedText
   readonly intro: LocalizedText
-  readonly primaryCta?: LinkItem
-  readonly secondaryCta?: LinkItem
+  readonly illustration?: ImageAsset
 }
 
 // ---- skills & specializations ----
 
 export type SkillId = string
+
+export type SkillIconKey =
+  | 'react'
+  | 'typescript'
+  | 'tailwind-css'
+  | 'nextjs'
+  | 'nodejs'
+  | 'postgresql'
+  | 'figma'
+  | 'git'
+  | 'vitest'
+  | 'code'
+  | 'layers'
 
 export type SkillCategoryId =
   'frontend' | 'backend' | 'mobile' | 'design' | 'data' | 'tooling' | 'soft'
@@ -121,15 +132,14 @@ export type Skill = {
   /** Display text: 'React', 'Node.js', 'Figma'. */
   readonly name: string
   readonly categoryId: SkillCategoryId
-  /** Optional, mapped to an icon in the UI. */
-  readonly iconKey?: string
+  readonly iconKey: SkillIconKey
 }
 
 export type Specialization = {
   readonly id: string
   readonly title: LocalizedText
   readonly description: LocalizedText
-  readonly iconKey?: string
+  readonly iconKey: SkillIconKey
   readonly skillIds: readonly SkillId[]
 }
 

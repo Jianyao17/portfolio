@@ -1,7 +1,11 @@
 import { motion, useReducedMotion } from 'motion/react'
 
 import { Container } from '@/components/ui/Container'
+import { SocialIcon } from '@/components/ui/icons/SocialIcon'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
+import { useLocale } from '@/i18n/useLocale'
+import { externalLinkProps } from '@/lib/links'
+import { SOCIAL_LABEL_KEYS } from '@/lib/socials'
 
 type HeroProps = {
   readonly profile: LocalizedPortfolioContent['profile']
@@ -9,10 +13,8 @@ type HeroProps = {
 }
 
 export const Hero = ({ profile, hero }: HeroProps) => {
+  const { t } = useLocale()
   const reduceMotion = useReducedMotion()
-  const location = profile.location.country
-    ? `${profile.location.city}, ${profile.location.country}`
-    : profile.location.city
 
   return (
     <header className="border-b border-border">
@@ -22,45 +24,38 @@ export const Hero = ({ profile, hero }: HeroProps) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.4, ease: 'easeOut' }}
         >
-          {hero.eyebrow ? (
-            <p className="text-xs font-medium tracking-[0.25em] text-muted uppercase">
-              {hero.eyebrow}
-            </p>
-          ) : null}
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
-            {hero.headline}
-          </h1>
-          <p className="mt-3 text-lg text-accent">{profile.role}</p>
-          <p className="mt-6 max-w-xl text-base text-muted">{hero.intro}</p>
-          <p className="mt-2 text-sm text-muted">{location}</p>
-
-          {profile.avatar ? (
-            <img
-              src={profile.avatar.src}
-              alt={profile.avatar.alt}
-              width={profile.avatar.width}
-              height={profile.avatar.height}
-              className="mt-8 h-24 w-24 rounded-full border border-border object-cover"
-            />
-          ) : null}
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            {hero.primaryCta ? (
-              <a
-                href={hero.primaryCta.href}
-                className="inline-flex items-center rounded-base bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
-              >
-                {hero.primaryCta.label}
-              </a>
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+            {hero.illustration ? (
+              <img
+                src={hero.illustration.src}
+                alt={hero.illustration.alt}
+                width={hero.illustration.width}
+                height={hero.illustration.height}
+                className="order-first mx-auto h-auto w-full max-w-xs sm:max-w-sm lg:order-2 lg:max-w-none"
+              />
             ) : null}
-            {hero.secondaryCta ? (
-              <a
-                href={hero.secondaryCta.href}
-                className="inline-flex items-center rounded-base border border-border px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-surface"
-              >
-                {hero.secondaryCta.label}
-              </a>
-            ) : null}
+
+            <div>
+              <h1 className="text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+                {hero.headline}
+              </h1>
+              <p className="mt-6 max-w-xl text-base text-muted">{hero.intro}</p>
+
+              <ul aria-label={t('hero.socialsLabel')} className="mt-8 flex flex-wrap gap-3">
+                {profile.socials.map((social) => (
+                  <li key={social.id}>
+                    <a
+                      href={social.href}
+                      {...externalLinkProps(social.href)}
+                      aria-label={t(SOCIAL_LABEL_KEYS[social.iconKey])}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-base border border-border text-muted transition-colors hover:border-fg hover:text-fg"
+                    >
+                      <SocialIcon icon={social.iconKey} className="h-5 w-5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </motion.div>
       </Container>

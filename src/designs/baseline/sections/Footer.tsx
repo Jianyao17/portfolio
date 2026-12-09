@@ -1,22 +1,8 @@
 import { Container } from '@/components/ui/Container'
-import type { IconKey } from '@/content/types'
-import type { UiStringKey } from '@/i18n/dictionaries'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'
 import { externalLinkProps } from '@/lib/links'
-
-const SOCIAL_LABEL_KEYS: Record<IconKey, UiStringKey> = {
-  linkedin: 'social.linkedin',
-  github: 'social.github',
-  instagram: 'social.instagram',
-  x: 'social.x',
-  dribbble: 'social.dribbble',
-  behance: 'social.behance',
-  youtube: 'social.youtube',
-  email: 'social.email',
-  website: 'social.website',
-  link: 'social.link',
-}
+import { SOCIAL_LABEL_KEYS } from '@/lib/socials'
 
 type FooterProps = {
   readonly profile: LocalizedPortfolioContent['profile']

@@ -1,4 +1,5 @@
 import { Container } from '@/components/ui/Container'
+import { ExpandableCard } from '@/components/ui/ExpandableCard'
 import type { ExperienceKind } from '@/content/types'
 import type { UiStringKey } from '@/i18n/dictionaries'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
@@ -33,40 +34,34 @@ export const Experience = ({ experiences }: ExperienceProps) => {
         <ol className="mt-8 space-y-6">
           {experiences.map((entry) => (
             <li key={entry.id}>
-              <article className="rounded-base border border-border bg-surface p-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-base font-semibold text-fg">{entry.title}</h3>
-                  <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted">
-                    {t(KIND_LABEL_KEYS[entry.kind])}
-                  </span>
-                </div>
-
-                <p className="mt-1 text-sm text-muted">
-                  {entry.organization.href ? (
-                    <a
-                      href={entry.organization.href}
-                      {...externalLinkProps(entry.organization.href)}
-                      className="underline-offset-4 hover:text-fg hover:underline"
-                    >
-                      {entry.organization.name}
-                    </a>
-                  ) : (
-                    entry.organization.name
-                  )}
-                  {entry.role ? ` · ${entry.role}` : null}
-                </p>
-
-                <p className="mt-1 text-xs text-muted">
-                  {formatPeriod(entry.period, locale, t('experience.present'))}
-                </p>
+              <ExpandableCard
+                title={entry.title}
+                badge={t(KIND_LABEL_KEYS[entry.kind])}
+                subtitle={
+                  <>
+                    {entry.organization.href ? (
+                      <a
+                        href={entry.organization.href}
+                        {...externalLinkProps(entry.organization.href)}
+                        className="underline-offset-4 hover:text-fg hover:underline"
+                      >
+                        {entry.organization.name}
+                      </a>
+                    ) : (
+                      entry.organization.name
+                    )}
+                    {entry.role ? ` · ${entry.role}` : null}
+                  </>
+                }
+                meta={formatPeriod(entry.period, locale, t('experience.present'))}
+                preview={entry.summary}
+              >
                 {entry.location ? (
-                  <p className="mt-1 text-xs text-muted">{formatPlace(entry.location)}</p>
+                  <p className="text-xs text-muted">{formatPlace(entry.location)}</p>
                 ) : null}
 
-                <p className="mt-3 text-sm text-muted">{entry.summary}</p>
-
                 {entry.highlights && entry.highlights.length > 0 ? (
-                  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-muted">
                     {entry.highlights.map((highlight) => (
                       <li key={highlight}>{highlight}</li>
                     ))}
@@ -74,14 +69,14 @@ export const Experience = ({ experiences }: ExperienceProps) => {
                 ) : null}
 
                 {entry.award ? (
-                  <p className="mt-3 text-sm text-fg">
+                  <p className="text-sm text-fg">
                     {entry.award.label}
                     {entry.award.scope ? ` (${entry.award.scope})` : null}
                   </p>
                 ) : null}
 
                 {entry.media && entry.media.length > 0 ? (
-                  <ul className="mt-4 flex flex-wrap gap-3">
+                  <ul className="flex flex-wrap gap-3">
                     {entry.media.map((media) => (
                       <li key={media.src}>
                         <img
@@ -98,7 +93,7 @@ export const Experience = ({ experiences }: ExperienceProps) => {
                 ) : null}
 
                 {entry.links && entry.links.length > 0 ? (
-                  <ul className="mt-4 flex flex-wrap gap-4">
+                  <ul className="flex flex-wrap gap-4">
                     {entry.links.map((link) => (
                       <li key={link.href}>
                         <a
@@ -112,7 +107,7 @@ export const Experience = ({ experiences }: ExperienceProps) => {
                     ))}
                   </ul>
                 ) : null}
-              </article>
+              </ExpandableCard>
             </li>
           ))}
         </ol>
