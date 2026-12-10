@@ -17,6 +17,19 @@
   --em-haze: rgb(242 242 239 / 0.045);
   --em-grain-opacity: 0.05;
   --em-grain-blend: screen;
+
+  /* skill icons: muted brand hues that stay readable on the dark paper */
+  --skill-react: #6fb6d4;
+  --skill-typescript: #7f9fe0;
+  --skill-tailwind-css: #6cc0a6;
+  --skill-nextjs: #b9c2cf;
+  --skill-nodejs: #7fbd8b;
+  --skill-postgresql: #7fa8c2;
+  --skill-figma: #d79ab4;
+  --skill-git: #d9976e;
+  --skill-vitest: #dcc27b;
+  --skill-code: #bcd68d;
+  --skill-layers: #bfc299;
 }
 
 [data-theme='light'] [data-variant='editorial-minimal'] {
@@ -31,10 +44,69 @@
 
   --em-grid-line: rgb(20 22 19 / 0.055);
   --em-dust: rgb(20 22 19 / 0.45);
-  --em-spot: rgb(76 107 0 / 0.035);
+  --em-spot: rgb(90 78 48 / 0.09);
   --em-haze: rgb(110 100 75 / 0.03);
   --em-grain-opacity: 0.035;
   --em-grain-blend: multiply;
+
+  /* skill icons: deeper brand hues, all at least 4.5:1 on the paper */
+  --skill-react: #14657f;
+  --skill-typescript: #2f55b0;
+  --skill-tailwind-css: #1c6b55;
+  --skill-nextjs: #3f4650;
+  --skill-nodejs: #2f6b37;
+  --skill-postgresql: #31627c;
+  --skill-figma: #9a3d62;
+  --skill-git: #a0451c;
+  --skill-vitest: #86681a;
+  --skill-code: #54661a;
+  --skill-layers: #6a6230;
+}
+
+/* ---- skill icon colours: one muted hue per catalog key ---- */
+
+[data-variant='editorial-minimal'] [data-skill='react'] {
+  color: var(--skill-react);
+}
+
+[data-variant='editorial-minimal'] [data-skill='typescript'] {
+  color: var(--skill-typescript);
+}
+
+[data-variant='editorial-minimal'] [data-skill='tailwind-css'] {
+  color: var(--skill-tailwind-css);
+}
+
+[data-variant='editorial-minimal'] [data-skill='nextjs'] {
+  color: var(--skill-nextjs);
+}
+
+[data-variant='editorial-minimal'] [data-skill='nodejs'] {
+  color: var(--skill-nodejs);
+}
+
+[data-variant='editorial-minimal'] [data-skill='postgresql'] {
+  color: var(--skill-postgresql);
+}
+
+[data-variant='editorial-minimal'] [data-skill='figma'] {
+  color: var(--skill-figma);
+}
+
+[data-variant='editorial-minimal'] [data-skill='git'] {
+  color: var(--skill-git);
+}
+
+[data-variant='editorial-minimal'] [data-skill='vitest'] {
+  color: var(--skill-vitest);
+}
+
+[data-variant='editorial-minimal'] [data-skill='code'] {
+  color: var(--skill-code);
+}
+
+[data-variant='editorial-minimal'] [data-skill='layers'] {
+  color: var(--skill-layers);
 }
 
 [data-variant='editorial-minimal'] .em-ground {
@@ -59,6 +131,10 @@
   border-radius: 9999px;
   background: radial-gradient(circle, var(--em-spot) 0%, transparent 68%);
   will-change: transform;
+}
+
+[data-theme='light'] [data-variant='editorial-minimal'] .em-spotlight {
+  mix-blend-mode: multiply;
 }
 
 [data-variant='editorial-minimal'] .em-grain {

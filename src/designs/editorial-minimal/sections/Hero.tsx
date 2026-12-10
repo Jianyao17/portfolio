@@ -30,7 +30,7 @@ export const Hero = ({ profile, hero }: HeroProps) => {
 
   return (
     <header className="relative flex min-h-dvh flex-col">
-      <Container className="flex w-full max-w-6xl flex-1 flex-col justify-between py-10 sm:py-14">
+      <Container className="flex w-full flex-1 flex-col justify-between py-10 sm:py-14">
         <motion.div
           {...entrance(0)}
           className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.18em] text-muted uppercase"

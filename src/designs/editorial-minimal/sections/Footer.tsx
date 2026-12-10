@@ -14,7 +14,7 @@ export const Footer = ({ profile }: FooterProps) => {
 
   return (
     <footer className="mt-auto border-t border-border">
-      <Container className="flex max-w-6xl flex-col gap-8 py-12 sm:flex-row sm:items-end sm:justify-between">
+      <Container className="flex flex-col gap-8 py-12 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm font-medium text-fg">{profile.name}</p>
           <p className="mt-1 font-mono text-[11px] tracking-[0.16em] text-muted uppercase">

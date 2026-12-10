@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import { Container } from '@/components/ui/Container'
-import { SkillIcon } from '@/components/icons/SkillIcon'
+import { SkillBadge } from '@/components/ui/SkillBadge'
 import type { ProjectCategoryId } from '@/content/types'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'
@@ -45,7 +45,7 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="py-20 sm:py-28">
-      <Container className="max-w-6xl">
+      <Container>
         <SectionHeading id="projects-title" index="03" title={t('projects.title')} />
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted">{t('projects.intro')}</p>
 
@@ -95,7 +95,18 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
           <ol className="mt-10 divide-y divide-border border-t border-b border-border">
             {visibleProjects.map((project, index) => (
               <li key={project.id}>
-                <article className="group grid gap-6 py-10 md:grid-cols-[minmax(0,1fr)_19rem] md:items-start md:gap-12">
+                <article className="group -mx-4 grid cursor-pointer gap-4 rounded-base px-4 py-6 transition-[background-color,backdrop-filter] duration-300 ease-out hover:bg-surface hover:backdrop-blur-sm sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-start sm:gap-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8">
+                  <div className="aspect-[16/9] overflow-hidden rounded-base border border-border bg-surface sm:aspect-[4/3]">
+                    <img
+                      src={project.cover.src}
+                      alt={project.cover.alt}
+                      width={project.cover.width}
+                      height={project.cover.height}
+                      loading="lazy"
+                      className="h-full w-full object-cover grayscale transition-[filter,scale] duration-200 ease-out group-hover:grayscale-0 motion-safe:group-hover:scale-[1.02]"
+                    />
+                  </div>
+
                   <div>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.16em] text-muted uppercase">
                       <span className="text-accent">{String(index + 1).padStart(2, '0')}</span>
@@ -105,71 +116,58 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
                       <span>{getCategoryLabels(categories, project.categoryIds).join(' · ')}</span>
                     </div>
 
-                    <h3 className="mt-3 text-2xl font-medium tracking-tight text-fg transition-colors duration-200 ease-out group-hover:text-accent sm:text-3xl">
+                    <h3 className="mt-3 text-xl font-medium tracking-tight text-fg transition-colors duration-200 ease-out group-hover:text-accent sm:text-2xl">
                       {project.title}
                     </h3>
-                    {project.tagline ? (
-                      <p className="mt-1 text-sm text-muted">{project.tagline}</p>
-                    ) : null}
-                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+
+                    <p className="mt-2 line-clamp-2 max-w-2xl text-sm leading-relaxed text-muted">
                       {project.description}
                     </p>
 
-                    <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
-                      {getSkills(skills, project.skillIds).map((skill) => (
-                        <li
-                          key={skill.id}
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-muted uppercase"
-                        >
-                          <SkillIcon
-                            icon={skill.iconKey}
-                            className="h-3.5 w-3.5 shrink-0 text-muted"
-                          />
-                          {skill.name}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {project.links && project.links.length > 0 ? (
-                      <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-                        {project.links.map((link) => (
-                          <li key={link.href}>
-                            <a
-                              href={link.href}
-                              {...externalLinkProps(link.href)}
-                              className="inline-flex min-h-11 items-center gap-1.5 text-sm text-fg underline decoration-border underline-offset-4 transition-colors duration-200 ease-out hover:text-accent hover:decoration-accent"
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                      <ul className="flex flex-wrap gap-x-4 gap-y-2">
+                        {getSkills(skills, project.skillIds).map((skill) => (
+                          <li key={skill.id}>
+                            <SkillBadge
+                              icon={skill.iconKey}
+                              className="rounded-none px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] uppercase"
                             >
-                              {link.label}
-                              <svg
-                                viewBox="0 0 16 16"
-                                aria-hidden="true"
-                                focusable="false"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth={1.5}
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5"
-                              >
-                                <path d="M5 11 11 5" />
-                                <path d="M5.5 5H11v5.5" />
-                              </svg>
-                            </a>
+                              {skill.name}
+                            </SkillBadge>
                           </li>
                         ))}
                       </ul>
-                    ) : null}
-                  </div>
 
-                  <div className="overflow-hidden rounded-base border border-border bg-surface">
-                    <img
-                      src={project.cover.src}
-                      alt={project.cover.alt}
-                      width={project.cover.width}
-                      height={project.cover.height}
-                      loading="lazy"
-                      className="aspect-[8/5] w-full object-cover grayscale transition-[filter] duration-200 ease-out group-hover:grayscale-0"
-                    />
+                      {project.links && project.links.length > 0 ? (
+                        <ul className="flex flex-wrap gap-x-6 gap-y-1">
+                          {project.links.map((link) => (
+                            <li key={link.href}>
+                              <a
+                                href={link.href}
+                                {...externalLinkProps(link.href)}
+                                className="inline-flex min-h-11 items-center gap-1.5 text-sm text-fg underline decoration-border underline-offset-4 transition-colors duration-200 ease-out hover:text-accent hover:decoration-accent"
+                              >
+                                {link.label}
+                                <svg
+                                  viewBox="0 0 16 16"
+                                  aria-hidden="true"
+                                  focusable="false"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth={1.5}
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  className="h-3.5 w-3.5 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5"
+                                >
+                                  <path d="M5 11 11 5" />
+                                  <path d="M5.5 5H11v5.5" />
+                                </svg>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </div>
                   </div>
                 </article>
               </li>

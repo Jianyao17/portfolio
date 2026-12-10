@@ -16,7 +16,7 @@ export const RowToggle = ({ expanded, controls, onToggle }: RowToggleProps) => {
       aria-expanded={expanded}
       aria-controls={controls}
       onClick={onToggle}
-      className="mt-4 inline-flex min-h-11 items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-muted uppercase transition-colors duration-200 ease-out hover:text-accent"
+      className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-muted uppercase transition-colors duration-200 ease-out group-hover:text-accent after:absolute after:inset-0 after:content-[''] hover:text-accent"
     >
       {expanded ? t('ui.hideDetails') : t('ui.showDetails')}
       <svg

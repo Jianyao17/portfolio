@@ -26,19 +26,33 @@ type ExperienceRowProps = {
   readonly entry: LocalizedPortfolioContent['experiences'][number]
 }
 
+const isInteractiveTarget = (target: EventTarget | null): boolean =>
+  target instanceof Element && target.closest('a, button') !== null
+
 const ExperienceRow = ({ entry }: ExperienceRowProps) => {
   const { t, locale } = useLocale()
   const [expanded, setExpanded] = useState(false)
   const contentId = useId()
 
   return (
-    <li className="py-8">
-      <article>
+    <li>
+      <article
+        className="group relative -mx-4 cursor-pointer rounded-base px-4 py-8 transition-[background-color,backdrop-filter] duration-300 ease-out hover:bg-surface hover:backdrop-blur-sm [&_a]:relative [&_a]:z-10"
+        onClick={(event) => {
+          if (isInteractiveTarget(event.target)) {
+            return
+          }
+
+          setExpanded((value) => !value)
+        }}
+      >
         <div>
           <p className="font-mono text-[11px] tracking-[0.18em] text-muted uppercase">
             {t(KIND_LABEL_KEYS[entry.kind])}
           </p>
-          <h3 className="mt-2 text-xl font-medium tracking-tight text-fg">{entry.title}</h3>
+          <h3 className="mt-2 text-xl font-medium tracking-tight text-fg transition-colors duration-200 ease-out group-hover:text-accent">
+            {entry.title}
+          </h3>
 
           <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <p className="text-sm text-muted">
@@ -154,7 +168,7 @@ export const Experience = ({ experiences }: ExperienceProps) => {
 
   return (
     <section id="experience" aria-labelledby="experience-title" className="py-20 sm:py-28">
-      <Container className="max-w-6xl">
+      <Container>
         <SectionHeading id="experience-title" index="02" title={t('experience.title')} />
 
         <ol className="divide-y divide-border border-b border-border">

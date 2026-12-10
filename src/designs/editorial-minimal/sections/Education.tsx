@@ -21,14 +21,26 @@ type EducationRowProps = {
   readonly entry: LocalizedPortfolioContent['education'][number]
 }
 
+const isInteractiveTarget = (target: EventTarget | null): boolean =>
+  target instanceof Element && target.closest('a, button') !== null
+
 const EducationRow = ({ entry }: EducationRowProps) => {
   const { t, locale } = useLocale()
   const [expanded, setExpanded] = useState(false)
   const contentId = useId()
 
   return (
-    <li className="py-8">
-      <article>
+    <li>
+      <article
+        className="group relative -mx-4 cursor-pointer rounded-base px-4 py-8 transition-[background-color,backdrop-filter] duration-300 ease-out hover:bg-surface hover:backdrop-blur-sm [&_a]:relative [&_a]:z-10"
+        onClick={(event) => {
+          if (isInteractiveTarget(event.target)) {
+            return
+          }
+
+          setExpanded((value) => !value)
+        }}
+      >
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8">
           <div>
             {entry.status ? (
@@ -38,7 +50,9 @@ const EducationRow = ({ entry }: EducationRowProps) => {
               </p>
             ) : null}
 
-            <h3 className="mt-2 text-xl font-medium tracking-tight text-fg">{entry.title}</h3>
+            <h3 className="mt-2 text-xl font-medium tracking-tight text-fg transition-colors duration-200 ease-out group-hover:text-accent">
+              {entry.title}
+            </h3>
             <p className="mt-1 text-sm text-muted">
               {entry.institution.href ? (
                 <a
@@ -161,7 +175,7 @@ export const Education = ({ education }: EducationProps) => {
 
   return (
     <section id="education" aria-labelledby="education-title" className="py-20 sm:py-28">
-      <Container className="max-w-6xl">
+      <Container>
         <SectionHeading id="education-title" index="04" title={t('education.title')} />
 
         <ol className="divide-y divide-border border-b border-border">

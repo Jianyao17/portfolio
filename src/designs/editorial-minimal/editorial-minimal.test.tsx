@@ -80,6 +80,34 @@ describe('EditorialMinimalDesign structure', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Jadwal Kelas' })).toBeInTheDocument()
   })
 
+  it('expands an experience row from its body while its links stay usable', () => {
+    renderDesign()
+
+    const region = screen.getByRole('region', { name: copy['experience.title'] })
+    const [toggle] = within(region).getAllByRole('button', { name: copy['ui.showDetails'] })
+
+    if (!toggle) {
+      throw new Error('expected a details toggle in the experience section')
+    }
+
+    const row = toggle.closest('article')
+
+    if (row === null) {
+      throw new Error('expected the details toggle to live inside the row article')
+    }
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+
+    fireEvent.click(row)
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(toggle).toHaveTextContent(copy['ui.hideDetails'])
+
+    fireEvent.click(within(row).getByRole('link', { name: 'Lihat demo' }))
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  })
+
   it('starts light under a light system preference and toggles to dark', () => {
     renderDesign()
 

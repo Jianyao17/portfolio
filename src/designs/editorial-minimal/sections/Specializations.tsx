@@ -1,5 +1,5 @@
 import { Container } from '@/components/ui/Container'
-import { SkillIcon } from '@/components/icons/SkillIcon'
+import { SkillBadge } from '@/components/ui/SkillBadge'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'
 import { getSkills } from '@/lib/skills'
@@ -20,13 +20,17 @@ export const Specializations = ({ specializations, skills }: SpecializationsProp
       aria-labelledby="specializations-title"
       className="py-20 sm:py-28"
     >
-      <Container className="max-w-6xl">
+      <Container>
         <SectionHeading id="specializations-title" index="01" title={t('specializations.title')} />
 
         <ol className="divide-y divide-border border-b border-border">
           {specializations.map((item, index) => (
             <li key={item.id}>
-              <article className="group grid gap-4 py-8 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8">
+              <a
+                href="#projects"
+                aria-label={item.title}
+                className="group grid gap-4 py-8 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
+              >
                 <span className="font-mono text-[11px] tracking-[0.2em] text-muted transition-colors duration-200 ease-out group-hover:text-accent">
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -42,19 +46,17 @@ export const Specializations = ({ specializations, skills }: SpecializationsProp
 
                 <ul className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
                   {getSkills(skills, item.skillIds).map((skill) => (
-                    <li
-                      key={skill.id}
-                      className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-muted uppercase"
-                    >
-                      <SkillIcon
+                    <li key={skill.id}>
+                      <SkillBadge
                         icon={skill.iconKey}
-                        className="h-3.5 w-3.5 shrink-0 text-accent"
-                      />
-                      {skill.name}
+                        className="rounded-none px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] uppercase"
+                      >
+                        {skill.name}
+                      </SkillBadge>
                     </li>
                   ))}
                 </ul>
-              </article>
+              </a>
             </li>
           ))}
         </ol>
