@@ -9,6 +9,15 @@
   --radius: 0.75rem;
   --font-stack:
     ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Document scrollbar, themed by the app-wide light/dark mode. */
+  --scrollbar-thumb: #c9c7c0;
+  --scrollbar-track: #ecece7;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --scrollbar-thumb: #3b4258;
+  --scrollbar-track: #141a2a;
 }
 
 [data-variant='baseline'] {

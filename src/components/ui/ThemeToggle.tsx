@@ -50,7 +50,7 @@ export const ThemeToggle = ({ className }: ThemeToggleProps) => {
       aria-label={t('theme.toggle')}
       aria-pressed={isDark}
       className={cn(
-        'inline-flex h-11 w-11 items-center justify-center rounded-base border border-border text-muted transition-colors duration-200 hover:border-accent hover:text-accent',
+        'inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-base border border-border text-muted transition-colors duration-200 hover:border-accent hover:text-accent',
         className,
       )}
     >
