@@ -2,13 +2,11 @@ import { motion, useReducedMotion } from 'motion/react'
 
 import keyVisual from '@/assets/starlit-witch/key-visual.jpg'
 import { Container } from '@/components/ui/Container'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { SocialIcon } from '@/components/icons/SocialIcon'
+import { LocaleText } from '@/designs/starlit-witch/components/LocaleText'
+import { SocialLinks } from '@/designs/starlit-witch/components/SocialLinks'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'
 import { formatPlace } from '@/lib/format-place'
-import { externalLinkProps } from '@/lib/links'
-import { SOCIAL_LABEL_KEYS } from '@/lib/socials'
 
 type HeroProps = {
   readonly profile: LocalizedPortfolioContent['profile']
@@ -47,10 +45,10 @@ export const Hero = ({ profile, hero }: HeroProps) => {
           >
             <p className="sw-text-gold-ink flex items-center gap-2.5 text-xs font-medium tracking-[0.28em] uppercase">
               <span aria-hidden="true" className="sw-bg-gold h-1.5 w-1.5 rotate-45" />
-              {formatPlace(profile.location)}
+              <LocaleText text={formatPlace(profile.location)} />
             </p>
             <h1 className="mt-5 max-w-[19ch] font-serif text-4xl leading-[1.06] font-semibold tracking-tight text-fg sm:text-5xl lg:text-6xl">
-              {hero.headline}
+              <LocaleText text={hero.headline} />
             </h1>
           </motion.div>
 
@@ -60,7 +58,7 @@ export const Hero = ({ profile, hero }: HeroProps) => {
             transition={{ duration, ease: 'easeOut', delay: reduceMotion ? 0 : 0.08 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-muted"
           >
-            {hero.intro}
+            <LocaleText text={hero.intro} />
           </motion.p>
 
           <motion.div
@@ -69,22 +67,12 @@ export const Hero = ({ profile, hero }: HeroProps) => {
             transition={{ duration, ease: 'easeOut', delay: reduceMotion ? 0 : 0.12 }}
             className="mt-8 flex items-center gap-3"
           >
-            <ul aria-label={t('hero.socialsLabel')} className="flex flex-wrap gap-2">
-              {profile.socials.map((social) => (
-                <li key={social.id}>
-                  <a
-                    href={social.href}
-                    {...externalLinkProps(social.href)}
-                    aria-label={t(SOCIAL_LABEL_KEYS[social.iconKey])}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/60 text-muted transition-colors duration-200 hover:border-accent hover:text-accent"
-                  >
-                    <SocialIcon icon={social.iconKey} className="h-5 w-5" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <span aria-hidden="true" className="h-7 w-px bg-border" />
-            <ThemeToggle className="rounded-full bg-surface/70" />
+            <SocialLinks
+              socials={profile.socials}
+              variant="icon"
+              ariaLabel={t('hero.socialsLabel')}
+              className="flex flex-wrap gap-2"
+            />
           </motion.div>
         </div>
 

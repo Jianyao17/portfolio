@@ -1,5 +1,10 @@
+import { motion, useReducedMotion, type Variants } from 'motion/react'
+
 import { Container } from '@/components/ui/Container'
-import { ExpandableDetails } from '@/designs/starlit-witch/components/ExpandableDetails'
+import { EntryDetails } from '@/designs/starlit-witch/components/EntryDetails'
+import { LocaleText } from '@/designs/starlit-witch/components/LocaleText'
+import { OrganizationMark } from '@/designs/starlit-witch/components/OrganizationMark'
+import { Reveal } from '@/designs/starlit-witch/components/Reveal'
 import { SectionHeading } from '@/designs/starlit-witch/components/SectionHeading'
 import type { ExperienceKind } from '@/content/types'
 import type { UiStringKey } from '@/i18n/dictionaries'
@@ -22,108 +27,130 @@ type ExperienceProps = {
   readonly experiences: LocalizedPortfolioContent['experiences']
 }
 
+const LIST_VARIANTS: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } },
+}
+
+const ITEM_VARIANTS: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
+}
+
 export const Experience = ({ experiences }: ExperienceProps) => {
   const { t, locale } = useLocale()
+  const reduceMotion = useReducedMotion()
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="py-16 sm:py-24">
+    <section
+      id="experience"
+      aria-labelledby="experience-title"
+      className="scroll-mt-24 py-16 sm:py-24"
+    >
       <Container>
-        <SectionHeading id="experience-title" index="03" title={t('experience.title')} />
+        <Reveal>
+          <SectionHeading id="experience-title" index="03" title={t('experience.title')} />
+        </Reveal>
 
-        <ol className="relative mt-10 space-y-8 before:absolute before:top-3 before:bottom-3 before:left-[7px] before:w-px before:bg-border">
-          {experiences.map((entry) => (
-            <li key={entry.id} className="relative pl-8">
-              <span
-                aria-hidden="true"
-                className="sw-bg-gold absolute top-7 left-[1px] h-3.5 w-3.5 rotate-45 rounded-[2px] ring-4 ring-bg"
-              />
-              <article className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum relative cursor-pointer rounded-[1.25rem] border border-border bg-surface/60 p-5 backdrop-blur-md sm:p-6 [&_a]:relative [&_a]:z-10">
-                <span aria-hidden="true" className="sw-card-sheen" />
-                <div className="flex items-start justify-between gap-4 sm:gap-6">
-                  <div className="min-w-0">
-                    <p className="sw-text-gold-ink text-[0.7rem] font-medium tracking-[0.2em] uppercase">
-                      {t(KIND_LABEL_KEYS[entry.kind])}
+        <div className="relative mt-10">
+          <motion.span
+            aria-hidden="true"
+            className="absolute top-3 bottom-3 left-[7px] w-px origin-top bg-border"
+            initial={reduceMotion ? false : { scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: reduceMotion ? 0 : 0.8, ease: 'easeOut' }}
+          />
+
+          <motion.ol
+            className="relative space-y-8"
+            variants={LIST_VARIANTS}
+            initial={reduceMotion ? false : 'hidden'}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+          >
+            {experiences.map((entry) => (
+              <motion.li
+                key={entry.id}
+                className="relative pl-8"
+                variants={reduceMotion ? undefined : ITEM_VARIANTS}
+              >
+                <span
+                  aria-hidden="true"
+                  className="sw-bg-gold absolute top-7 left-[1px] h-3.5 w-3.5 rotate-45 rounded-[2px] ring-4 ring-bg"
+                />
+                <article className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum relative cursor-pointer rounded-[1.25rem] border border-border bg-surface/60 p-5 backdrop-blur-md sm:p-6 [&_a]:relative [&_a]:z-10">
+                  <span aria-hidden="true" className="sw-card-sheen" />
+                  <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-6">
+                    <p className="sw-text-gold-ink text-[0.7rem] font-medium tracking-[0.2em] uppercase sm:col-start-1 sm:row-start-1">
+                      <LocaleText text={t(KIND_LABEL_KEYS[entry.kind])} />
                     </p>
-                    <h3 className="mt-1 font-serif text-lg leading-tight font-semibold text-fg sm:text-xl">
-                      {entry.title}
-                    </h3>
-                    <p className="mt-0.5 text-sm text-muted">
-                      {entry.organization.href ? (
-                        <a
-                          href={entry.organization.href}
-                          {...externalLinkProps(entry.organization.href)}
-                          className="transition-colors duration-200 hover:text-fg hover:underline hover:underline-offset-4"
-                        >
-                          {entry.organization.name}
-                        </a>
-                      ) : (
-                        entry.organization.name
-                      )}
-                      {entry.role ? <span> · {entry.role}</span> : null}
-                    </p>
-                  </div>
 
-                  <div className="shrink-0 text-right text-xs tracking-wide text-muted">
-                    <p>{formatPeriod(entry.period, locale, t('experience.present'))}</p>
-                    {entry.location ? <p className="mt-1">{formatPlace(entry.location)}</p> : null}
-                  </div>
-                </div>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:col-span-2 sm:row-start-2">
+                      <h3 className="font-serif text-lg leading-tight font-semibold text-fg sm:text-xl">
+                        <LocaleText text={entry.title} />
+                      </h3>
+                      {entry.award ? (
+                        <span className="sw-border-gold sw-text-gold-ink inline-flex shrink-0 rounded-full border px-2 py-0.5 text-[0.7rem] font-medium tracking-wide">
+                          <LocaleText
+                            text={`${entry.award.label}${entry.award.scope ? ` (${entry.award.scope})` : ''}`}
+                          />
+                        </span>
+                      ) : null}
+                    </div>
 
-                <div className="mt-2">
-                  <ExpandableDetails summary={entry.summary}>
-                    {entry.highlights && entry.highlights.length > 0 ? (
-                      <ul className="list-disc space-y-1 pl-5 text-sm text-muted marker:text-accent">
-                        {entry.highlights.map((highlight) => (
-                          <li key={highlight}>{highlight}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-
-                    {entry.award ? (
-                      <p className="sw-border-gold sw-text-gold-ink inline-flex rounded-full border px-3 py-1 text-sm">
-                        {entry.award.label}
-                        {entry.award.scope ? ` (${entry.award.scope})` : null}
+                    <div className="flex items-center gap-2 sm:col-span-2 sm:row-start-3">
+                      <OrganizationMark organization={entry.organization} />
+                      <p className="text-sm text-muted">
+                        {entry.organization.href ? (
+                          <a
+                            href={entry.organization.href}
+                            {...externalLinkProps(entry.organization.href)}
+                            className="transition-colors duration-200 hover:text-fg hover:underline hover:underline-offset-4"
+                          >
+                            {entry.organization.name}
+                          </a>
+                        ) : (
+                          entry.organization.name
+                        )}
+                        {entry.role ? (
+                          <span>
+                            {' · '}
+                            <LocaleText text={entry.role} />
+                          </span>
+                        ) : null}
                       </p>
-                    ) : null}
+                    </div>
 
-                    {entry.media && entry.media.length > 0 ? (
-                      <ul className="flex flex-wrap gap-3">
-                        {entry.media.map((media) => (
-                          <li key={media.src}>
-                            <img
-                              src={media.src}
-                              alt={media.alt}
-                              width={media.width}
-                              height={media.height}
-                              loading="lazy"
-                              className="h-24 w-auto rounded-base border border-border object-cover"
-                            />
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
+                    <div className="flex flex-wrap items-center gap-x-2 text-xs tracking-wide text-muted sm:col-start-2 sm:row-start-1 sm:justify-self-end sm:text-right">
+                      <p>
+                        <LocaleText
+                          text={formatPeriod(entry.period, locale, t('experience.present'), {
+                            long: true,
+                          })}
+                        />
+                      </p>
+                      {entry.location ? (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <p>{formatPlace(entry.location)}</p>
+                        </>
+                      ) : null}
+                    </div>
+                  </div>
 
-                    {entry.links && entry.links.length > 0 ? (
-                      <ul className="flex flex-wrap gap-4">
-                        {entry.links.map((link) => (
-                          <li key={link.href}>
-                            <a
-                              href={link.href}
-                              {...externalLinkProps(link.href)}
-                              className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 hover:underline"
-                            >
-                              {link.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </ExpandableDetails>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ol>
+                  <div className="mt-2">
+                    <EntryDetails
+                      summary={entry.summary}
+                      highlights={entry.highlights}
+                      media={entry.media}
+                    />
+                  </div>
+                </article>
+              </motion.li>
+            ))}
+          </motion.ol>
+        </div>
       </Container>
     </section>
   )
