@@ -1,4 +1,4 @@
-import { SkillIcon } from '@/components/ui/icons/SkillIcon'
+import { SkillIcon } from '@/components/icons/SkillIcon'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { getSkills } from '@/lib/skills'
 

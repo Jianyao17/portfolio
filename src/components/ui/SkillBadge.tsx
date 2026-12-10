@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { SkillIconKey } from '@/content/types'
 
-import { SkillIcon } from '@/components/ui/icons/SkillIcon'
+import { SkillIcon } from '@/components/icons/SkillIcon'
 import { cn } from '@/lib/cn'
 
 type SkillBadgeProps = {

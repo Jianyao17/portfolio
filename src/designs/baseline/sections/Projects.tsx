@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import { Container } from '@/components/ui/Container'
-import { SkillIcon } from '@/components/ui/icons/SkillIcon'
+import { SkillIcon } from '@/components/icons/SkillIcon'
 import type { ProjectCategoryId } from '@/content/types'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'

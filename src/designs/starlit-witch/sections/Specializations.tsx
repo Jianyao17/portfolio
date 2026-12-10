@@ -1,5 +1,5 @@
 import { Container } from '@/components/ui/Container'
-import { SkillIcon } from '@/components/ui/icons/SkillIcon'
+import { SkillIcon } from '@/components/icons/SkillIcon'
 import { SectionHeading } from '@/designs/starlit-witch/components/SectionHeading'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'

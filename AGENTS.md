@@ -41,7 +41,8 @@ npm run test:watch
 | `src/app/router.tsx`                | `createBrowserRouter` + base-path normalisation.                                                        |
 | `src/app/routes/`                   | Page components (gallery, preview, not-found) and lazy route wrappers.                                  |
 | `src/components/dev/DevToolbar.tsx` | Dev-only locale/variant/gallery controls.                                                               |
-| `src/components/ui/`                | Shared primitives (`Container`, `SkipLink`, `PageFallback`, `ExpandableCard`, `ThemeToggle`) and icons. |
+| `src/components/icons/`             | Shared icons (`SkillIcon`, `SocialIcon`) as filled `currentColor` glyphs.                               |
+| `src/components/ui/`                | Shared primitives (`Container`, `SkillBadge`, `SkipLink`, `PageFallback`, `ExpandableCard`, `ThemeToggle`). |
 | `src/assets/`                       | Placeholder images imported by content (profile, projects, experience, education).                      |
 | `src/content/`                      | `types.ts` (content model) + `index.ts` (one bilingual `portfolio` object).                             |
 | `src/designs/registry.ts`           | Single source of truth for variants (lazy components).                                                  |

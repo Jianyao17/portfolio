@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 
 import { Container } from '@/components/ui/Container'
-import { SocialIcon } from '@/components/ui/icons/SocialIcon'
+import { SocialIcon } from '@/components/icons/SocialIcon'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'
 import { externalLinkProps } from '@/lib/links'
