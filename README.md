@@ -97,7 +97,10 @@ Variants are siblings: never import one variant from another. See `AGENTS.md` fo
 
 1. Push the repository to GitHub with `main` as the default branch.
 2. Go to **Settings → Pages → Source: GitHub Actions**. (No branch selection needed.)
-3. Push to `main`, or run the **Deploy to GitHub Pages** workflow manually.
+3. Push a version tag, e.g. `git tag v0.1.0 && git push origin v0.1.0`.
+
+Pages builds and deploys **only for tags matching `v*`**; pushes to `main` (and the old manual dispatch) no
+longer publish. Pushing another tag is the way to publish a newer state or re-deploy.
 
 The workflow installs with `npm ci`, builds with `VITE_BASE_PATH` taken from `actions/configure-pages` (auto
 detects the repository sub-path) and uploads `dist/` as the Pages artifact.
