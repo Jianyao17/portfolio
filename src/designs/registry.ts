@@ -26,6 +26,10 @@ const StarlitWitchDesign = lazy(() =>
   import('@/designs/starlit-witch').then((module) => ({ default: module.StarlitWitchDesign })),
 )
 
+const GridAresDesign = lazy(() =>
+  import('@/designs/grid-ares').then((module) => ({ default: module.GridAresDesign })),
+)
+
 /**
  * Single source of truth for every design variant.
  *
@@ -75,6 +79,20 @@ export const designVariants: readonly DesignVariant[] = [
       { id: 'dua tema', en: 'two themes' },
     ],
     component: StarlitWitchDesign,
+  },
+  {
+    slug: 'grid-ares',
+    name: { id: 'Grid Ares', en: 'Grid Ares' },
+    description: {
+      id: 'Futurisme industrial ala Tron: Ares — hitam matte, garis merah-oranye, dan lantai grid perspektif.',
+      en: 'Tron: Ares industrial futurism — matte black, red-orange light lines, and a perspective grid floor.',
+    },
+    tags: [
+      { id: 'futuristik', en: 'futuristic' },
+      { id: 'neon', en: 'neon' },
+      { id: 'gelap', en: 'dark' },
+    ],
+    component: GridAresDesign,
   },
 ]
 
