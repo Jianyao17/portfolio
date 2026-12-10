@@ -57,6 +57,7 @@ const id = {
   'hero.socialsLabel': 'Tautan sosial',
   'ui.showDetails': 'Lihat detail',
   'ui.hideDetails': 'Sembunyikan detail',
+  'theme.toggle': 'Ganti tema',
   'baseline.footerNote': 'Dibangun sebagai pratinjau desain.',
 } as const
 
@@ -118,6 +119,7 @@ const en: Record<UiStringKey, string> = {
   'hero.socialsLabel': 'Social links',
   'ui.showDetails': 'Show details',
   'ui.hideDetails': 'Hide details',
+  'theme.toggle': 'Toggle theme',
   'baseline.footerNote': 'Built as a design preview.',
 }
 

@@ -16,6 +16,12 @@ const BaselineDesign = lazy(() =>
   import('@/designs/baseline').then((module) => ({ default: module.BaselineDesign })),
 )
 
+const EditorialMinimalDesign = lazy(() =>
+  import('@/designs/editorial-minimal').then((module) => ({
+    default: module.EditorialMinimalDesign,
+  })),
+)
+
 /**
  * Single source of truth for every design variant.
  *
@@ -37,6 +43,20 @@ export const designVariants: readonly DesignVariant[] = [
       { id: 'referensi', en: 'reference' },
     ],
     component: BaselineDesign,
+  },
+  {
+    slug: 'editorial-minimal',
+    name: { id: 'Editorial Minimal', en: 'Editorial Minimal' },
+    description: {
+      id: 'Kanvas editorial dengan tipografi besar, garis rambut, dan latar yang mengikuti kursor — tersedia tema terang dan gelap.',
+      en: 'An editorial canvas with large type, hairline rules, and a pointer-reactive ground — in light and dark themes.',
+    },
+    tags: [
+      { id: 'editorial', en: 'editorial' },
+      { id: 'minimal', en: 'minimal' },
+      { id: 'interaktif', en: 'interactive' },
+    ],
+    component: EditorialMinimalDesign,
   },
 ]
 
