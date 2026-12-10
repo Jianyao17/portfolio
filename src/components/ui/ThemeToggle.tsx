@@ -1,9 +1,8 @@
 import { useLocale } from '@/i18n/useLocale'
+import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
 
 type ThemeToggleProps = {
-  readonly isDark: boolean
-  readonly onToggle: () => void
   readonly className?: string
 }
 
@@ -40,17 +39,18 @@ const SunIcon = () => (
   </svg>
 )
 
-export const ThemeToggle = ({ isDark, onToggle, className }: ThemeToggleProps) => {
+export const ThemeToggle = ({ className }: ThemeToggleProps) => {
+  const { isDark, toggleTheme } = useTheme()
   const { t } = useLocale()
 
   return (
     <button
       type="button"
-      onClick={onToggle}
+      onClick={toggleTheme}
       aria-label={t('theme.toggle')}
       aria-pressed={isDark}
       className={cn(
-        'inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface/70 text-fg transition-colors duration-200 hover:border-accent hover:text-accent',
+        'inline-flex h-11 w-11 items-center justify-center rounded-base border border-border text-muted transition-colors duration-200 hover:border-accent hover:text-accent',
         className,
       )}
     >

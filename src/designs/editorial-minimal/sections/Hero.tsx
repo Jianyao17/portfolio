@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 
 import { Container } from '@/components/ui/Container'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { SocialIcon } from '@/components/ui/icons/SocialIcon'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'
@@ -8,16 +9,12 @@ import { formatPlace } from '@/lib/format-place'
 import { externalLinkProps } from '@/lib/links'
 import { SOCIAL_LABEL_KEYS } from '@/lib/socials'
 
-import { ThemeToggle } from '../components/ThemeToggle'
-
 type HeroProps = {
   readonly profile: LocalizedPortfolioContent['profile']
   readonly hero: LocalizedPortfolioContent['hero']
-  readonly isDark: boolean
-  readonly onToggleTheme: () => void
 }
 
-export const Hero = ({ profile, hero, isDark, onToggleTheme }: HeroProps) => {
+export const Hero = ({ profile, hero }: HeroProps) => {
   const { t } = useLocale()
   const reduceMotion = useReducedMotion()
 
@@ -78,7 +75,7 @@ export const Hero = ({ profile, hero, isDark, onToggleTheme }: HeroProps) => {
           </ul>
 
           <div className="flex items-end gap-3">
-            <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
+            <ThemeToggle />
 
             <div aria-hidden="true" className="relative hidden h-14 w-4 overflow-hidden sm:block">
               <span className="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-border" />

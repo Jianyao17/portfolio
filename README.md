@@ -56,6 +56,7 @@ src/
 │                       # projects, education, footer)
 ├─ i18n/                # locales, dictionaries, provider, localize.ts
 ├─ lib/
+│  ├─ theme.ts          # app-wide light/dark theme store + useTheme hook
 │  ├─ cn.ts             # clsx + tailwind-merge
 │  ├─ skills.ts         # skill/category id-to-label lookups
 │  ├─ format-period.ts  # locale-aware date-range labels
@@ -69,6 +70,17 @@ src/
 Design tokens live in `src/styles/tokens.css` (`:root` neutral set plus `[data-variant='baseline']` overrides) and
 are exposed to Tailwind utilities through `@theme inline` in `src/styles/index.css`, e.g. `--color-bg: var(--bg)`
 gives `bg-bg`, `text-fg`, `border-border`, `bg-accent`, `text-accent-fg`, `rounded-base`.
+
+## Theme system
+
+The whole theme lives in `src/lib/theme.ts`: a module-level `light`/`dark` value, a `useTheme()` hook backed by
+`useSyncExternalStore`, and a `toggleTheme()` that writes the choice to `localStorage` (`portfolio.theme`) and
+updates `<html data-theme>`. It resolves `localStorage` first, then `prefers-color-scheme`, then light, and only
+persists when the visitor toggles, so a system preference is not frozen on first visit. Variants that support both
+themes opt in by scoping token overrides to `[data-theme='light'] [data-variant='<slug>']` or
+`[data-theme='dark'] [data-variant='<slug>']`; variants without those overrides simply keep their fixed palette.
+Render the shared `ThemeToggle` from `src/components/ui/ThemeToggle.tsx` (pass `className` for the design's own
+look) instead of reimplementing state or storage in a variant.
 
 ## Content model
 
@@ -87,9 +99,11 @@ object and must not import `@/content` directly. Tech and project categories are
 1. Create `src/designs/<slug>/index.tsx` with a named component, composed from small sections.
 2. Read data from `useLocale().content` and copy from `t('...')`; never hardcode portfolio data.
 3. Optionally add `[data-variant='<slug>']` token overrides in `src/styles/tokens.css`.
-4. Register it in `src/designs/registry.ts` (localized name/description/tags + `lazy()` import).
-5. Verify `/preview/<slug>` and the gallery card in both locales.
-6. Run `npm run typecheck && npm run lint && npm run test && npm run build`.
+4. If it supports both themes, add `[data-theme='light'|'dark'] [data-variant='<slug>']` token blocks and put
+   the shared `ThemeToggle` somewhere in the layout; read the theme with `useTheme()` from `src/lib/theme.ts`.
+5. Register it in `src/designs/registry.ts` (localized name/description/tags + `lazy()` import).
+6. Verify `/preview/<slug>` and the gallery card in both locales, in both themes if applicable.
+7. Run `npm run typecheck && npm run lint && npm run test && npm run build`.
 
 Variants are siblings: never import one variant from another. See `AGENTS.md` for the full working agreement.
 
@@ -122,6 +136,7 @@ VITE_BASE_PATH=/portfolio/ npm run build
 ## Notes
 
 - No SSR/Next.js, no Node APIs in client code.
-- No theme switcher; tokens are system-font based and light by default.
+- Theme support is opt-in per variant: `editorial-minimal` and `starlit-witch` use the shared provider and
+  `ThemeToggle`; `baseline` and `grid-ares` stay on fixed palettes.
 - Tests are minimal smoke coverage: registry integrity, gallery links, preview rendering, not-found handling,
   locale resolution, and router base-path normalisation.

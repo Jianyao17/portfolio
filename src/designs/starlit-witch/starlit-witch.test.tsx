@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { LocaleProvider } from '@/i18n/LocaleProvider'
 
@@ -14,6 +14,11 @@ const renderDesign = () =>
 
 beforeEach(() => {
   window.localStorage.clear()
+})
+
+afterEach(() => {
+  window.localStorage.clear()
+  delete document.documentElement.dataset.theme
 })
 
 describe('StarlitWitchDesign', () => {
@@ -32,12 +37,15 @@ describe('StarlitWitchDesign', () => {
 
     const toggle = screen.getByRole('button', { name: 'Ganti tema' })
 
+    expect(document.documentElement.dataset.theme).toBe('light')
     expect(toggle).toHaveAttribute('aria-pressed', 'false')
 
     fireEvent.click(toggle)
+    expect(document.documentElement.dataset.theme).toBe('dark')
     expect(toggle).toHaveAttribute('aria-pressed', 'true')
 
     fireEvent.click(toggle)
+    expect(document.documentElement.dataset.theme).toBe('light')
     expect(toggle).toHaveAttribute('aria-pressed', 'false')
   })
 })

@@ -40,6 +40,7 @@ beforeEach(() => {
 
 afterEach(() => {
   window.localStorage.clear()
+  delete document.documentElement.dataset.theme
   Object.defineProperty(window, 'matchMedia', { writable: true, value: originalMatchMedia })
 })
 
@@ -84,10 +85,12 @@ describe('EditorialMinimalDesign structure', () => {
 
     const toggle = screen.getByRole('button', { name: copy['theme.toggle'] })
 
+    expect(document.documentElement.dataset.theme).toBe('light')
     expect(toggle).toHaveAttribute('aria-pressed', 'false')
 
     fireEvent.click(toggle)
 
+    expect(document.documentElement.dataset.theme).toBe('dark')
     expect(toggle).toHaveAttribute('aria-pressed', 'true')
   })
 })

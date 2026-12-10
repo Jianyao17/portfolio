@@ -19,7 +19,7 @@
   --em-grain-blend: screen;
 }
 
-[data-variant='editorial-minimal'][data-theme='light'] {
+[data-theme='light'] [data-variant='editorial-minimal'] {
   --bg: #f5f3ec;
   --fg: #141613;
   --muted: #5b615b;

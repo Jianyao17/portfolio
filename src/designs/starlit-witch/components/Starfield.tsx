@@ -1,9 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from 'motion/react'
 
-type StarfieldProps = {
-  readonly isDark: boolean
-}
+import { useTheme } from '@/lib/theme'
 
 type Star = {
   readonly x: number
@@ -53,7 +51,8 @@ const getContext = (canvas: HTMLCanvasElement): CanvasRenderingContext2D | null 
  * Decorative night sky. Fixed behind the content, aria-hidden and non-interactive.
  * Colours are read from the variant tokens; nothing is hardcoded here.
  */
-export const Starfield = ({ isDark }: StarfieldProps) => {
+export const Starfield = () => {
+  const { isDark } = useTheme()
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const reduceMotion = useReducedMotion()
 

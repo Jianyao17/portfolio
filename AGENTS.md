@@ -33,27 +33,28 @@ npm run test:watch
 
 ## 3. Repository map
 
-| Path                                | Responsibility                                                                                     |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `src/main.tsx`                      | DOM entry; mounts `<App />` in StrictMode.                                                         |
-| `src/app/App.tsx`                   | Provider shell around `RouterProvider`.                                                            |
-| `src/app/providers.tsx`             | Composes app-wide providers (locale).                                                              |
-| `src/app/router.tsx`                | `createBrowserRouter` + base-path normalisation.                                                   |
-| `src/app/routes/`                   | Page components (gallery, preview, not-found) and lazy route wrappers.                             |
-| `src/components/dev/DevToolbar.tsx` | Dev-only locale/variant/gallery controls.                                                          |
-| `src/components/ui/`                | Shared primitives (`Container`, `SkipLink`, `PageFallback`, `ExpandableCard`) and icon components. |
-| `src/assets/`                       | Placeholder images imported by content (profile, projects, experience, education).                 |
-| `src/content/`                      | `types.ts` (content model) + `index.ts` (one bilingual `portfolio` object).                        |
-| `src/designs/registry.ts`           | Single source of truth for variants (lazy components).                                             |
-| `src/designs/baseline/`             | Reference variant composed of section components.                                                  |
-| `src/i18n/`                         | Locales, dictionaries, provider/hook, storage, and `localize.ts`.                                  |
-| `src/lib/cn.ts`                     | `clsx` + `tailwind-merge` class helper.                                                            |
-| `src/lib/skills.ts`                 | Id-to-label lookups for skills and project categories.                                             |
-| `src/lib/format-period.ts`          | Locale-aware `YYYY-MM` range formatting ("Agu 2025 – Sekarang").                                   |
-| `src/styles/`                       | Tailwind entry (`index.css`) and design tokens (`tokens.css`).                                     |
-| `src/test/setup.ts`                 | jest-dom, cleanup, jsdom polyfills.                                                                |
-| `scripts/postbuild.mjs`             | Copies `dist/index.html` to `dist/404.html`.                                                       |
-| `.github/workflows/deploy.yml`      | GitHub Pages build + deploy.                                                                       |
+| Path                                | Responsibility                                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `src/main.tsx`                      | DOM entry; mounts `<App />` in StrictMode.                                                              |
+| `src/app/App.tsx`                   | Provider shell around `RouterProvider`.                                                                 |
+| `src/app/providers.tsx`             | Composes app-wide providers (locale).                                                                   |
+| `src/app/router.tsx`                | `createBrowserRouter` + base-path normalisation.                                                        |
+| `src/app/routes/`                   | Page components (gallery, preview, not-found) and lazy route wrappers.                                  |
+| `src/components/dev/DevToolbar.tsx` | Dev-only locale/variant/gallery controls.                                                               |
+| `src/components/ui/`                | Shared primitives (`Container`, `SkipLink`, `PageFallback`, `ExpandableCard`, `ThemeToggle`) and icons. |
+| `src/assets/`                       | Placeholder images imported by content (profile, projects, experience, education).                      |
+| `src/content/`                      | `types.ts` (content model) + `index.ts` (one bilingual `portfolio` object).                             |
+| `src/designs/registry.ts`           | Single source of truth for variants (lazy components).                                                  |
+| `src/designs/baseline/`             | Reference variant composed of section components.                                                       |
+| `src/i18n/`                         | Locales, dictionaries, provider/hook, storage, and `localize.ts`.                                       |
+| `src/lib/theme.ts`                  | App-wide light/dark theme store and `useTheme()` hook.                                                  |
+| `src/lib/cn.ts`                     | `clsx` + `tailwind-merge` class helper.                                                                 |
+| `src/lib/skills.ts`                 | Id-to-label lookups for skills and project categories.                                                  |
+| `src/lib/format-period.ts`          | Locale-aware `YYYY-MM` range formatting ("Agu 2025 – Sekarang").                                        |
+| `src/styles/`                       | Tailwind entry (`index.css`) and design tokens (`tokens.css`).                                          |
+| `src/test/setup.ts`                 | jest-dom, cleanup, jsdom polyfills.                                                                     |
+| `scripts/postbuild.mjs`             | Copies `dist/index.html` to `dist/404.html`.                                                            |
+| `.github/workflows/deploy.yml`      | GitHub Pages build + deploy.                                                                            |
 
 ## 4. React best practices
 
@@ -84,6 +85,9 @@ npm run test:watch
   `text-accent-fg`, `rounded-base`. Never raw hex/rgb in components.
 - Tokens live in `src/styles/tokens.css`; map them to utilities with `@theme inline` in `src/styles/index.css`.
 - Variant isolation is scoped by `[data-variant='<slug>']`; a variant must not restyle another variant.
+- Theme choice is app-wide: use `useTheme()` from `src/lib/theme.ts` and the shared `ThemeToggle` (styling via
+  `className`). Never add per-variant theme state, storage keys, or duplicate toggle logic. Opt in with
+  `[data-theme='light'|'dark'] [data-variant='<slug>']` token blocks; other variants keep a fixed palette.
 - System font stack only. No font packages or CDN assets.
 - Prefer flex/grid spacing utilities over magic pixel values.
 
@@ -145,9 +149,12 @@ npm run test:watch
 2. Compose it from small sections in `src/designs/<slug>/sections/`.
 3. Consume data via `useLocale().content` and strings via `t()`.
 4. Add tokens for the variant under `[data-variant='<slug>']` in `src/styles/tokens.css` if it needs its own look.
-5. Register it in `src/designs/registry.ts` with slug, localized name/description/tags, and a `lazy()` import.
-6. Verify `/preview/<slug>`, the gallery card, the toolbar selector, unknown-slug fallback, and both locales.
-7. Run `typecheck`, `lint`, `test`, and `build`.
+5. If it supports both themes, add `[data-theme='light'|'dark'] [data-variant='<slug>']` token blocks and render
+   the shared `ThemeToggle`; read the current theme with `useTheme()` from `src/lib/theme.ts`.
+6. Register it in `src/designs/registry.ts` with slug, localized name/description/tags, and a `lazy()` import.
+7. Verify `/preview/<slug>`, the gallery card, the toolbar selector, unknown-slug fallback, both locales, and both
+   themes where applicable.
+8. Run `typecheck`, `lint`, `test`, and `build`.
 
 ### Do not
 

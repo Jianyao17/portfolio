@@ -2,8 +2,8 @@ import { motion, useReducedMotion } from 'motion/react'
 
 import keyVisual from '@/assets/starlit-witch/key-visual.jpg'
 import { Container } from '@/components/ui/Container'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { SocialIcon } from '@/components/ui/icons/SocialIcon'
-import { ThemeToggle } from '@/designs/starlit-witch/components/ThemeToggle'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'
 import { formatPlace } from '@/lib/format-place'
@@ -13,8 +13,6 @@ import { SOCIAL_LABEL_KEYS } from '@/lib/socials'
 type HeroProps = {
   readonly profile: LocalizedPortfolioContent['profile']
   readonly hero: LocalizedPortfolioContent['hero']
-  readonly isDark: boolean
-  readonly onToggleTheme: () => void
 }
 
 const Ornament = () => (
@@ -33,7 +31,7 @@ const Ornament = () => (
   </svg>
 )
 
-export const Hero = ({ profile, hero, isDark, onToggleTheme }: HeroProps) => {
+export const Hero = ({ profile, hero }: HeroProps) => {
   const { t } = useLocale()
   const reduceMotion = useReducedMotion()
   const duration = reduceMotion ? 0 : 0.45
@@ -86,7 +84,7 @@ export const Hero = ({ profile, hero, isDark, onToggleTheme }: HeroProps) => {
               ))}
             </ul>
             <span aria-hidden="true" className="h-7 w-px bg-border" />
-            <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
+            <ThemeToggle className="rounded-full bg-surface/70" />
           </motion.div>
         </div>
 
