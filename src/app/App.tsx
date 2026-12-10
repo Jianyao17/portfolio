@@ -1,10 +1,11 @@
-import { RouterProvider } from 'react-router-dom'
+import { SkipLink } from '@/components/ui/SkipLink'
 
+import { PortfolioPage } from './PortfolioPage'
 import { Providers } from './providers'
-import { router } from './router'
 
 export const App = () => (
   <Providers>
-    <RouterProvider router={router} />
+    <SkipLink />
+    <PortfolioPage />
   </Providers>
 )

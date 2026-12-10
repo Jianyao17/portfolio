@@ -1,93 +1,363 @@
+/*
+ * Design tokens — Starlit Witch.
+ *
+ * Single design, so these are the global tokens: light is the default, dark is
+ * opt-in through `[data-theme='dark']` (set on <html> by `useTheme`). Raw colour
+ * values are allowed here only; components consume them through semantic
+ * utilities or the `sw-` helpers below.
+ */
+
 :root {
-  --bg: #f7f7f5;
-  --fg: #16181d;
-  --muted: #5c6270;
-  --surface: #ffffff;
-  --border: #e1e1dc;
-  --accent: #2f6f4e;
-  --accent-fg: #ffffff;
-  --radius: 0.75rem;
-  --font-stack:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* light: parchment + ink + rose */
+  --bg: #f8f1e4;
+  --fg: #241d33;
+  --muted: #6a5f78;
+  --surface: #fffaf0;
+  --border: #e3d6c1;
+  --accent: #a52d59;
+  --accent-fg: #fff8ee;
+  --gold: #b48a3c;
+  /* Darker gold for small text: gold (#b48a3c) only reaches ~2.8:1 on
+     parchment, so labels use this ink instead and stay above 4.5:1. */
+  --gold-ink: #7f5d1e;
+  /* Constellation band: antique ink on paper, kept light enough that the
+     --muted text above it stays above 4.5:1. */
+  --chart-ink: #6b4a1d;
+  --chart-opacity: 0.12;
+  /* Moonlit vellum cards: top sheen and hover glow. */
+  --sw-card-sheen: rgba(180, 138, 60, 0.62);
+  --sw-card-glow: rgba(180, 138, 60, 0.5);
+  /* Skill icons: deep, warm brand hues; every value clears 3:1 on --bg. */
+  --skill-react: #0d6b7a;
+  --skill-typescript: #2d5aa8;
+  --skill-tailwind-css: #1a86a8;
+  --skill-nextjs: #3f3a58;
+  --skill-nodejs: #357a4a;
+  --skill-postgresql: #33658a;
+  --skill-figma: #b23a63;
+  --skill-git: #b0452b;
+  --skill-vitest: #6b7a2e;
+  --skill-code: #7f5d1e;
+  --skill-layers: #8f2f4c;
+  --radius: 0.875rem;
+  --font-stack: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Calm book serif for headings: system faces only, no webfont. */
+  --serif-stack: 'Charter', 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
   /* Document scrollbar, themed by the app-wide light/dark mode. */
   --scrollbar-thumb: #c9c7c0;
   --scrollbar-track: #ecece7;
+  color-scheme: light;
 }
 
-html[data-theme='dark'] {
-  color-scheme: dark;
+[data-theme='dark'] {
+  /* night: midnight, starlight, gold */
+  --bg: #080c1c;
+  --fg: #ece7f6;
+  --muted: #a8a2c0;
+  --surface: #10162b;
+  --border: #263052;
+  --accent: #dcb767;
+  --accent-fg: #14102a;
+  --gold: #dcb767;
+  --gold-ink: #e7c884;
+  /* Constellation band: gold lines on midnight. */
+  --chart-ink: #dcb767;
+  --chart-opacity: 0.17;
+  /* Moonlit vellum cards: dimmer sheen and glow on the night sky. */
+  --sw-card-sheen: rgba(220, 183, 103, 0.62);
+  --sw-card-glow: rgba(220, 183, 103, 0.3);
+  /* Skill icons: starlit versions of the same brands, no neon. */
+  --skill-react: #6fd6de;
+  --skill-typescript: #76a3ee;
+  --skill-tailwind-css: #2fa8b8;
+  --skill-nextjs: #cfc9bd;
+  --skill-nodejs: #6dbb7a;
+  --skill-postgresql: #5f9bbd;
+  --skill-figma: #e68aa8;
+  --skill-git: #e08a70;
+  --skill-vitest: #d6c25f;
+  --skill-code: #dcb767;
+  --skill-layers: #c26a88;
   --scrollbar-thumb: #3b4258;
   --scrollbar-track: #141a2a;
+  color-scheme: dark;
 }
 
-[data-variant='baseline'] {
-  --bg: #f6f4ef;
-  --fg: #1a1917;
-  --muted: #5f5b52;
-  --surface: #fffdf8;
-  --border: #e4dfd4;
-  --accent: #2f6f4e;
-  --accent-fg: #ffffff;
-  --radius: 0.75rem;
-  --font-stack:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+/* ---- colour helpers (semantic utilities cannot carry --gold) ---- */
 
-  /* skill icons: muted brand hues, all at least 4.5:1 on --bg */
-  --skill-react: #0e6a74;
-  --skill-typescript: #2f55b0;
-  --skill-tailwind-css: #177a86;
-  --skill-nextjs: #3b4148;
-  --skill-nodejs: #2f6b37;
-  --skill-postgresql: #31627c;
-  --skill-figma: #9a3d62;
-  --skill-git: #a0451c;
-  --skill-vitest: #7a6415;
-  --skill-code: #2f6f4e;
-  --skill-layers: #5f5b3a;
+.sw-text-gold {
+  color: var(--gold);
+}
+
+.sw-text-gold-ink {
+  color: var(--gold-ink);
+}
+
+.sw-bg-gold {
+  background-color: var(--gold);
+}
+
+.sw-rule {
+  background-color: var(--gold);
+}
+
+.sw-border-gold {
+  border-color: var(--gold);
+}
+
+.sw-hover-gold:hover {
+  border-color: var(--gold);
+}
+
+.sw-hover-accent:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* ---- skill icon colours (the shared SkillIcon exposes data-skill) ---- */
 
-[data-variant='baseline'] [data-skill='react'] {
+[data-skill='react'] {
   color: var(--skill-react);
 }
 
-[data-variant='baseline'] [data-skill='typescript'] {
+[data-skill='typescript'] {
   color: var(--skill-typescript);
 }
 
-[data-variant='baseline'] [data-skill='tailwind-css'] {
+[data-skill='tailwind-css'] {
   color: var(--skill-tailwind-css);
 }
 
-[data-variant='baseline'] [data-skill='nextjs'] {
+[data-skill='nextjs'] {
   color: var(--skill-nextjs);
 }
 
-[data-variant='baseline'] [data-skill='nodejs'] {
+[data-skill='nodejs'] {
   color: var(--skill-nodejs);
 }
 
-[data-variant='baseline'] [data-skill='postgresql'] {
+[data-skill='postgresql'] {
   color: var(--skill-postgresql);
 }
 
-[data-variant='baseline'] [data-skill='figma'] {
+[data-skill='figma'] {
   color: var(--skill-figma);
 }
 
-[data-variant='baseline'] [data-skill='git'] {
+[data-skill='git'] {
   color: var(--skill-git);
 }
 
-[data-variant='baseline'] [data-skill='vitest'] {
+[data-skill='vitest'] {
   color: var(--skill-vitest);
 }
 
-[data-variant='baseline'] [data-skill='code'] {
+[data-skill='code'] {
   color: var(--skill-code);
 }
 
-[data-variant='baseline'] [data-skill='layers'] {
+[data-skill='layers'] {
   color: var(--skill-layers);
+}
+
+/* ---- background ground: one sky, two times ----
+ *
+ * Fixed, viewport-sized wash behind everything. Light is the same sky as paper
+ * (warm parchment settling toward dusty rose, gold wash top-right, pale moon
+ * glow); dark is that sky at night (midnight toward indigo/plum, a ~8.5% gold
+ * nebula and a horizon glow). Every light layer is lighter than the base, so
+ * there are no dark blobs and body text keeps its contrast.
+ */
+
+.sw-ground {
+  background:
+    radial-gradient(62% 50% at 86% 0%, rgba(180, 138, 60, 0.16), transparent 66%),
+    radial-gradient(44% 36% at 16% 72%, rgba(255, 253, 248, 0.75), transparent 72%),
+    radial-gradient(58% 52% at 2% 98%, rgba(212, 156, 168, 0.18), transparent 74%),
+    linear-gradient(180deg, #fdf9f0 0%, #faf3e7 34%, #f7eee2 64%, #f4e8de 100%);
+}
+
+[data-theme='dark'] .sw-ground {
+  background:
+    radial-gradient(70% 52% at 74% 2%, rgba(220, 183, 103, 0.085), transparent 70%),
+    radial-gradient(66% 50% at 22% 30%, rgba(88, 106, 180, 0.18), transparent 74%),
+    radial-gradient(62% 48% at 2% 96%, rgba(104, 64, 120, 0.22), transparent 76%),
+    radial-gradient(130% 46% at 50% 104%, rgba(56, 70, 130, 0.38), transparent 72%),
+    linear-gradient(180deg, #080c1c 0%, #090e22 34%, #0c1029 66%, #131033 100%);
+}
+
+/* Antique constellation band, rendered in both themes.
+ *
+ * The band is a page-wide block that sits behind the hero and scrolls with it
+ * (it lives in Starfield.tsx), so the fade happens at a document position rather
+ * than staying pinned to the viewport. The SVG is used as an alpha mask and the
+ * ink comes from --chart-ink, so one data URI serves both palettes. A radial
+ * mask keeps the sky strongest behind the hero and dissolves it below the
+ * second section, with no hard left edge. */
+.sw-chart {
+  /* One data URI for both palettes: the SVG is only an alpha mask, the ink
+     itself comes from --chart-ink. */
+  --sw-chart-uri: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 400' fill='none' stroke='%23000' stroke-width='0.9' stroke-linecap='round' stroke-linejoin='round'><path d='M38 286 128 214 214 250 296 138 386 176 470 84 536 118' opacity='0.85'/><path d='M128 214 190 106 296 138' opacity='0.55'/><path d='M296 138 352 232 448 268 470 84' opacity='0.45'/><path d='M448 268 512 322' opacity='0.35'/><circle cx='38' cy='286' r='2.6'/><circle cx='128' cy='214' r='3.2'/><circle cx='214' cy='250' r='2.2'/><circle cx='296' cy='138' r='3.6'/><circle cx='386' cy='176' r='2.4'/><circle cx='470' cy='84' r='3'/><circle cx='536' cy='118' r='2.2'/><circle cx='190' cy='106' r='2'/><circle cx='352' cy='232' r='2.2'/><circle cx='448' cy='268' r='2.8'/><path d='M470 58 484 84 470 110 456 84Z' opacity='0.7'/><path d='M96 340 106 358 96 378 86 358Z' opacity='0.5'/><path d='M330 322 338 336 330 350 322 336Z' opacity='0.45'/></svg>");
+  --sw-chart-fade: radial-gradient(
+    80% 100% at 62% 4%,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.9) 28%,
+    rgba(0, 0, 0, 0.5) 54%,
+    rgba(0, 0, 0, 0.16) 78%,
+    transparent 96%
+  );
+  position: absolute;
+  top: -6rem;
+  right: -8rem;
+  width: min(72rem, 155vw);
+  aspect-ratio: 14 / 10;
+  opacity: var(--chart-opacity);
+  pointer-events: none;
+  -webkit-mask-image: var(--sw-chart-fade);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-image: var(--sw-chart-fade);
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+
+.sw-chart::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--chart-ink);
+  -webkit-mask-image: var(--sw-chart-uri);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-image: var(--sw-chart-uri);
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+
+.sw-grain {
+  background-image: radial-gradient(rgba(127, 93, 30, 0.28) 0.5px, transparent 0.6px);
+  background-size: 4px 4px;
+  opacity: 0.17;
+}
+
+/* ---- hero artwork frame ---- */
+
+.sw-hero-art img {
+  object-position: 74% 42%;
+}
+
+.sw-frame-shadow {
+  box-shadow: 0 24px 60px -36px rgba(36, 29, 51, 0.55);
+}
+
+[data-theme='dark'] .sw-frame-shadow {
+  box-shadow:
+    0 26px 70px -32px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(220, 183, 103, 0.1);
+}
+
+.sw-frame-line {
+  border: 1px solid var(--gold);
+  opacity: 0.45;
+}
+
+.sw-frame-wash {
+  background:
+    linear-gradient(155deg, rgba(255, 250, 240, 0) 35%, rgba(165, 45, 89, 0.22) 100%),
+    linear-gradient(0deg, rgba(180, 138, 60, 0.18), transparent 55%);
+  mix-blend-mode: soft-light;
+}
+
+[data-theme='dark'] .sw-frame-wash {
+  background:
+    linear-gradient(155deg, rgba(8, 12, 28, 0) 35%, rgba(70, 92, 156, 0.38) 100%),
+    linear-gradient(0deg, rgba(220, 183, 103, 0.22), transparent 60%);
+  mix-blend-mode: screen;
+}
+
+/* ---- moonlit vellum cards (project, specialization, timeline) ---- */
+
+.sw-card-glow {
+  transition:
+    box-shadow 200ms ease,
+    transform 200ms ease,
+    border-color 200ms ease;
+}
+
+.sw-card-glow:hover {
+  box-shadow: 0 18px 46px -32px var(--sw-card-glow);
+}
+
+/* Moonlit vellum: top sheen and a soft gold bloom. */
+.sw-card-vellum {
+  background-image: radial-gradient(
+    75% 55% at 100% 0%,
+    color-mix(in srgb, var(--gold) 14%, transparent),
+    transparent 70%
+  );
+}
+
+.sw-card-sheen {
+  position: absolute;
+  top: 0;
+  right: 1.25rem;
+  left: 1.25rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sw-card-sheen), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.sw-card-vellum:hover .sw-card-sheen {
+  opacity: 1;
+}
+
+/* ---- motion layer ---- */
+
+.sw-lift {
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease;
+}
+
+.sw-lift:hover {
+  transform: translateY(-2px);
+}
+
+.sw-zoom img {
+  transition: transform 200ms ease;
+}
+
+.sw-zoom:hover img {
+  transform: scale(1.03);
+}
+
+.sw-cover-tint {
+  background: rgba(180, 138, 60, 0.18);
+  mix-blend-mode: multiply;
+  transition: opacity 200ms ease;
+}
+
+[data-theme='dark'] .sw-cover-tint {
+  background: rgba(220, 183, 103, 0.12);
+  mix-blend-mode: screen;
+}
+
+.sw-zoom:hover .sw-cover-tint {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-lift,
+  .sw-lift:hover,
+  .sw-zoom img,
+  .sw-zoom:hover img {
+    transform: none;
+    transition: none;
+  }
+
+  .sw-cover-tint {
+    transition: none;
+  }
 }
