@@ -15,7 +15,7 @@ type ProjectsProps = {
 }
 
 const chipClass =
-  'inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors duration-200'
+  'inline-flex min-h-10 cursor-pointer items-center rounded-full border px-3 text-xs font-medium transition-colors duration-200'
 
 export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
   const { t } = useLocale()
@@ -43,12 +43,8 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
   return (
     <section id="projects" aria-labelledby="projects-title" className="py-16 sm:py-24">
       <Container>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading id="projects-title" index="04" title={t('projects.title')} />
-          <p className="max-w-sm text-sm leading-relaxed text-muted sm:text-right">
-            {t('projects.intro')}
-          </p>
-        </div>
+        <SectionHeading id="projects-title" index="04" title={t('projects.title')} />
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{t('projects.intro')}</p>
 
         {usedCategories.length > 0 ? (
           <div className="mt-8" role="group" aria-label={t('projects.filterLabel')}>
@@ -89,7 +85,7 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
         {visibleProjects.length === 0 ? (
           <p className="mt-10 text-sm text-muted">{t('projects.empty')}</p>
         ) : (
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visibleProjects.map((project) => {
               const sourceIndex = projects.findIndex((item) => item.id === project.id) + 1
 

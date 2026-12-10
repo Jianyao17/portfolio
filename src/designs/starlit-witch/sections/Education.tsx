@@ -47,6 +47,7 @@ export const Education = ({ education }: EducationProps) => {
                       ) : (
                         entry.institution.name
                       )}
+                      {entry.location ? <span> · {formatPlace(entry.location)}</span> : null}
                     </p>
                   </div>
 
@@ -85,10 +86,6 @@ export const Education = ({ education }: EducationProps) => {
                 {entry.description ? (
                   <div className="mt-2">
                     <ExpandableDetails summary={entry.description}>
-                      {entry.location ? (
-                        <p className="text-xs text-muted">{formatPlace(entry.location)}</p>
-                      ) : null}
-
                       {entry.highlights && entry.highlights.length > 0 ? (
                         <ul className="list-disc space-y-1 pl-5 text-sm text-muted marker:text-accent">
                           {entry.highlights.map((highlight) => (
