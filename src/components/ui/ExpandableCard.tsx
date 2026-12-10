@@ -25,7 +25,7 @@ export const ExpandableCard = ({
   const contentId = useId()
 
   return (
-    <article className="rounded-base border border-border bg-surface p-5">
+    <article className="group relative cursor-pointer rounded-base border border-border bg-surface p-5 transition-colors duration-200 ease-out hover:border-accent [&_a]:relative [&_a]:z-10">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className="text-base font-semibold text-fg">{title}</h3>
         {badge ? (
@@ -63,7 +63,7 @@ export const ExpandableCard = ({
         aria-expanded={expanded}
         aria-controls={contentId}
         onClick={() => setExpanded((value) => !value)}
-        className="mt-4 flex w-full items-center gap-1 text-left text-sm font-medium text-accent"
+        className="mt-4 flex w-full items-center gap-1 text-left text-sm font-medium text-accent after:absolute after:inset-0 after:content-['']"
       >
         {expanded ? t('ui.hideDetails') : t('ui.showDetails')}
         <svg
