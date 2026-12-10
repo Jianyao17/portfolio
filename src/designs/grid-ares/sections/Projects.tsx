@@ -100,7 +100,7 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
 
               return (
                 <li key={project.id}>
-                  <article className="ga-clip group grid border border-border bg-surface transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-accent motion-reduce:hover:translate-y-0 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)]">
+                  <article className="ga-clip group grid cursor-pointer border border-border bg-surface transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-accent motion-reduce:hover:translate-y-0 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)]">
                     <div className="relative isolate overflow-hidden border-b border-border lg:border-r lg:border-b-0">
                       <img
                         src={project.cover.src}
@@ -138,12 +138,6 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
                           {indexLabel}
                         </span>
                       </div>
-
-                      {project.tagline ? (
-                        <p className="mt-1.5 font-mono text-[0.65rem] tracking-[0.02em] text-accent">
-                          {project.tagline}
-                        </p>
-                      ) : null}
 
                       <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">
                         {project.description}

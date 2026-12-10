@@ -1,4 +1,4 @@
-import { SkillIcon } from '@/components/icons/SkillIcon'
+import { SkillBadge } from '@/components/ui/SkillBadge'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { getSkills } from '@/lib/skills'
 
@@ -17,12 +17,14 @@ export const SkillChips = ({ skills, ids }: SkillChipsProps) => {
   return (
     <ul className="mt-4 flex flex-wrap gap-2">
       {resolved.map((skill) => (
-        <li
-          key={skill.id}
-          className="inline-flex items-center gap-1.5 border border-border bg-bg px-2 py-1 font-mono text-[0.6rem] tracking-[0.02em] text-muted"
-        >
-          <SkillIcon icon={skill.iconKey} className="h-3 w-3 shrink-0 text-accent/80" />
-          {skill.name}
+        <li key={skill.id}>
+          <SkillBadge
+            icon={skill.iconKey}
+            className="rounded-none border-border bg-bg px-2 py-1 font-mono text-[0.6rem] tracking-[0.02em]"
+            iconClassName="h-3 w-3"
+          >
+            {skill.name}
+          </SkillBadge>
         </li>
       ))}
     </ul>

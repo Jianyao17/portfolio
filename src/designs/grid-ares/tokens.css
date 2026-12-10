@@ -12,7 +12,66 @@
   --ga-horizon: 0.389;
   --font-stack:
     ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* skill icons: lit brand hues that survive the near-black ground */
+  --skill-react: #5fc9d8;
+  --skill-typescript: #74a0ea;
+  --skill-tailwind-css: #42b3c6;
+  --skill-nextjs: #d3dae3;
+  --skill-nodejs: #6cba79;
+  --skill-postgresql: #6f9fc4;
+  --skill-figma: #df8aa6;
+  --skill-git: #e2886a;
+  --skill-vitest: #d4c163;
+  --skill-code: #ff8a3d;
+  --skill-layers: #ff6b4a;
   color-scheme: dark;
+}
+
+/* ---- skill icon colours (the shared SkillIcon exposes data-skill) ---- */
+
+[data-variant='grid-ares'] [data-skill='react'] {
+  color: var(--skill-react);
+}
+
+[data-variant='grid-ares'] [data-skill='typescript'] {
+  color: var(--skill-typescript);
+}
+
+[data-variant='grid-ares'] [data-skill='tailwind-css'] {
+  color: var(--skill-tailwind-css);
+}
+
+[data-variant='grid-ares'] [data-skill='nextjs'] {
+  color: var(--skill-nextjs);
+}
+
+[data-variant='grid-ares'] [data-skill='nodejs'] {
+  color: var(--skill-nodejs);
+}
+
+[data-variant='grid-ares'] [data-skill='postgresql'] {
+  color: var(--skill-postgresql);
+}
+
+[data-variant='grid-ares'] [data-skill='figma'] {
+  color: var(--skill-figma);
+}
+
+[data-variant='grid-ares'] [data-skill='git'] {
+  color: var(--skill-git);
+}
+
+[data-variant='grid-ares'] [data-skill='vitest'] {
+  color: var(--skill-vitest);
+}
+
+[data-variant='grid-ares'] [data-skill='code'] {
+  color: var(--skill-code);
+}
+
+[data-variant='grid-ares'] [data-skill='layers'] {
+  color: var(--skill-layers);
 }
 
 @media (max-width: 639px) {

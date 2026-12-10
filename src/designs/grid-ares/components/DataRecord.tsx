@@ -13,6 +13,9 @@ type DataRecordProps = {
   readonly children?: ReactNode
 }
 
+const isInteractiveTarget = (target: EventTarget | null): boolean =>
+  target instanceof Element && target.closest('a, button') !== null
+
 export const DataRecord = ({
   index,
   title,
@@ -27,7 +30,16 @@ export const DataRecord = ({
   const contentId = useId()
 
   return (
-    <article className="ga-clip group relative border border-border bg-surface p-5 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-accent motion-reduce:hover:translate-y-0 sm:p-6">
+    <article
+      className="ga-clip group relative cursor-pointer border border-border bg-surface p-5 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-accent motion-reduce:hover:translate-y-0 sm:p-6 [&_a]:relative [&_a]:z-10"
+      onClick={(event) => {
+        if (isInteractiveTarget(event.target)) {
+          return
+        }
+
+        setExpanded((value) => !value)
+      }}
+    >
       <div className="grid gap-x-6 gap-y-2 sm:grid-cols-[2.75rem_minmax(0,1fr)_auto]">
         <span
           aria-hidden="true"
@@ -70,7 +82,7 @@ export const DataRecord = ({
         aria-expanded={expanded}
         aria-controls={contentId}
         onClick={() => setExpanded((value) => !value)}
-        className="hover:text-ember mt-4 inline-flex min-h-11 items-center gap-2 font-mono text-[0.6rem] tracking-[0.2em] text-accent uppercase transition-colors duration-150"
+        className="hover:text-ember mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 font-mono text-[0.6rem] tracking-[0.2em] text-accent uppercase transition-colors duration-150 after:absolute after:inset-0 after:content-['']"
       >
         {expanded ? t('ui.hideDetails') : t('ui.showDetails')}
         <svg
