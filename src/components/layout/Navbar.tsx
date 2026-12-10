@@ -68,7 +68,7 @@ export const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-2 justify-self-end">
-          <ThemeToggle className="max-sm:fixed max-sm:right-4 max-sm:bottom-20 max-sm:z-40 max-sm:h-12 max-sm:w-20 max-sm:rounded-full max-sm:border-border max-sm:bg-surface max-sm:shadow-lg sm:h-9 sm:w-9 sm:rounded-full sm:bg-surface" />
+          <ThemeToggle className="max-sm:fixed max-sm:right-4 max-sm:bottom-[max(1rem,env(safe-area-inset-bottom))] max-sm:z-40 max-sm:h-14 max-sm:w-14 max-sm:rounded-full max-sm:border-border max-sm:bg-surface max-sm:shadow-lg sm:h-9 sm:w-9 sm:rounded-full sm:bg-surface max-sm:[&_svg]:h-7 max-sm:[&_svg]:w-7" />
 
           <button
             type="button"
