@@ -22,6 +22,10 @@ const EditorialMinimalDesign = lazy(() =>
   })),
 )
 
+const StarlitWitchDesign = lazy(() =>
+  import('@/designs/starlit-witch').then((module) => ({ default: module.StarlitWitchDesign })),
+)
+
 /**
  * Single source of truth for every design variant.
  *
@@ -57,6 +61,20 @@ export const designVariants: readonly DesignVariant[] = [
       { id: 'interaktif', en: 'interactive' },
     ],
     component: EditorialMinimalDesign,
+  },
+  {
+    slug: 'starlit-witch',
+    name: { id: 'Langit Berbintang', en: 'Starlit Witch' },
+    description: {
+      id: 'Krem dan midnight dengan key visual Silent Witch, garis emas, dan langit berbintang yang hidup saat tema gelap.',
+      en: 'Parchment and midnight with Silent Witch key visuals, gold rules, and a living starfield in dark mode.',
+    },
+    tags: [
+      { id: 'hangat', en: 'warm' },
+      { id: 'ilustratif', en: 'illustrative' },
+      { id: 'dua tema', en: 'two themes' },
+    ],
+    component: StarlitWitchDesign,
   },
 ]
 

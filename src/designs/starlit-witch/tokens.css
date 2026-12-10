@@ -1,0 +1,177 @@
+/*
+ * Starlit Witch — scoped design tokens.
+ *
+ * Everything here lives under [data-variant='starlit-witch'] so the variant can
+ * never leak into another design. Raw colour values are allowed here only; the
+ * React components consume them through semantic utilities or the `sw-` helpers
+ * below.
+ */
+
+[data-variant='starlit-witch'] {
+  /* light: parchment + ink + rose */
+  --bg: #f8f1e4;
+  --fg: #241d33;
+  --muted: #6a5f78;
+  --surface: #fffaf0;
+  --border: #e3d6c1;
+  --accent: #a52d59;
+  --accent-fg: #fff8ee;
+  --gold: #b48a3c;
+  /* Darker gold for small text: gold (#b48a3c) only reaches ~2.8:1 on
+     parchment, so labels use this ink instead and stay above 4.5:1. */
+  --gold-ink: #7f5d1e;
+  --radius: 0.875rem;
+  --font-stack: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+[data-variant='starlit-witch'][data-theme='dark'] {
+  /* night: midnight, starlight, gold */
+  --bg: #080c1c;
+  --fg: #ece7f6;
+  --muted: #a8a2c0;
+  --surface: #10162b;
+  --border: #263052;
+  --accent: #dcb767;
+  --accent-fg: #14102a;
+  --gold: #dcb767;
+  --gold-ink: #e7c884;
+  color-scheme: dark;
+}
+
+/* ---- colour helpers (semantic utilities cannot carry --gold) ---- */
+
+[data-variant='starlit-witch'] .sw-text-gold {
+  color: var(--gold);
+}
+
+[data-variant='starlit-witch'] .sw-text-gold-ink {
+  color: var(--gold-ink);
+}
+
+[data-variant='starlit-witch'] .sw-bg-gold {
+  background-color: var(--gold);
+}
+
+[data-variant='starlit-witch'] .sw-rule {
+  background-color: var(--gold);
+}
+
+[data-variant='starlit-witch'] .sw-border-gold {
+  border-color: var(--gold);
+}
+
+[data-variant='starlit-witch'] .sw-hover-gold:hover {
+  border-color: var(--gold);
+}
+
+[data-variant='starlit-witch'] .sw-hover-accent:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---- background ground: parchment in light, milky way in dark ---- */
+
+[data-variant='starlit-witch'] .sw-ground {
+  background:
+    radial-gradient(65% 55% at 82% 0%, rgba(180, 138, 60, 0.1), transparent 70%),
+    radial-gradient(50% 45% at 6% 4%, rgba(165, 45, 89, 0.05), transparent 70%),
+    linear-gradient(180deg, rgba(255, 250, 240, 0.45), transparent 55%);
+}
+
+[data-variant='starlit-witch'][data-theme='dark'] .sw-ground {
+  background:
+    radial-gradient(68% 52% at 74% 6%, rgba(220, 183, 103, 0.07), transparent 70%),
+    radial-gradient(58% 46% at 22% 34%, rgba(84, 104, 168, 0.11), transparent 72%),
+    linear-gradient(180deg, rgba(8, 12, 28, 0), rgba(8, 12, 28, 0.4));
+}
+
+[data-variant='starlit-witch'] .sw-grain {
+  background-image: radial-gradient(rgba(127, 93, 30, 0.28) 0.5px, transparent 0.6px);
+  background-size: 4px 4px;
+  opacity: 0.16;
+}
+
+/* ---- hero artwork frame ---- */
+
+[data-variant='starlit-witch'] .sw-hero-art img {
+  object-position: 74% 42%;
+}
+
+[data-variant='starlit-witch'] .sw-frame-shadow {
+  box-shadow: 0 24px 60px -36px rgba(36, 29, 51, 0.55);
+}
+
+[data-variant='starlit-witch'][data-theme='dark'] .sw-frame-shadow {
+  box-shadow:
+    0 26px 70px -32px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(220, 183, 103, 0.1);
+}
+
+[data-variant='starlit-witch'] .sw-frame-line {
+  border: 1px solid var(--gold);
+  opacity: 0.45;
+}
+
+[data-variant='starlit-witch'] .sw-frame-wash {
+  background:
+    linear-gradient(155deg, rgba(255, 250, 240, 0) 35%, rgba(165, 45, 89, 0.22) 100%),
+    linear-gradient(0deg, rgba(180, 138, 60, 0.18), transparent 55%);
+  mix-blend-mode: soft-light;
+}
+
+[data-variant='starlit-witch'][data-theme='dark'] .sw-frame-wash {
+  background:
+    linear-gradient(155deg, rgba(8, 12, 28, 0) 35%, rgba(70, 92, 156, 0.38) 100%),
+    linear-gradient(0deg, rgba(220, 183, 103, 0.22), transparent 60%);
+  mix-blend-mode: screen;
+}
+
+/* ---- motion layer ---- */
+
+[data-variant='starlit-witch'] .sw-lift {
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease;
+}
+
+[data-variant='starlit-witch'] .sw-lift:hover {
+  transform: translateY(-2px);
+}
+
+[data-variant='starlit-witch'] .sw-zoom img {
+  transition: transform 200ms ease;
+}
+
+[data-variant='starlit-witch'] .sw-zoom:hover img {
+  transform: scale(1.03);
+}
+
+[data-variant='starlit-witch'] .sw-cover-tint {
+  background: rgba(180, 138, 60, 0.18);
+  mix-blend-mode: multiply;
+  transition: opacity 200ms ease;
+}
+
+[data-variant='starlit-witch'][data-theme='dark'] .sw-cover-tint {
+  background: rgba(220, 183, 103, 0.12);
+  mix-blend-mode: screen;
+}
+
+[data-variant='starlit-witch'] .sw-zoom:hover .sw-cover-tint {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-variant='starlit-witch'] .sw-lift,
+  [data-variant='starlit-witch'] .sw-lift:hover,
+  [data-variant='starlit-witch'] .sw-zoom img,
+  [data-variant='starlit-witch'] .sw-zoom:hover img {
+    transform: none;
+    transition: none;
+  }
+
+  [data-variant='starlit-witch'] .sw-cover-tint {
+    transition: none;
+  }
+}
