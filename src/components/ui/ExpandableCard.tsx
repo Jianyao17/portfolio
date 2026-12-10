@@ -63,7 +63,7 @@ export const ExpandableCard = ({
         aria-expanded={expanded}
         aria-controls={contentId}
         onClick={() => setExpanded((value) => !value)}
-        className="mt-4 flex w-full items-center gap-1 text-left text-sm font-medium text-accent after:absolute after:inset-0 after:content-['']"
+        className="mt-4 flex w-full cursor-pointer items-center gap-1 text-left text-sm font-medium text-accent after:absolute after:inset-0 after:content-['']"
       >
         {expanded ? t('ui.hideDetails') : t('ui.showDetails')}
         <svg
