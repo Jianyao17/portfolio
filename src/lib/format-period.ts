@@ -6,9 +6,45 @@ const MONTH_NAMES: Record<Locale, readonly string[]> = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 }
 
+const MONTH_NAMES_LONG: Record<Locale, readonly string[]> = {
+  id: [
+    'Januari',
+    'Februari',
+    'Maret',
+    'April',
+    'Mei',
+    'Juni',
+    'Juli',
+    'Agustus',
+    'September',
+    'Oktober',
+    'November',
+    'Desember',
+  ],
+  en: [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ],
+}
+
 type ParsedMonth = {
   readonly year: number
   readonly month: number
+}
+
+export type PeriodFormatOptions = {
+  /** Use the full month name instead of the short one. */
+  readonly long?: boolean
 }
 
 const parseMonth = (value: string): ParsedMonth | null => {
@@ -32,19 +68,26 @@ const parseMonth = (value: string): ParsedMonth | null => {
   return { year: Number(yearText), month }
 }
 
-const formatMonth = (value: string, locale: Locale): string => {
+const formatMonth = (value: string, locale: Locale, long: boolean): string => {
   const parsed = parseMonth(value)
   if (parsed === null) {
     return value
   }
 
-  const name = MONTH_NAMES[locale][parsed.month - 1]
+  const names = long ? MONTH_NAMES_LONG[locale] : MONTH_NAMES[locale]
+  const name = names[parsed.month - 1]
   return name === undefined ? value : `${name} ${parsed.year}`
 }
 
 /** Turns `{ start, end }` into "Agu 2025 – Sekarang"-style labels. */
-export const formatPeriod = (range: DateRange, locale: Locale, present: string): string => {
-  const start = formatMonth(range.start, locale)
+export const formatPeriod = (
+  range: DateRange,
+  locale: Locale,
+  present: string,
+  options: PeriodFormatOptions = {},
+): string => {
+  const long = options.long ?? false
+  const start = formatMonth(range.start, locale, long)
 
   if (range.end === null) {
     return `${start} – ${present}`
@@ -54,5 +97,5 @@ export const formatPeriod = (range: DateRange, locale: Locale, present: string):
     return start
   }
 
-  return `${start} – ${formatMonth(range.end, locale)}`
+  return `${start} – ${formatMonth(range.end, locale, long)}`
 }
