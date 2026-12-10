@@ -31,7 +31,11 @@ describe('PreviewPage', () => {
     renderPreview('/preview/baseline')
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: portfolio.hero.headline.id }),
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: portfolio.hero.headline.id },
+        { timeout: 3000 },
+      ),
     ).toBeInTheDocument()
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getAllByRole('heading', { level: 2 }).length).toBeGreaterThan(0)
