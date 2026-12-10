@@ -40,7 +40,7 @@ export const ExpandableDetails = ({ summary, children }: ExpandableDetailsProps)
         aria-expanded={expanded}
         aria-controls={contentId}
         onClick={() => setExpanded((value) => !value)}
-        className="sw-text-gold-ink mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium transition-colors duration-200 hover:text-accent"
+        className="sw-text-gold-ink mt-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-medium transition-colors duration-200 after:absolute after:inset-0 after:content-[''] hover:text-accent"
       >
         {expanded ? t('ui.hideDetails') : t('ui.showDetails')}
         <svg

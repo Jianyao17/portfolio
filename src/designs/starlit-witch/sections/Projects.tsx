@@ -1,14 +1,12 @@
 import { useState } from 'react'
 
 import { Container } from '@/components/ui/Container'
-import { SkillIcon } from '@/components/icons/SkillIcon'
+import { ProjectCard } from '@/designs/starlit-witch/components/ProjectCard'
 import { SectionHeading } from '@/designs/starlit-witch/components/SectionHeading'
 import type { ProjectCategoryId } from '@/content/types'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { useLocale } from '@/i18n/useLocale'
 import { cn } from '@/lib/cn'
-import { externalLinkProps } from '@/lib/links'
-import { getCategoryLabels, getSkills } from '@/lib/skills'
 
 type ProjectsProps = {
   readonly projects: LocalizedPortfolioContent['projects']
@@ -92,82 +90,20 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
           <p className="mt-10 text-sm text-muted">{t('projects.empty')}</p>
         ) : (
           <ul className="mt-10 grid gap-6 sm:grid-cols-2">
-            {visibleProjects.map((project) => (
-              <li key={project.id}>
-                <article className="sw-lift sw-hover-gold flex h-full flex-col overflow-hidden rounded-base border border-border bg-surface">
-                  <div className="sw-zoom group relative aspect-[8/5] overflow-hidden border-b border-border">
-                    <img
-                      src={project.cover.src}
-                      alt={project.cover.alt}
-                      width={project.cover.width}
-                      height={project.cover.height}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="sw-cover-tint pointer-events-none absolute inset-0"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-2 rounded-[0.6rem] border border-border"
-                    />
-                  </div>
+            {visibleProjects.map((project) => {
+              const sourceIndex = projects.findIndex((item) => item.id === project.id) + 1
 
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h3 className="font-serif text-xl font-semibold text-fg">{project.title}</h3>
-                    {project.tagline ? (
-                      <p className="mt-1 text-sm text-accent">{project.tagline}</p>
-                    ) : null}
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
-                      {project.description}
-                    </p>
-
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {getCategoryLabels(categories, project.categoryIds).map((label) => (
-                        <li
-                          key={label}
-                          className="sw-border-gold sw-text-gold-ink rounded-full border px-2.5 py-0.5 text-xs"
-                        >
-                          {label}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <ul className="mt-2 flex flex-wrap gap-2">
-                      {getSkills(skills, project.skillIds).map((skill) => (
-                        <li
-                          key={skill.id}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-bg px-2.5 py-1 text-xs text-muted"
-                        >
-                          <SkillIcon
-                            icon={skill.iconKey}
-                            className="sw-text-gold h-3.5 w-3.5 shrink-0"
-                          />
-                          {skill.name}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {project.links && project.links.length > 0 ? (
-                      <ul className="mt-4 flex flex-wrap gap-x-5">
-                        {project.links.map((link) => (
-                          <li key={link.href}>
-                            <a
-                              href={link.href}
-                              {...externalLinkProps(link.href)}
-                              className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 hover:underline"
-                            >
-                              {link.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                </article>
-              </li>
-            ))}
+              return (
+                <li key={project.id}>
+                  <ProjectCard
+                    project={project}
+                    categories={categories}
+                    skills={skills}
+                    index={sourceIndex}
+                  />
+                </li>
+              )
+            })}
           </ul>
         )}
       </Container>

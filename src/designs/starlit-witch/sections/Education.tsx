@@ -28,7 +28,8 @@ export const Education = ({ education }: EducationProps) => {
         <ul className="mt-10 space-y-4">
           {education.map((entry) => (
             <li key={entry.id}>
-              <article className="rounded-base border border-border bg-surface p-5 sm:p-6">
+              <article className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum relative cursor-pointer rounded-[1.25rem] border border-border bg-surface/60 p-5 backdrop-blur-md sm:p-6 [&_a]:relative [&_a]:z-10">
+                <span aria-hidden="true" className="sw-card-sheen" />
                 <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                   <div>
                     <h3 className="font-serif text-lg font-semibold text-fg sm:text-xl">

@@ -4,8 +4,12 @@ import { useReducedMotion } from 'motion/react'
 import { useTheme } from '@/lib/theme'
 
 type Star = {
-  readonly x: number
-  readonly y: number
+  x: number
+  y: number
+  readonly depth: number
+  /** Drift velocity in pixels per second, already scaled by depth. */
+  readonly driftX: number
+  readonly driftY: number
   readonly radius: number
   readonly alpha: number
   readonly phase: number
@@ -28,16 +32,35 @@ const CONSTELLATION_LIMIT = 4
 const CONSTELLATION_ALPHA = 0.22
 const FIRST_SHOOTING_MIN = 12000
 const FIRST_SHOOTING_SPREAD = 9000
+/** Slow diagonal drift: roughly 2–8 px/s before depth scaling. */
+const DRIFT_MIN = 2
+const DRIFT_RANGE = 6
+const DRIFT_ANGLE = -0.3
+const DRIFT_JITTER = 0.22
+/** Deepest stars shift at most this far with the pointer. */
+const PARALLAX_MAX = 11
+const PARALLAX_EASE = 0.06
+
+const wrapUnit = (value: number) => ((value % 1) + 1) % 1
 
 const createStars = (): Star[] =>
-  Array.from({ length: STAR_COUNT }, () => ({
-    x: Math.random(),
-    y: Math.random(),
-    radius: 0.5 + Math.random() * 1.2,
-    alpha: 0.25 + Math.random() * 0.6,
-    phase: Math.random() * TWO_PI,
-    speed: TWO_PI / (8 + Math.random() * 6),
-  }))
+  Array.from({ length: STAR_COUNT }, () => {
+    const depth = 0.3 + Math.random() * 0.7
+    const driftSpeed = (DRIFT_MIN + Math.random() * DRIFT_RANGE) * depth
+    const driftAngle = DRIFT_ANGLE + (Math.random() - 0.5) * 2 * DRIFT_JITTER
+
+    return {
+      x: Math.random(),
+      y: Math.random(),
+      depth,
+      driftX: Math.cos(driftAngle) * driftSpeed,
+      driftY: Math.sin(driftAngle) * driftSpeed,
+      radius: 0.5 + Math.random() * 1.2,
+      alpha: 0.25 + Math.random() * 0.6,
+      phase: Math.random() * TWO_PI,
+      speed: TWO_PI / (8 + Math.random() * 6),
+    }
+  })
 
 const getContext = (canvas: HTMLCanvasElement): CanvasRenderingContext2D | null => {
   try {
@@ -84,12 +107,16 @@ export const Starfield = () => {
 
     const stars = createStars()
     const pointer = { x: 0, y: 0, active: false }
+    const parallax = { x: 0, y: 0 }
     let width = 1
     let height = 1
     let rafId = 0
     let lastTime = 0
     let shooting: ShootingStar | null = null
     let nextShootingAt = 0
+
+    const drawnX = (star: Star) => star.x * width + parallax.x * star.depth
+    const drawnY = (star: Star) => star.y * height + parallax.y * star.depth
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
@@ -111,7 +138,7 @@ export const Starfield = () => {
         const twinkle = animated ? 0.6 + 0.4 * Math.sin(seconds * star.speed + star.phase) : 1
         context.globalAlpha = star.alpha * twinkle
         context.beginPath()
-        context.arc(star.x * width, star.y * height, star.radius, 0, TWO_PI)
+        context.arc(drawnX(star), drawnY(star), star.radius, 0, TWO_PI)
         context.fill()
       }
       context.globalAlpha = 1
@@ -124,8 +151,8 @@ export const Starfield = () => {
 
       const nearest = stars
         .map((star) => {
-          const dx = star.x * width - pointer.x
-          const dy = star.y * height - pointer.y
+          const dx = drawnX(star) - pointer.x
+          const dy = drawnY(star) - pointer.y
           return { star, distance: Math.hypot(dx, dy) }
         })
         .filter((item) => item.distance <= CONSTELLATION_RADIUS)
@@ -142,11 +169,11 @@ export const Starfield = () => {
       context.strokeStyle = lineColor
       context.lineWidth = 0.6
       context.beginPath()
-      context.moveTo(first.x * width, first.y * height)
+      context.moveTo(drawnX(first), drawnY(first))
       for (let index = 1; index < nearest.length; index += 1) {
         const star = nearest[index]
         if (star !== undefined) {
-          context.lineTo(star.x * width, star.y * height)
+          context.lineTo(drawnX(star), drawnY(star))
         }
       }
       context.stroke()
@@ -158,9 +185,11 @@ export const Starfield = () => {
         return
       }
 
+      const origin = stars[Math.floor(Math.random() * stars.length)]
+
       shooting = {
-        x: width * (0.55 + Math.random() * 0.4),
-        y: height * (0.05 + Math.random() * 0.25),
+        x: origin === undefined ? width * 0.75 : drawnX(origin),
+        y: origin === undefined ? height * 0.15 : drawnY(origin),
         vx: -(0.16 + Math.random() * 0.12),
         vy: 0.08 + Math.random() * 0.06,
         life: 0,
@@ -194,10 +223,24 @@ export const Starfield = () => {
       context.globalAlpha = 1
     }
 
+    const step = (delta: number) => {
+      for (const star of stars) {
+        star.x = wrapUnit(star.x + (star.driftX * delta) / 1000 / width)
+        star.y = wrapUnit(star.y + (star.driftY * delta) / 1000 / height)
+      }
+
+      const targetX = pointer.active ? (pointer.x / width - 0.5) * 2 * PARALLAX_MAX : 0
+      const targetY = pointer.active ? (pointer.y / height - 0.5) * 2 * PARALLAX_MAX : 0
+      const ease = 1 - Math.pow(1 - PARALLAX_EASE, delta / 16.67)
+      parallax.x += (targetX - parallax.x) * ease
+      parallax.y += (targetY - parallax.y) * ease
+    }
+
     const drawFrame = (now: number) => {
       const delta = lastTime === 0 ? 16 : Math.min(now - lastTime, 64)
       lastTime = now
 
+      step(delta)
       context.clearRect(0, 0, width, height)
       drawStars(now * 0.001, true)
       drawConstellation()
@@ -272,6 +315,8 @@ export const Starfield = () => {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       <div className="sw-ground absolute inset-0" />
+      {/* Dark keeps the animated canvas; light never mounts it. The constellation
+          band now lives in index.tsx so it can scroll with the hero. */}
       {isDark ? (
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       ) : (

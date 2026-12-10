@@ -37,6 +37,15 @@ export const StarlitWitchDesign = () => {
   return (
     <div data-variant="starlit-witch" className="relative min-h-dvh bg-bg text-fg">
       <Starfield />
+      {/* Page-wide constellation band: it scrolls with the hero, so its mask can
+          fade it out below the hero instead of pinning it to the viewport. The
+          frame clips the part that runs off the right edge (no sideways scroll). */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[46rem] overflow-hidden"
+      >
+        <div className="sw-chart" />
+      </div>
       <div className="relative z-10 flex min-h-dvh flex-col">
         {content.sections.map((sectionId) => (
           <Fragment key={sectionId}>{sections[sectionId]}</Fragment>
