@@ -1,5 +1,7 @@
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useId, useState, type ReactNode } from 'react'
 
+import { LocaleText } from '@/designs/starlit-witch/components/LocaleText'
 import { useLocale } from '@/i18n/useLocale'
 import { cn } from '@/lib/cn'
 
@@ -14,6 +16,7 @@ type ExpandableDetailsProps = {
  */
 export const ExpandableDetails = ({ summary, children }: ExpandableDetailsProps) => {
   const { t } = useLocale()
+  const reduceMotion = useReducedMotion()
   const [expanded, setExpanded] = useState(false)
   const contentId = useId()
 
@@ -21,7 +24,7 @@ export const ExpandableDetails = ({ summary, children }: ExpandableDetailsProps)
     <div>
       <div className="relative">
         <p className={cn('text-sm leading-relaxed text-muted', !expanded && 'line-clamp-3')}>
-          {summary}
+          <LocaleText text={summary} />
         </p>
         {expanded ? null : (
           <div
@@ -31,8 +34,20 @@ export const ExpandableDetails = ({ summary, children }: ExpandableDetailsProps)
         )}
       </div>
 
-      <div id={contentId} className={expanded ? 'mt-4 space-y-3' : 'hidden'}>
-        {expanded ? children : null}
+      <div id={contentId}>
+        <AnimatePresence initial={false}>
+          {expanded ? (
+            <motion.div
+              initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
+              className="overflow-hidden"
+            >
+              <div className="space-y-2 pt-2">{children}</div>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </div>
 
       <button
@@ -40,9 +55,9 @@ export const ExpandableDetails = ({ summary, children }: ExpandableDetailsProps)
         aria-expanded={expanded}
         aria-controls={contentId}
         onClick={() => setExpanded((value) => !value)}
-        className="sw-text-gold-ink mt-2 inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-medium transition-colors duration-200 after:absolute after:inset-0 after:content-[''] hover:text-accent"
+        className="sw-text-gold-ink mt-3 inline-flex cursor-pointer items-center gap-1.5 py-1 text-sm font-medium transition-colors duration-200 after:absolute after:inset-0 after:content-[''] hover:text-accent"
       >
-        {expanded ? t('ui.hideDetails') : t('ui.showDetails')}
+        <LocaleText text={expanded ? t('ui.hideDetails') : t('ui.showDetails')} />
         <svg
           viewBox="0 0 16 16"
           aria-hidden="true"

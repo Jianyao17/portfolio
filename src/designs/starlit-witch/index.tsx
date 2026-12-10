@@ -4,6 +4,7 @@
 import { Fragment, type ReactNode } from 'react'
 
 import type { SectionId } from '@/content/types'
+import { Navbar } from '@/designs/starlit-witch/components/Navbar'
 import { Starfield } from '@/designs/starlit-witch/components/Starfield'
 import { useLocale } from '@/i18n/useLocale'
 
@@ -47,6 +48,7 @@ export const StarlitWitchDesign = () => {
         <div className="sw-chart" />
       </div>
       <div className="relative z-10 flex min-h-dvh flex-col">
+        <Navbar />
         {content.sections.map((sectionId) => (
           <Fragment key={sectionId}>{sections[sectionId]}</Fragment>
         ))}

@@ -1,3 +1,5 @@
+import { LocaleText } from '@/designs/starlit-witch/components/LocaleText'
+
 type SectionHeadingProps = {
   readonly id: string
   readonly index: string
@@ -16,7 +18,7 @@ export const SectionHeading = ({ id, index, title }: SectionHeadingProps) => (
       <span aria-hidden="true" className="sw-rule h-px w-10 opacity-70" />
     </div>
     <h2 id={id} className="font-serif text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
-      {title}
+      <LocaleText text={title} />
     </h2>
   </header>
 )
