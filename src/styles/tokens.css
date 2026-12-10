@@ -41,8 +41,6 @@
   --skill-layers: #8f2f4c;
   --radius: 0.875rem;
   --font-stack: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  /* Calm book serif for headings: system faces only, no webfont. */
-  --serif-stack: 'Charter', 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
   /* Document scrollbar, themed by the app-wide light/dark mode. */
   --scrollbar-thumb: #c9c7c0;
   --scrollbar-track: #ecece7;

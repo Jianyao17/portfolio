@@ -11,7 +11,7 @@
   --color-accent-fg: var(--accent-fg);
   --radius-base: var(--radius);
   --font-sans: var(--font-stack);
-  --font-serif: var(--serif-stack);
+  --font-serif: var(--font-stack);
 }
 
 @layer base {
