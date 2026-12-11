@@ -9,7 +9,6 @@ import { Container } from '@/components/ui/Container'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { LocaleText } from '@/components/ui/LocaleText'
 
-
 const LOCALE_LABEL_KEYS: Record<Locale, UiStringKey> = {
   id: 'toolbar.useIndonesian',
   en: 'toolbar.useEnglish',

@@ -8,7 +8,6 @@ import type { Credential, ImageAsset } from '@/content/types'
 import type { Resolved } from '@/i18n/localize'
 import { useLocale } from '@/i18n/locales'
 
-
 type CredentialPanelProps = {
   readonly credential: Resolved<Credential>
   readonly image?: Resolved<ImageAsset>

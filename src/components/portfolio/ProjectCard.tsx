@@ -5,7 +5,6 @@ import type { LocalizedPortfolioContent } from '@/i18n/localize'
 import { SkillBadge } from '@/components/ui/SkillBadge'
 import { LocaleText } from '@/components/ui/LocaleText'
 
-
 type ProjectCardProps = {
   readonly project: LocalizedPortfolioContent['projects'][number]
   readonly categories: LocalizedPortfolioContent['projectCategories']

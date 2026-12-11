@@ -3,7 +3,6 @@ import { createContext, useContext } from 'react'
 import type { UiStringKey } from './dictionaries'
 import type { LocalizedPortfolioContent } from './localize'
 
-
 export const locales = ['id', 'en'] as const
 
 export type Locale = (typeof locales)[number]
