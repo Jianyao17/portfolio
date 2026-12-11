@@ -1,12 +1,14 @@
 import { motion, useReducedMotion } from 'motion/react'
 
 import keyVisual from '@/assets/starlit-witch/key-visual.jpg'
+
 import { Container } from '@/components/ui/Container'
 import { LocaleText } from '@/components/ui/LocaleText'
 import { SocialLinks } from '@/components/ui/SocialLinks'
+
+import { formatPlace } from '@/lib/format'
+import { useLocale } from '@/i18n/locales'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
-import { useLocale } from '@/i18n/useLocale'
-import { formatPlace } from '@/lib/format-place'
 
 type HeroProps = {
   readonly profile: LocalizedPortfolioContent['profile']

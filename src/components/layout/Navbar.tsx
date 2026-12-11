@@ -1,11 +1,14 @@
+import { cn } from '@/lib/cn'
+import { setLocaleWaveOrigin } from '@/lib/locale-ripple'
+
+import type { UiStringKey } from '@/i18n/dictionaries'
+import { locales, type Locale } from '@/i18n/locales'
+import { useLocale } from '@/i18n/locales'
+
 import { Container } from '@/components/ui/Container'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { LocaleText } from '@/components/ui/LocaleText'
-import type { UiStringKey } from '@/i18n/dictionaries'
-import { locales, type Locale } from '@/i18n/locales'
-import { useLocale } from '@/i18n/useLocale'
-import { cn } from '@/lib/cn'
-import { setLocaleWaveOrigin } from '@/lib/locale-wave'
+
 
 const LOCALE_LABEL_KEYS: Record<Locale, UiStringKey> = {
   id: 'toolbar.useIndonesian',
