@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
 import { portfolio } from '@/content'
-
-import { localizeContent } from './localize'
-import { LocaleContext, type LocaleContextValue } from './locale-context'
-import { persistLocale, resolveInitialLocale } from './locale-storage'
 import { dictionaries, type UiStringKey } from './dictionaries'
-import type { Locale } from './locales'
+import { localizeContent } from './localize'
+import {
+  LocaleContext,
+  persistLocale,
+  resolveInitialLocale,
+  type Locale,
+  type LocaleContextValue,
+} from './locales'
 
 type LocaleProviderProps = {
   readonly children: ReactNode

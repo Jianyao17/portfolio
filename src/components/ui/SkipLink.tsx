@@ -1,4 +1,4 @@
-import { useLocale } from '@/i18n/useLocale'
+import { useLocale } from '@/i18n/locales'
 
 export const SkipLink = () => {
   const { t } = useLocale()

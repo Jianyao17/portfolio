@@ -1,8 +1,10 @@
+import { useLocale } from '@/i18n/locales'
+import { getCategoryLabels, getSkills } from '@/lib/skills'
+import type { LocalizedPortfolioContent } from '@/i18n/localize'
+
 import { SkillBadge } from '@/components/ui/SkillBadge'
 import { LocaleText } from '@/components/ui/LocaleText'
-import type { LocalizedPortfolioContent } from '@/i18n/localize'
-import { useLocale } from '@/i18n/useLocale'
-import { getCategoryLabels, getSkills } from '@/lib/skills'
+
 
 type ProjectCardProps = {
   readonly project: LocalizedPortfolioContent['projects'][number]

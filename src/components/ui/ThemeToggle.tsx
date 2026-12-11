@@ -1,4 +1,4 @@
-import { useLocale } from '@/i18n/useLocale'
+import { useLocale } from '@/i18n/locales'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
 

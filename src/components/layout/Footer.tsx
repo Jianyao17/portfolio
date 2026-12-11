@@ -1,9 +1,11 @@
 import portrait from '@/assets/starlit-witch/portrait.jpg'
+
 import { Container } from '@/components/ui/Container'
 import { LocaleText } from '@/components/ui/LocaleText'
 import { SocialLinks } from '@/components/ui/SocialLinks'
+
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
-import { useLocale } from '@/i18n/useLocale'
+import { useLocale } from '@/i18n/locales'
 
 type FooterProps = {
   readonly profile: LocalizedPortfolioContent['profile']

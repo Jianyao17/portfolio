@@ -3,16 +3,17 @@
 
 import { Fragment, type ReactNode } from 'react'
 
+import type { SectionId } from '@/content/types'
 import { Navbar } from '@/components/layout/Navbar'
 import { Starfield } from '@/components/layout/Starfield'
 import { Footer } from '@/components/layout/Footer'
-import type { SectionId } from '@/content/types'
-import { useLocale } from '@/i18n/useLocale'
-import { Education } from '@/sections/Education'
-import { Experience } from '@/sections/Experience'
+import { useLocale } from '@/i18n/locales'
+
 import { Hero } from '@/sections/Hero'
-import { Projects } from '@/sections/Projects'
+import { Experience } from '@/sections/Experience'
 import { Specializations } from '@/sections/Specializations'
+import { Education } from '@/sections/Education'
+import { Projects } from '@/sections/Projects'
 
 export const PortfolioPage = () => {
   const { content } = useLocale()

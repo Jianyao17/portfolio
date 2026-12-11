@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { LOCALE_STORAGE_KEY, readQueryLocale, resolveInitialLocale } from './locale-storage'
+import { LOCALE_STORAGE_KEY, readQueryLocale, resolveInitialLocale } from './locales'
 
 describe('locale resolution', () => {
   beforeEach(() => {

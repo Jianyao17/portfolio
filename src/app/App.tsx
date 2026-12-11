@@ -1,11 +1,10 @@
 import { SkipLink } from '@/components/ui/SkipLink'
-
+import { LocaleProvider } from '@/i18n/LocaleProvider'
 import { PortfolioPage } from './PortfolioPage'
-import { Providers } from './providers'
 
 export const App = () => (
-  <Providers>
+  <LocaleProvider>
     <SkipLink />
     <PortfolioPage />
-  </Providers>
+  </LocaleProvider>
 )

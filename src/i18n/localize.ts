@@ -1,5 +1,4 @@
 import type { LocalizedText, PortfolioContent } from '@/content/types'
-
 import type { Locale } from './locales'
 
 /**
