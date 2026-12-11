@@ -4,14 +4,16 @@ import { useEffect, useId, useRef } from 'react'
 import { SkillBadge } from '@/components/ui/SkillBadge'
 import { IconLink } from '@/components/ui/IconLink'
 import { LocaleText } from '@/components/ui/LocaleText'
-import { ZoomableImage } from '@/components/ui/ZoomableImage'
-import type { LocalizedPortfolioContent } from '@/i18n/localize'
-import { useLocale } from '@/i18n/useLocale'
+import { ImagePreview } from '@/components/ui/ImagePreview'
+
 import { linkIcon } from '@/lib/links'
 import { lockBodyScroll } from '@/lib/scroll-lock'
 import { getCategoryLabels, getSkills } from '@/lib/skills'
 
-type ProjectDetailDialogProps = {
+import type { LocalizedPortfolioContent } from '@/i18n/localize'
+import { useLocale } from '@/i18n/locales'
+
+type ProjectDialogProps = {
   readonly project: LocalizedPortfolioContent['projects'][number]
   readonly categories: LocalizedPortfolioContent['projectCategories']
   readonly skills: LocalizedPortfolioContent['skills']
@@ -35,13 +37,13 @@ const Arrow = ({ direction }: { readonly direction: 'left' | 'right' }) => (
   </svg>
 )
 
-export const ProjectDetailDialog = ({
+export const ProjectDialog = ({
   project,
   categories,
   skills,
   index,
   onClose,
-}: ProjectDetailDialogProps) => {
+}: ProjectDialogProps) => {
   const { t } = useLocale()
   const reduceMotion = useReducedMotion()
   const titleId = useId()
@@ -123,7 +125,7 @@ export const ProjectDetailDialog = ({
         </button>
 
         <div className="relative aspect-[8/5] overflow-hidden">
-          <ZoomableImage
+          <ImagePreview
             src={project.cover.src}
             alt={project.cover.alt}
             width={project.cover.width}
@@ -193,7 +195,7 @@ export const ProjectDetailDialog = ({
               >
                 {media.map((item) => (
                   <figure key={item.src} className="w-1/2 shrink-0 snap-start sm:w-1/3">
-                    <ZoomableImage
+                    <ImagePreview
                       src={item.src}
                       alt={item.alt}
                       width={item.width}

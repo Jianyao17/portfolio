@@ -1,12 +1,12 @@
 import { motion, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 
-type RevealProps = {
+type RevealOnScrollProps = {
   readonly children: ReactNode
 }
 
 /** Fades a section in the first time it scrolls into view. */
-export const Reveal = ({ children }: RevealProps) => {
+export const RevealOnScroll = ({ children }: RevealOnScrollProps) => {
   const reduceMotion = useReducedMotion()
 
   return (

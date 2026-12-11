@@ -2,11 +2,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-import { useLocale } from '@/i18n/useLocale'
 import { cn } from '@/lib/cn'
 import { lockBodyScroll } from '@/lib/scroll-lock'
+import { useLocale } from '@/i18n/locales'
 
-type ZoomableImageProps = {
+type ImagePreviewProps = {
   readonly src: string
   readonly alt: string
   readonly width: number
@@ -101,7 +101,7 @@ const Lightbox = ({ src, alt, onClose }: LightboxProps) => {
 }
 
 /** Thumbnail that opens the full image (or GIF) in a lightbox on click. */
-export const ZoomableImage = ({
+export const ImagePreview = ({
   src,
   alt,
   width,
@@ -109,7 +109,7 @@ export const ZoomableImage = ({
   className,
   triggerClassName,
   loading = 'lazy',
-}: ZoomableImageProps) => {
+}: ImagePreviewProps) => {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement | null>(null)
 

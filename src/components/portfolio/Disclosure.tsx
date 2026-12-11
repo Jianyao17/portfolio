@@ -1,20 +1,27 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useId, useState, type ReactNode } from 'react'
 
-import { LocaleText } from '@/components/ui/LocaleText'
-import { useLocale } from '@/i18n/useLocale'
 import { cn } from '@/lib/cn'
+import { useLocale } from '@/i18n/locales'
+import type { LocalizedPortfolioContent } from '@/i18n/localize'
 
-type ExpandableDetailsProps = {
+import { LocaleText } from '@/components/ui/LocaleText'
+import { ImagePreview } from '@/components/ui/ImagePreview'
+
+type DisclosureProps = {
   readonly summary: string
+  readonly highlights?: readonly string[]
+  readonly media?: LocalizedPortfolioContent['experiences'][number]['media']
+  /** Extra rows rendered between the highlights and the media (e.g. a credential). */
   readonly children?: ReactNode
 }
 
 /**
- * Clamped summary with a fade and a disclosure control. The collapsed content
- * stays out of the DOM, while the `aria-controls` target always exists.
+ * Clamped summary with a fade and a disclosure control, expanding to reveal
+ * highlights, extra rows, and media. The collapsed content stays out of the
+ * DOM, while the `aria-controls` target always exists.
  */
-export const ExpandableDetails = ({ summary, children }: ExpandableDetailsProps) => {
+export const Disclosure = ({ summary, highlights, media, children }: DisclosureProps) => {
   const { t } = useLocale()
   const reduceMotion = useReducedMotion()
   const [expanded, setExpanded] = useState(false)
@@ -44,7 +51,37 @@ export const ExpandableDetails = ({ summary, children }: ExpandableDetailsProps)
               transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
               className="overflow-hidden"
             >
-              <div className="space-y-2 pt-2">{children}</div>
+              <div className="space-y-2 pt-2">
+                {highlights && highlights.length > 0 ? (
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-muted marker:text-accent">
+                    {/* Highlight strings change with the locale, so the index is the
+                        only stable key; keying on the text itself would remount the row. */}
+                    {highlights.map((highlight, index) => (
+                      <li key={index}>
+                        <LocaleText text={highlight} />
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                {children}
+
+                {media && media.length > 0 ? (
+                  <ul className="flex flex-wrap gap-3">
+                    {media.map((item) => (
+                      <li key={item.src}>
+                        <ImagePreview
+                          src={item.src}
+                          alt={item.alt}
+                          width={item.width}
+                          height={item.height}
+                          className="h-24 w-auto rounded-base border border-border object-cover"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
             </motion.div>
           ) : null}
         </AnimatePresence>

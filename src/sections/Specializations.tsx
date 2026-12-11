@@ -1,11 +1,12 @@
+import { SkillIcon } from '@/components/icons'
 import { Container } from '@/components/ui/Container'
-import { SkillBadge } from '@/components/ui/SkillBadge'
-import { SkillIcon } from '@/components/icons/SkillIcon'
 import { LocaleText } from '@/components/ui/LocaleText'
-import { Reveal } from '@/components/ui/Reveal'
+import { SkillBadge } from '@/components/ui/SkillBadge'
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
 import { SectionHeading } from '@/components/ui/SectionHeading'
+
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
-import { useLocale } from '@/i18n/useLocale'
+import { useLocale } from '@/i18n/locales'
 import { getSkills } from '@/lib/skills'
 
 type SpecializationsProps = {
@@ -22,7 +23,7 @@ export const Specializations = ({ specializations, skills }: SpecializationsProp
       aria-labelledby="specializations-title"
       className="scroll-mt-24 py-16 sm:py-24"
     >
-      <Reveal>
+      <RevealOnScroll>
         <Container>
           <SectionHeading
             id="specializations-title"
@@ -63,7 +64,7 @@ export const Specializations = ({ specializations, skills }: SpecializationsProp
             ))}
           </ul>
         </Container>
-      </Reveal>
+      </RevealOnScroll>
     </section>
   )
 }

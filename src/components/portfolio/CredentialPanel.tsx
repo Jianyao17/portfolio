@@ -1,11 +1,13 @@
-import type { Credential, ImageAsset } from '@/content/types'
-import { LocaleText } from '@/components/ui/LocaleText'
-import { ZoomableImage } from '@/components/ui/ZoomableImage'
-import type { Resolved } from '@/i18n/localize'
-import { useLocale } from '@/i18n/useLocale'
 import { cn } from '@/lib/cn'
-import { formatPeriod } from '@/lib/format-period'
+import { formatPeriod } from '@/lib/format'
 import { externalLinkProps } from '@/lib/links'
+
+import { LocaleText } from '@/components/ui/LocaleText'
+import { ImagePreview } from '@/components/ui/ImagePreview'
+import type { Credential, ImageAsset } from '@/content/types'
+import type { Resolved } from '@/i18n/localize'
+import { useLocale } from '@/i18n/locales'
+
 
 type CredentialPanelProps = {
   readonly credential: Resolved<Credential>
@@ -28,7 +30,7 @@ export const CredentialPanel = ({ credential, image }: CredentialPanelProps) => 
     >
       {image ? (
         <div className="relative aspect-[4/3] overflow-hidden rounded-base border border-border sm:aspect-auto">
-          <ZoomableImage
+          <ImagePreview
             src={image.src}
             alt={image.alt}
             width={image.width}

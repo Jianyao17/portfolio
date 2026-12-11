@@ -1,9 +1,10 @@
-import { SocialIcon } from '@/components/icons/SocialIcon'
-import { IconLink } from '@/components/ui/IconLink'
+import { useLocale } from '@/i18n/locales'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
-import { useLocale } from '@/i18n/useLocale'
+import { SOCIAL_LABEL_KEYS } from '@/lib/links'
 import { externalLinkProps } from '@/lib/links'
-import { SOCIAL_LABEL_KEYS } from '@/lib/socials'
+
+import { SocialIcon } from '@/components/icons'
+import { IconLink } from '@/components/ui/IconLink'
 
 type SocialLinksProps = {
   readonly socials: LocalizedPortfolioContent['profile']['socials']

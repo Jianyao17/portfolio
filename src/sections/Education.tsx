@@ -1,16 +1,18 @@
 import { Container } from '@/components/ui/Container'
-import { CredentialPanel } from '@/components/portfolio/CredentialPanel'
-import { EntryDetails } from '@/components/portfolio/EntryDetails'
 import { LocaleText } from '@/components/ui/LocaleText'
+import { Disclosure } from '@/components/portfolio/Disclosure'
+import { CredentialPanel } from '@/components/portfolio/CredentialPanel'
 import { OrganizationMark } from '@/components/portfolio/OrganizationMark'
-import { Reveal } from '@/components/ui/Reveal'
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import type { UiStringKey } from '@/i18n/dictionaries'
-import type { LocalizedPortfolioContent } from '@/i18n/localize'
-import { useLocale } from '@/i18n/useLocale'
-import { formatPeriod } from '@/lib/format-period'
-import { formatPlace } from '@/lib/format-place'
+
 import { externalLinkProps } from '@/lib/links'
+import { formatPlace } from '@/lib/format'
+import { formatPeriod } from '@/lib/format'
+
+import { useLocale } from '@/i18n/locales'
+import type { LocalizedPortfolioContent } from '@/i18n/localize'
+import type { UiStringKey } from '@/i18n/dictionaries'
 
 const STATUS_LABEL_KEYS: Record<'completed' | 'in-progress', UiStringKey> = {
   completed: 'education.status.completed',
@@ -30,7 +32,7 @@ export const Education = ({ education }: EducationProps) => {
       aria-labelledby="education-title"
       className="scroll-mt-24 py-16 sm:py-24"
     >
-      <Reveal>
+      <RevealOnScroll>
         <Container>
           <SectionHeading id="education-title" index="05" title={t('education.title')} />
 
@@ -96,14 +98,14 @@ export const Education = ({ education }: EducationProps) => {
 
                   {entry.description || entry.credential ? (
                     <div className="mt-2">
-                      <EntryDetails
+                      <Disclosure
                         summary={entry.description ?? ''}
                         media={entry.credential ? undefined : entry.media}
                       >
                         {entry.credential ? (
                           <CredentialPanel credential={entry.credential} image={entry.media?.[0]} />
                         ) : null}
-                      </EntryDetails>
+                      </Disclosure>
                     </div>
                   ) : null}
                 </article>
@@ -111,7 +113,7 @@ export const Education = ({ education }: EducationProps) => {
             ))}
           </ul>
         </Container>
-      </Reveal>
+      </RevealOnScroll>
     </section>
   )
 }

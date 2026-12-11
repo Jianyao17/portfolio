@@ -2,14 +2,15 @@ import { AnimatePresence } from 'motion/react'
 import { useCallback, useRef, useState } from 'react'
 
 import { Container } from '@/components/ui/Container'
-import { ProjectCard } from '@/components/portfolio/ProjectCard'
 import { LocaleText } from '@/components/ui/LocaleText'
-import { ProjectDetailDialog } from '@/components/portfolio/ProjectDetailDialog'
-import { Reveal } from '@/components/ui/Reveal'
+import { ProjectCard } from '@/components/portfolio/ProjectCard'
+import { ProjectDialog } from '@/components/portfolio/ProjectDialog'
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
 import { SectionHeading } from '@/components/ui/SectionHeading'
+
 import type { ProjectCategoryId } from '@/content/types'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
-import { useLocale } from '@/i18n/useLocale'
+import { useLocale } from '@/i18n/locales'
 import { cn } from '@/lib/cn'
 
 type Project = LocalizedPortfolioContent['projects'][number]
@@ -62,7 +63,7 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="scroll-mt-24 py-16 sm:py-24">
-      <Reveal>
+      <RevealOnScroll>
         <Container>
           <SectionHeading id="projects-title" index="04" title={t('projects.title')} />
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
@@ -129,11 +130,11 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
             </ul>
           )}
         </Container>
-      </Reveal>
+      </RevealOnScroll>
 
       <AnimatePresence>
         {activeProject ? (
-          <ProjectDetailDialog
+          <ProjectDialog
             project={activeProject}
             categories={categories}
             skills={skills}

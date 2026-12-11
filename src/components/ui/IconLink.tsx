@@ -1,7 +1,7 @@
-import { SocialIcon } from '@/components/icons/SocialIcon'
+import { SocialIcon } from '@/components/icons'
 import { LocaleText } from '@/components/ui/LocaleText'
-import type { IconKey } from '@/content/types'
 import { externalLinkProps } from '@/lib/links'
+import type { IconKey } from '@/content/types'
 
 type IconLinkProps = {
   readonly href: string

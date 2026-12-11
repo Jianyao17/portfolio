@@ -1,18 +1,20 @@
 import { motion, useReducedMotion, type Variants } from 'motion/react'
 
 import { Container } from '@/components/ui/Container'
-import { EntryDetails } from '@/components/portfolio/EntryDetails'
 import { LocaleText } from '@/components/ui/LocaleText'
+import { Disclosure } from '@/components/portfolio/Disclosure'
 import { OrganizationMark } from '@/components/portfolio/OrganizationMark'
-import { Reveal } from '@/components/ui/Reveal'
+import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import type { ExperienceKind } from '@/content/types'
-import type { UiStringKey } from '@/i18n/dictionaries'
-import type { LocalizedPortfolioContent } from '@/i18n/localize'
-import { useLocale } from '@/i18n/useLocale'
-import { formatPeriod } from '@/lib/format-period'
-import { formatPlace } from '@/lib/format-place'
+
 import { externalLinkProps } from '@/lib/links'
+import { formatPeriod } from '@/lib/format'
+import { formatPlace } from '@/lib/format'
+
+import type { ExperienceKind } from '@/content/types'
+import type { LocalizedPortfolioContent } from '@/i18n/localize'
+import type { UiStringKey } from '@/i18n/dictionaries'
+import { useLocale } from '@/i18n/locales'
 
 const KIND_LABEL_KEYS: Record<ExperienceKind, UiStringKey> = {
   work: 'experience.kind.work',
@@ -48,9 +50,9 @@ export const Experience = ({ experiences }: ExperienceProps) => {
       className="scroll-mt-24 py-16 sm:py-24"
     >
       <Container>
-        <Reveal>
+        <RevealOnScroll>
           <SectionHeading id="experience-title" index="03" title={t('experience.title')} />
-        </Reveal>
+        </RevealOnScroll>
 
         <div className="relative mt-10">
           <motion.span
@@ -140,7 +142,7 @@ export const Experience = ({ experiences }: ExperienceProps) => {
                   </div>
 
                   <div className="mt-2">
-                    <EntryDetails
+                    <Disclosure
                       summary={entry.summary}
                       highlights={entry.highlights}
                       media={entry.media}
