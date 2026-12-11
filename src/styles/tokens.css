@@ -17,6 +17,7 @@
   --accent: #a52d59;
   --accent-fg: #fff8ee;
   --gold: #b48a3c;
+  --logo-bg: #ffffff;
   /* Darker gold for small text: gold (#b48a3c) only reaches ~2.8:1 on
      parchment, so labels use this ink instead and stay above 4.5:1. */
   --gold-ink: #7f5d1e;
@@ -57,6 +58,7 @@
   --accent: #dcb767;
   --accent-fg: #14102a;
   --gold: #dcb767;
+  --logo-bg: #f4f0e8;
   --gold-ink: #e7c884;
   /* Constellation band: gold lines on midnight. */
   --chart-ink: #dcb767;

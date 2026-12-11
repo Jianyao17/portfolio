@@ -6,6 +6,7 @@ import { locales, type Locale } from '@/i18n/locales'
 import { useLocale } from '@/i18n/locales'
 
 import { Container } from '@/components/ui/Container'
+import { ScrollToTopButton } from '@/components/ui/ScrollToTopButton'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { LocaleText } from '@/components/ui/LocaleText'
 
@@ -13,21 +14,6 @@ const LOCALE_LABEL_KEYS: Record<Locale, UiStringKey> = {
   id: 'toolbar.useIndonesian',
   en: 'toolbar.useEnglish',
 }
-
-const StarMark = () => (
-  <svg
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    focusable="false"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={1.2}
-    strokeLinejoin="round"
-    className="h-4 w-4"
-  >
-    <path d="M12 2.5 14.4 9.6 21.5 12 14.4 14.4 12 21.5 9.6 14.4 2.5 12 9.6 9.6Z" />
-  </svg>
-)
 
 export const Navbar = () => {
   const { content, locale, setLocale, t } = useLocale()
@@ -44,11 +30,8 @@ export const Navbar = () => {
         <a
           href="#main-content"
           aria-label={content.profile.name}
-          className="hidden items-center gap-2 justify-self-start sm:inline-flex"
+          className="hidden items-center justify-self-start sm:inline-flex"
         >
-          <span className="sw-text-gold inline-flex h-7 w-7 items-center justify-center">
-            <StarMark />
-          </span>
           <span className="hidden font-serif text-sm font-semibold text-fg sm:inline">
             {content.profile.name}
           </span>
@@ -70,6 +53,8 @@ export const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-2 justify-self-end">
+          <ScrollToTopButton className="max-sm:fixed max-sm:right-4 max-sm:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] max-sm:z-40 sm:hidden" />
+
           <ThemeToggle className="max-sm:fixed max-sm:right-4 max-sm:bottom-[max(1rem,env(safe-area-inset-bottom))] max-sm:z-40 max-sm:h-14 max-sm:w-14 max-sm:rounded-full max-sm:border-border max-sm:bg-surface max-sm:shadow-lg sm:h-9 sm:w-9 sm:rounded-full sm:bg-surface max-sm:[&_svg]:h-7 max-sm:[&_svg]:w-7" />
 
           <button

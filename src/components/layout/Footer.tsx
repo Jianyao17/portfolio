@@ -1,4 +1,4 @@
-import portrait from '@/assets/starlit-witch/portrait.jpg'
+import profileImage from '@/assets/img/profile.png'
 
 import { Container } from '@/components/ui/Container'
 import { LocaleText } from '@/components/ui/LocaleText'
@@ -24,27 +24,30 @@ export const Footer = ({ profile, socials }: FooterProps) => {
           <div className="flex items-center gap-4">
             <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-border">
               <img
-                src={portrait}
+                src={profileImage}
                 alt=""
-                width={460}
-                height={650}
+                width={1080}
+                height={1080}
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
             </div>
-            <div>
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
               <p className="font-serif text-lg font-semibold text-fg">{profile.name}</p>
-              <p className="mt-1 text-sm text-muted">
+              <span aria-hidden="true" className="text-sm text-muted">
+                ·
+              </span>
+              <p className="text-sm text-muted">
                 <LocaleText text={profile.role} />
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 sm:items-end">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-x-6 sm:gap-y-1">
             <SocialLinks
               socials={socials}
               variant="text"
-              className="flex flex-wrap gap-x-6 gap-y-1"
+              className="flex flex-wrap items-center gap-x-6 gap-y-1"
             />
             <p className="text-xs text-muted">
               © {year} · <LocaleText text={t('footer.note')} />

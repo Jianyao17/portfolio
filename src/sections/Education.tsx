@@ -46,31 +46,14 @@ export const Education = ({ education }: EducationProps) => {
               <li key={entry.id}>
                 <article className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum relative cursor-pointer rounded-[1.25rem] border border-border bg-surface/60 p-5 backdrop-blur-md sm:p-6 [&_a]:relative [&_a]:z-10">
                   <span aria-hidden="true" className="sw-card-sheen" />
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-                    <div className="min-w-0">
+                  <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-x-6 sm:gap-y-1">
+                    <div className="min-w-0 sm:col-start-1 sm:row-start-1">
                       <h3 className="font-serif text-lg leading-tight font-semibold text-fg sm:text-xl">
                         <LocaleText text={entry.title} />
                       </h3>
-                      <div className="mt-1 flex items-center gap-2">
-                        <OrganizationMark organization={entry.institution} />
-                        <p className="text-sm text-muted">
-                          {entry.institution.href ? (
-                            <a
-                              href={entry.institution.href}
-                              {...externalLinkProps(entry.institution.href)}
-                              className="transition-colors duration-200 hover:text-fg hover:underline hover:underline-offset-4"
-                            >
-                              {entry.institution.name}
-                            </a>
-                          ) : (
-                            entry.institution.name
-                          )}
-                          {entry.location ? <span> · {formatPlace(entry.location)}</span> : null}
-                        </p>
-                      </div>
                     </div>
 
-                    <div className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-2 sm:justify-end sm:text-right">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-2 sm:col-start-2 sm:row-start-1 sm:justify-end sm:justify-self-end sm:text-right">
                       {entry.status ? (
                         <span className="sw-border-gold sw-text-gold-ink rounded-full border px-2.5 py-1 text-[0.7rem] font-medium tracking-wide">
                           <LocaleText text={t(STATUS_LABEL_KEYS[entry.status])} />
@@ -83,6 +66,28 @@ export const Education = ({ education }: EducationProps) => {
                           })}
                         />
                       </p>
+                    </div>
+
+                    <div className="flex min-w-0 items-center gap-2 sm:col-span-2 sm:row-start-2">
+                      <OrganizationMark organization={entry.institution} />
+                      <p className="min-w-0 text-sm text-muted">
+                        {entry.institution.href ? (
+                          <a
+                            href={entry.institution.href}
+                            {...externalLinkProps(entry.institution.href)}
+                            className="transition-colors duration-200 hover:text-fg hover:underline hover:underline-offset-4"
+                          >
+                            {entry.institution.name}
+                          </a>
+                        ) : (
+                          entry.institution.name
+                        )}
+                      </p>
+                      {entry.location ? (
+                        <p className="ml-auto shrink-0 text-xs tracking-wide text-muted">
+                          {formatPlace(entry.location)}
+                        </p>
+                      ) : null}
                     </div>
                   </div>
 

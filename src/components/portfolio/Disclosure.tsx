@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
 import { cn } from '@/lib/cn'
 import { useLocale } from '@/i18n/locales'
@@ -25,20 +25,42 @@ export const Disclosure = ({ summary, highlights, media, children }: DisclosureP
   const { t } = useLocale()
   const reduceMotion = useReducedMotion()
   const [expanded, setExpanded] = useState(false)
+  const [summaryOverflows, setSummaryOverflows] = useState(false)
+  const summaryRef = useRef<HTMLParagraphElement | null>(null)
   const contentId = useId()
+  const hasExtra = Boolean(
+    (highlights && highlights.length > 0) || (media && media.length > 0) || children,
+  )
+  const canExpand = hasExtra || summaryOverflows
+
+  useEffect(() => {
+    if (expanded) {
+      return
+    }
+
+    const element = summaryRef.current
+    if (!element) {
+      return
+    }
+
+    setSummaryOverflows(element.scrollHeight > element.clientHeight + 1)
+  }, [expanded, summary])
 
   return (
     <div>
       <div className="relative">
-        <p className={cn('text-sm leading-relaxed text-muted', !expanded && 'line-clamp-3')}>
+        <p
+          ref={summaryRef}
+          className={cn('text-sm leading-relaxed text-muted', !expanded && 'line-clamp-3')}
+        >
           <LocaleText text={summary} />
         </p>
-        {expanded ? null : (
+        {!expanded && canExpand ? (
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-surface to-transparent"
           />
-        )}
+        ) : null}
       </div>
 
       <div id={contentId}>
@@ -87,28 +109,30 @@ export const Disclosure = ({ summary, highlights, media, children }: DisclosureP
         </AnimatePresence>
       </div>
 
-      <button
-        type="button"
-        aria-expanded={expanded}
-        aria-controls={contentId}
-        onClick={() => setExpanded((value) => !value)}
-        className="sw-text-gold-ink mt-3 inline-flex cursor-pointer items-center gap-1.5 py-1 text-sm font-medium transition-colors duration-200 after:absolute after:inset-0 after:content-[''] hover:text-accent"
-      >
-        <LocaleText text={expanded ? t('ui.hideDetails') : t('ui.showDetails')} />
-        <svg
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-          focusable="false"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={cn('h-4 w-4 transition-transform duration-200', expanded && 'rotate-180')}
+      {canExpand ? (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={contentId}
+          onClick={() => setExpanded((value) => !value)}
+          className="sw-text-gold-ink mt-3 inline-flex cursor-pointer items-center gap-1.5 py-1 text-sm font-medium transition-colors duration-200 after:absolute after:inset-0 after:content-[''] hover:text-accent"
         >
-          <path d="m4 6 4 4 4-4" />
-        </svg>
-      </button>
+          <LocaleText text={expanded ? t('ui.hideDetails') : t('ui.showDetails')} />
+          <svg
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            focusable="false"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={cn('h-4 w-4 transition-transform duration-200', expanded && 'rotate-180')}
+          >
+            <path d="m4 6 4 4 4-4" />
+          </svg>
+        </button>
+      ) : null}
     </div>
   )
 }

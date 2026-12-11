@@ -9,6 +9,7 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-logo: var(--logo-bg);
   --radius-base: var(--radius);
   --font-sans: var(--font-stack);
   --font-serif: var(--font-stack);
