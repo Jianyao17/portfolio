@@ -65,13 +65,15 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
     <section id="projects" aria-labelledby="projects-title" className="scroll-mt-24 py-12 sm:py-16">
       <RevealOnScroll>
         <Container>
-          <SectionHeading id="projects-title" index="04" title={t('projects.title')} />
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-            <LocaleText text={t('projects.intro')} />
-          </p>
+          <SectionHeading
+            id="projects-title"
+            index="04"
+            title={t('projects.title')}
+            description={t('projects.intro')}
+          />
 
           {usedCategories.length > 0 ? (
-            <div className="mt-8" role="group" aria-label={t('projects.filterLabel')}>
+            <div className="mt-6" role="group" aria-label={t('projects.filterLabel')}>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -107,11 +109,11 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
           ) : null}
 
           {visibleProjects.length === 0 ? (
-            <p className="mt-10 text-sm text-muted">
+            <p className="mt-8 text-sm text-muted">
               <LocaleText text={t('projects.empty')} />
             </p>
           ) : (
-            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {visibleProjects.map((project) => {
                 const sourceIndex = projects.findIndex((item) => item.id === project.id) + 1
 

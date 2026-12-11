@@ -51,10 +51,15 @@ export const Experience = ({ experiences }: ExperienceProps) => {
     >
       <Container>
         <RevealOnScroll>
-          <SectionHeading id="experience-title" index="03" title={t('experience.title')} />
+          <SectionHeading
+            id="experience-title"
+            index="03"
+            title={t('experience.title')}
+            description={t('experience.intro')}
+          />
         </RevealOnScroll>
 
-        <div className="relative mt-10">
+        <div className="relative mt-6">
           <motion.span
             aria-hidden="true"
             className="absolute top-3 bottom-3 left-[7px] w-px origin-top bg-border"

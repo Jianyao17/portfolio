@@ -29,9 +29,10 @@ export const Specializations = ({ specializations, skills }: SpecializationsProp
             id="specializations-title"
             index="02"
             title={t('specializations.title')}
+            description={t('specializations.intro')}
           />
 
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2">
             {specializations.map((item) => (
               <li key={item.id}>
                 <a

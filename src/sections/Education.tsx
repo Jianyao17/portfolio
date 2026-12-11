@@ -34,9 +34,14 @@ export const Education = ({ education }: EducationProps) => {
     >
       <RevealOnScroll>
         <Container>
-          <SectionHeading id="education-title" index="05" title={t('education.title')} />
+          <SectionHeading
+            id="education-title"
+            index="05"
+            title={t('education.title')}
+            description={t('education.intro')}
+          />
 
-          <ul className="mt-10 space-y-4">
+          <ul className="mt-6 space-y-4">
             {education.map((entry) => (
               <li key={entry.id}>
                 <article className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum relative cursor-pointer rounded-[1.25rem] border border-border bg-surface/60 p-5 backdrop-blur-md sm:p-6 [&_a]:relative [&_a]:z-10">
