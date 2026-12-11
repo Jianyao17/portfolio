@@ -35,9 +35,9 @@ describe('localizeContent', () => {
     expect(typeof content.profile.avatar?.width).toBe('number')
     expect(content.projects[0]?.categoryIds).toEqual(portfolio.projects[0]?.categoryIds)
 
-    const ongoing = content.experiences.find((entry) => entry.period.end === null)
-    expect(ongoing).toBeDefined()
-    expect(ongoing?.period.end).toBeNull()
+    const experience = content.experiences[0]
+    expect(experience?.period.end).toBe(portfolio.experiences[0]?.period.end)
+    expect(typeof experience?.period.end).toBe('string')
 
     const projectWithoutMedia = content.projects.find((project) => project.media === undefined)
     expect(projectWithoutMedia).toBeDefined()

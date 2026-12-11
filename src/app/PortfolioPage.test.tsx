@@ -14,6 +14,7 @@ const renderDesign = () =>
 
 beforeEach(() => {
   window.localStorage.clear()
+  Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 })
 })
 
 afterEach(() => {
@@ -60,15 +61,15 @@ describe('PortfolioPage', () => {
   it('opens a project dialog, steps through its media, and closes with escape', async () => {
     renderDesign()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Lihat detail: Kasirin' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lihat detail: Github-Analyzer' }))
 
-    const dialog = screen.getByRole('dialog', { name: 'Kasirin' })
+    const dialog = screen.getByRole('dialog', { name: 'Github-Analyzer' })
     expect(within(dialog).getByRole('button', { name: 'Tutup' })).toHaveFocus()
     expect(
-      within(dialog).getByRole('img', { name: 'Halaman transaksi Kasirin' }),
+      within(dialog).getByRole('img', { name: 'Halaman analisis Github-Analyzer' }),
     ).toBeInTheDocument()
     expect(
-      within(dialog).getByRole('img', { name: 'Halaman laporan stok Kasirin' }),
+      within(dialog).getByRole('img', { name: 'Visualisasi graf Github-Analyzer' }),
     ).toBeInTheDocument()
     expect(within(dialog).getByRole('button', { name: 'Gambar berikutnya' })).toBeInTheDocument()
 
@@ -80,8 +81,8 @@ describe('PortfolioPage', () => {
   it('closes the image preview before the project dialog on escape', async () => {
     renderDesign()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Lihat detail: Kasirin' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Halaman transaksi Kasirin' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lihat detail: Github-Analyzer' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Halaman analisis Github-Analyzer' }))
 
     expect(screen.getByRole('dialog', { name: 'Pratinjau gambar' })).toBeInTheDocument()
 
@@ -90,7 +91,7 @@ describe('PortfolioPage', () => {
     await waitFor(() =>
       expect(screen.queryByRole('dialog', { name: 'Pratinjau gambar' })).not.toBeInTheDocument(),
     )
-    expect(screen.getByRole('dialog', { name: 'Kasirin' })).toBeInTheDocument()
+    expect(screen.getByRole('dialog', { name: 'Github-Analyzer' })).toBeInTheDocument()
 
     fireEvent.keyDown(document, { key: 'Escape' })
 
@@ -101,8 +102,8 @@ describe('PortfolioPage', () => {
   it('zooms a project image into a full-page preview', async () => {
     renderDesign()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Lihat detail: Kasirin' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Halaman transaksi Kasirin' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Lihat detail: Github-Analyzer' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Halaman analisis Github-Analyzer' }))
 
     const preview = screen.getByRole('dialog', { name: 'Pratinjau gambar' })
     fireEvent.click(within(preview).getByRole('button', { name: 'Tutup' }))
@@ -132,9 +133,7 @@ describe('PortfolioPage', () => {
   it('expands an experience card', () => {
     renderDesign()
 
-    const card = screen
-      .getByRole('heading', { name: 'Magang Pengembang Frontend' })
-      .closest('article')
+    const card = screen.getByRole('heading', { name: 'Web Developer Intern' }).closest('article')
 
     if (!(card instanceof HTMLElement)) {
       throw new Error('Experience card not found')
@@ -145,5 +144,30 @@ describe('PortfolioPage', () => {
 
     fireEvent.click(toggle)
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  it('shows a short description without a show/hide control', () => {
+    renderDesign()
+
+    const card = screen
+      .getByRole('heading', { name: 'Teknik Jaringan Komputer' })
+      .closest('article')
+
+    if (!(card instanceof HTMLElement)) {
+      throw new Error('Education card not found')
+    }
+
+    expect(within(card).queryByRole('button', { name: 'Lihat detail' })).not.toBeInTheDocument()
+  })
+
+  it('shows a scroll-to-top control after scrolling', () => {
+    renderDesign()
+
+    expect(screen.queryByRole('button', { name: 'Kembali ke atas' })).not.toBeInTheDocument()
+
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 400 })
+    fireEvent.scroll(window)
+
+    expect(screen.getByRole('button', { name: 'Kembali ke atas' })).toBeInTheDocument()
   })
 })
