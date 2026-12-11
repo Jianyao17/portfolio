@@ -41,29 +41,29 @@ The language can be forced with `?lang=id` or `?lang=en`.
 
 ```
 src/
-├─ app/                 # shell: providers, PortfolioPage (page composition)
+├─ app/                 # shell: LocaleProvider, PortfolioPage (page composition)
 ├─ sections/            # page sections: hero, specializations, experience,
 │                       # projects, education
 ├─ components/
 │  ├─ layout/           # Navbar, Footer, Starfield (page background)
-│  ├─ portfolio/        # ProjectCard, ProjectDetailDialog, EntryDetails,
-│  │                    # ExpandableDetails, CredentialPanel, OrganizationMark
-│  ├─ ui/               # Container, SectionHeading, LocaleText, Reveal,
-│  │                    # SocialLinks, IconLink, ZoomableImage, SkillBadge,
+│  ├─ portfolio/        # ProjectCard, ProjectDialog, Disclosure,
+│  │                    # CredentialPanel, OrganizationMark
+│  ├─ ui/               # Container, SectionHeading, LocaleText, RevealOnScroll,
+│  │                    # SocialLinks, IconLink, ImagePreview, SkillBadge,
 │  │                    # ThemeToggle, SkipLink
-│  └─ icons/            # SkillIcon, SocialIcon
+│  └─ icons/            # index.tsx — SkillIcon + SocialIcon
 ├─ assets/              # placeholder images imported by content
 ├─ content/             # types.ts (model) + index.ts (one bilingual portfolio)
-├─ i18n/                # locales, dictionaries, provider, localize.ts
+├─ i18n/                # locales (config+storage+context+hook), LocaleProvider,
+│                       # dictionaries, localize.ts
 ├─ lib/
 │  ├─ theme.ts          # app-wide light/dark theme store + useTheme hook
 │  ├─ cn.ts             # clsx + tailwind-merge
 │  ├─ skills.ts         # skill/category id-to-label lookups
-│  ├─ format-period.ts  # locale-aware date-range labels
-│  ├─ format-place.ts   # "city, country" label
-│  ├─ links.ts          # new-tab props only for http(s) links
+│  ├─ format.ts         # locale-aware date-range + place labels
+│  ├─ links.ts          # new-tab props + link/social icon helpers
 │  ├─ scroll-lock.ts    # nested body-scroll lock for dialogs
-│  └─ locale-wave.ts    # ripple origin for the language switch
+│  └─ locale-ripple.ts  # useLocaleRipple + language-switch ripple origin
 ├─ styles/              # tailwind entry + design tokens
 ├─ test/setup.ts
 └─ main.tsx

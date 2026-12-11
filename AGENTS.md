@@ -30,28 +30,28 @@ npm run test:watch
 
 ## 3. Repository map
 
-| Path                           | Responsibility                                                                                                                                                  |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/main.tsx`                 | DOM entry; mounts `<App />` in StrictMode.                                                                                                                      |
-| `src/app/App.tsx`              | App shell: providers + skip link + `<PortfolioPage />`.                                                                                                         |
-| `src/app/PortfolioPage.tsx`    | Page composition: Navbar, `<main id="main-content">`, sections, Footer.                                                                                         |
-| `src/app/providers.tsx`        | Composes app-wide providers (locale).                                                                                                                           |
-| `src/sections/`                | Page sections: Hero, Specializations, Experience, Projects, Education.                                                                                          |
-| `src/components/layout/`       | Navbar, Footer, and Starfield (page background).                                                                                                                |
-| `src/components/portfolio/`    | Feature components used by sections (cards, dialog, disclosure, credentials).                                                                                   |
-| `src/components/ui/`           | Shared primitives (`Container`, `SectionHeading`, `LocaleText`, `Reveal`, `SkillBadge`, `ThemeToggle`, `SkipLink`, `ZoomableImage`, `SocialLinks`, `IconLink`). |
-| `src/components/icons/`        | Shared icons (`SkillIcon`, `SocialIcon`) as `currentColor` glyphs.                                                                                              |
-| `src/assets/`                  | Placeholder images imported by content (profile, projects, experience, education) and design artwork.                                                           |
-| `src/content/`                 | `types.ts` (content model) + `index.ts` (one bilingual `portfolio` object).                                                                                     |
-| `src/i18n/`                    | Locales, dictionaries, provider/hook, storage, and `localize.ts`.                                                                                               |
-| `src/lib/theme.ts`             | App-wide light/dark theme store and `useTheme()` hook.                                                                                                          |
-| `src/lib/cn.ts`                | `clsx` + `tailwind-merge` class helper.                                                                                                                         |
-| `src/lib/skills.ts`            | Id-to-label lookups for skills and project categories.                                                                                                          |
-| `src/lib/format-period.ts`     | Locale-aware `YYYY-MM` range formatting ("Agu 2025 – Sekarang").                                                                                                |
-| `src/styles/`                  | Tailwind entry (`index.css`) and design tokens (`tokens.css`).                                                                                                  |
-| `src/test/setup.ts`            | jest-dom, cleanup, jsdom polyfills.                                                                                                                             |
-| `scripts/postbuild.mjs`        | Copies `dist/index.html` to `dist/404.html`.                                                                                                                    |
-| `.github/workflows/deploy.yml` | GitHub Pages build + deploy.                                                                                                                                    |
+| Path                           | Responsibility                                                                                                                                                         |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/main.tsx`                 | DOM entry; mounts `<App />` in StrictMode.                                                                                                                             |
+| `src/app/App.tsx`              | App shell: `LocaleProvider` + skip link + `<PortfolioPage />`.                                                                                                         |
+| `src/app/PortfolioPage.tsx`    | Page composition: Navbar, `<main id="main-content">`, sections, Footer.                                                                                                |
+| `src/sections/`                | Page sections: Hero, Specializations, Experience, Projects, Education.                                                                                                 |
+| `src/components/layout/`       | Navbar, Footer, and Starfield (page background).                                                                                                                       |
+| `src/components/portfolio/`    | Feature components used by sections (cards, `ProjectDialog`, `Disclosure`, credentials).                                                                               |
+| `src/components/ui/`           | Shared primitives (`Container`, `SectionHeading`, `LocaleText`, `RevealOnScroll`, `SkillBadge`, `ThemeToggle`, `SkipLink`, `ImagePreview`, `SocialLinks`, `IconLink`). |
+| `src/components/icons/`        | Shared icons (`SkillIcon`, `SocialIcon`) in `index.tsx` as `currentColor` glyphs.                                                                                      |
+| `src/assets/`                  | Placeholder images imported by content (profile, projects, experience, education) and design artwork.                                                                  |
+| `src/content/`                 | `types.ts` (content model) + `index.ts` (one bilingual `portfolio` object).                                                                                            |
+| `src/i18n/`                    | `locales.ts` (config/storage/context/hook), `LocaleProvider`, dictionaries, and `localize.ts`.                                                                         |
+| `src/lib/theme.ts`             | App-wide light/dark theme store and `useTheme()` hook.                                                                                                                 |
+| `src/lib/cn.ts`                | `clsx` + `tailwind-merge` class helper.                                                                                                                                |
+| `src/lib/skills.ts`            | Id-to-label lookups for skills and project categories.                                                                                                                 |
+| `src/lib/format.ts`            | Locale-aware `YYYY-MM` range and place formatting.                                                                                                                     |
+| `src/lib/locale-ripple.ts`     | `useLocaleRipple` + the language-switch ripple origin store.                                                                                                           |
+| `src/styles/`                  | Tailwind entry (`index.css`) and design tokens (`tokens.css`).                                                                                                         |
+| `src/test/setup.ts`            | jest-dom, cleanup, jsdom polyfills.                                                                                                                                    |
+| `scripts/postbuild.mjs`        | Copies `dist/index.html` to `dist/404.html`.                                                                                                                           |
+| `.github/workflows/deploy.yml` | GitHub Pages build + deploy.                                                                                                                                           |
 
 ## 4. React best practices
 
