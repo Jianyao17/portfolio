@@ -47,7 +47,7 @@ export const Experience = ({ experiences }: ExperienceProps) => {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="scroll-mt-24 py-16 sm:py-24"
+      className="scroll-mt-24 py-12 sm:py-16"
     >
       <Container>
         <RevealOnScroll>
@@ -141,7 +141,7 @@ export const Experience = ({ experiences }: ExperienceProps) => {
                     </div>
                   </div>
 
-                  <div className="mt-2">
+                  <div className="mt-3">
                     <Disclosure
                       summary={entry.summary}
                       highlights={entry.highlights}

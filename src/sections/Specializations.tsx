@@ -21,7 +21,7 @@ export const Specializations = ({ specializations, skills }: SpecializationsProp
     <section
       id="specializations"
       aria-labelledby="specializations-title"
-      className="scroll-mt-24 py-16 sm:py-24"
+      className="scroll-mt-24 py-12 sm:py-16"
     >
       <RevealOnScroll>
         <Container>

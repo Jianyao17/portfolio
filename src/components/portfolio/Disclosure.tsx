@@ -51,7 +51,7 @@ export const Disclosure = ({ summary, highlights, media, children }: DisclosureP
               transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
               className="overflow-hidden"
             >
-              <div className="space-y-2 pt-2">
+              <div className="space-y-4 pt-2">
                 {highlights && highlights.length > 0 ? (
                   <ul className="list-disc space-y-1 pl-5 text-sm text-muted marker:text-accent">
                     {/* Highlight strings change with the locale, so the index is the

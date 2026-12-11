@@ -38,7 +38,7 @@ export const Hero = ({ profile, hero }: HeroProps) => {
 
   return (
     <header className="relative">
-      <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16 lg:py-24">
+      <Container className="grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-16 lg:py-20">
         <div className="order-2 lg:order-1">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 10 }}

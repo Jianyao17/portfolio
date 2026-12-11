@@ -62,7 +62,7 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
   }
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="scroll-mt-24 py-16 sm:py-24">
+    <section id="projects" aria-labelledby="projects-title" className="scroll-mt-24 py-12 sm:py-16">
       <RevealOnScroll>
         <Container>
           <SectionHeading id="projects-title" index="04" title={t('projects.title')} />

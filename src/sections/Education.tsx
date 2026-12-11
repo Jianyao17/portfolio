@@ -30,7 +30,7 @@ export const Education = ({ education }: EducationProps) => {
     <section
       id="education"
       aria-labelledby="education-title"
-      className="scroll-mt-24 py-16 sm:py-24"
+      className="scroll-mt-24 py-12 sm:py-16"
     >
       <RevealOnScroll>
         <Container>
@@ -97,7 +97,7 @@ export const Education = ({ education }: EducationProps) => {
                   ) : null}
 
                   {entry.description || entry.credential ? (
-                    <div className="mt-2">
+                    <div className="mt-3">
                       <Disclosure
                         summary={entry.description ?? ''}
                         media={entry.credential ? undefined : entry.media}
