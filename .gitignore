@@ -29,3 +29,6 @@ Thumbs.db
 
 # TypeScript build info
 *.tsbuildinfo
+
+# Planning notes (kept local, not tracked)
+docs/
