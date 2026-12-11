@@ -48,7 +48,7 @@ export type OrganizationRef = {
   /** Official name, never translated: "Dicoding Indonesia", "PT Contoh". */
   readonly name: string
   readonly href?: string
-  readonly logo?: ImageAsset
+  readonly logo?: OrganizationLogo
 }
 
 export type ImageAsset = {
@@ -63,6 +63,11 @@ export type ImageAsset = {
   readonly caption?: LocalizedText
   /** true for purely decorative images; alt may then be empty in both locales. */
   readonly decorative?: boolean
+}
+
+export type OrganizationLogo = ImageAsset & {
+  /** How the logo fills its circular mark. Defaults to 'cover'. */
+  readonly fit?: 'cover' | 'contain'
 }
 
 export type Place = {
@@ -106,20 +111,38 @@ export type Hero = {
 export type SkillId = string
 
 export type SkillIconKey =
-  | 'react'
+  | 'php'
+  | 'laravel'
+  | 'javascript'
   | 'typescript'
-  | 'tailwind-css'
-  | 'nextjs'
+  | 'react'
+  | 'vue'
   | 'nodejs'
+  | 'python'
+  | 'dotnet'
   | 'postgresql'
-  | 'figma'
+  | 'mysql'
+  | 'redis'
+  | 'tailwind-css'
+  | 'docker'
+  | 'github-actions'
+  | 'bash'
   | 'git'
-  | 'vitest'
-  | 'code'
+  | 'postman'
+  | 'pytest'
+  | 'phpunit'
+  | 'aws'
+  | 'server'
   | 'layers'
+  | 'pipeline'
+  | 'chip'
+  | 'openai'
+  | 'antigravity'
+  | 'claude'
+  | 'opencode'
 
 export type SkillCategoryId =
-  'frontend' | 'backend' | 'mobile' | 'design' | 'data' | 'tooling' | 'soft'
+  'frontend' | 'backend' | 'data' | 'devops' | 'tooling' | 'ai' | 'mobile' | 'design' | 'soft'
 
 export type SkillCategory = {
   readonly id: SkillCategoryId

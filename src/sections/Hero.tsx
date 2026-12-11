@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 
-import keyVisual from '@/assets/starlit-witch/key-visual.jpg'
+import keyVisual from '@/assets/img/key-visual.jpg'
 
 import { Container } from '@/components/ui/Container'
 import { LocaleText } from '@/components/ui/LocaleText'

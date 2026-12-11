@@ -1,15 +1,15 @@
-import avatarImage from '@/assets/profile/avatar.svg'
-import heroIllustration from '@/assets/hero/illustration.svg'
-import internshipDemo from '@/assets/experience/internship-frontend/demo.svg'
-import hackathonAward from '@/assets/experience/hackathon-2025/award.svg'
-import hackathonDemo from '@/assets/experience/hackathon-2025/demo.svg'
-import kasirinCover from '@/assets/projects/kasirin/cover.svg'
-import kasirinShot1 from '@/assets/projects/kasirin/shot-1.svg'
-import kasirinShot2 from '@/assets/projects/kasirin/shot-2.svg'
-import jadwalKelasCover from '@/assets/projects/jadwal-kelas/cover.svg'
-import studiKasusCover from '@/assets/projects/studi-kasus-desain/cover.svg'
-import degreeCertificate from '@/assets/education/s1-informatika/certificate.svg'
-import dicodingCertificate from '@/assets/education/dicoding-web-dasar/certificate.svg'
+import avatarImage from '@/assets/img/profile.png'
+import bnspLogo from '@/assets/logo/bnsp.png'
+import dicodingLogo from '@/assets/logo/dicoding.jpg'
+import pedulyLogo from '@/assets/logo/peduly.png'
+import samsungLogo from '@/assets/logo/samsung.png'
+import untagLogo from '@/assets/logo/untag.png'
+import yppiLogo from '@/assets/logo/yppi.png'
+import githubAnalyzerCover from '@/assets/svg/github-analyzer.svg'
+import githubAnalyzerAnalysis from '@/assets/svg/github-analyzer-analysis.svg'
+import githubAnalyzerGraph from '@/assets/svg/github-analyzer-graph.svg'
+import sambaWebuiCover from '@/assets/svg/samba-nice-webui.svg'
+import parkiranCover from '@/assets/svg/parkiran-web.svg'
 
 import type { PortfolioContent } from './types'
 
@@ -23,308 +23,339 @@ export const portfolio: PortfolioContent = {
   sections: ['hero', 'specializations', 'experience', 'projects', 'education'],
 
   profile: {
-    name: 'Nama Anda',
-    role: { id: 'Pengembang Frontend', en: 'Frontend Developer' },
-    location: { city: 'Bandung', country: 'Indonesia' },
-    email: 'halo@contoh.com',
-    resumeUrl: 'https://contoh.com/cv/nama-anda',
+    name: 'Arief Wiradarma Tan',
+    role: { id: 'Software Engineer', en: 'Software Engineer' },
+    location: { city: 'Surabaya', country: 'Indonesia' },
+    email: 'ariefwt.dev@gmail.com',
     socials: [
+      {
+        id: 'github',
+        href: 'https://github.com/Jianyao17',
+        iconKey: 'github',
+        handle: '@Jianyao17',
+      },
       {
         id: 'linkedin',
         label: { id: 'LinkedIn', en: 'LinkedIn' },
-        href: 'https://contoh.com/linkedin/nama-anda',
+        href: 'https://www.linkedin.com/in/arief-wiradarma-tan',
         iconKey: 'linkedin',
-        handle: '@nama-anda',
-      },
-      {
-        id: 'github',
-        href: 'https://contoh.com/github/nama-anda',
-        iconKey: 'github',
-        handle: '@nama-anda',
+        handle: 'in/arief-wiradarma-tan',
       },
       {
         id: 'email',
-        label: { id: 'Kirim email', en: 'Send email' },
-        href: 'mailto:halo@contoh.com',
+        href: 'mailto:ariefwt.dev@gmail.com',
         iconKey: 'email',
       },
     ],
     avatar: {
       src: avatarImage,
-      alt: { id: 'Potret placeholder Nama Anda', en: 'Placeholder portrait of Nama Anda' },
-      width: 400,
-      height: 400,
+      alt: { id: 'Potret Arief Wiradarma Tan', en: 'Portrait of Arief Wiradarma Tan' },
+      width: 1080,
+      height: 1080,
     },
   },
 
   hero: {
     headline: {
-      id: 'Membangun antarmuka web yang cepat, aksesibel, dan menyenangkan dipakai.',
-      en: 'Building web interfaces that are fast, accessible, and a joy to use.',
+      id: 'Sistem yang mulus untuk pengguna serta rapi untuk developer.',
+      en: 'Systems that stay smooth for users and clean for developers.',
     },
     intro: {
-      id: 'Saya pengembang frontend yang suka mengubah kebutuhan rumit menjadi antarmuka sederhana. Sehari-hari saya menyeimbangkan detail visual dengan performa dan aksesibilitas.',
-      en: 'I am a frontend developer who enjoys turning complicated requirements into simple interfaces. Day to day I balance visual detail with performance and accessibility.',
-    },
-    illustration: {
-      src: heroIllustration,
-      alt: { id: '', en: '' },
-      width: 720,
-      height: 560,
-      decorative: true,
+      id: 'Perkenalkan saya Arief, seorang software engineer dengan pengalaman membangun aplikasi web end-to-end, dari API dan basis data hingga antarmuka dan alur rilis. Saya terbiasa bekerja dengan clean code, pengujian otomatis, dan desain sistem yang mudah dikembangkan.',
+      en: "Hi! I'm Arief, a software engineer with experience building end-to-end web applications, from APIs and databases to interfaces and release pipelines. I work with clean code, automated testing, and system design that is easy to maintain and extend.",
     },
   },
 
   skills: [
-    { id: 'react', name: 'React', categoryId: 'frontend', iconKey: 'react' },
-    { id: 'typescript', name: 'TypeScript', categoryId: 'frontend', iconKey: 'typescript' },
-    { id: 'tailwind-css', name: 'Tailwind CSS', categoryId: 'frontend', iconKey: 'tailwind-css' },
-    { id: 'nextjs', name: 'Next.js', categoryId: 'frontend', iconKey: 'nextjs' },
+    { id: 'php', name: 'PHP', categoryId: 'backend', iconKey: 'php' },
+    { id: 'laravel', name: 'Laravel', categoryId: 'backend', iconKey: 'laravel' },
     { id: 'nodejs', name: 'Node.js', categoryId: 'backend', iconKey: 'nodejs' },
-    { id: 'postgresql', name: 'PostgreSQL', categoryId: 'backend', iconKey: 'postgresql' },
-    { id: 'figma', name: 'Figma', categoryId: 'design', iconKey: 'figma' },
+    { id: 'python', name: 'Python', categoryId: 'backend', iconKey: 'python' },
+    { id: 'dotnet', name: '.NET / C#', categoryId: 'backend', iconKey: 'dotnet' },
+    { id: 'javascript', name: 'JavaScript', categoryId: 'frontend', iconKey: 'javascript' },
+    { id: 'typescript', name: 'TypeScript', categoryId: 'frontend', iconKey: 'typescript' },
+    { id: 'react', name: 'React', categoryId: 'frontend', iconKey: 'react' },
+    { id: 'vue', name: 'Vue 3', categoryId: 'frontend', iconKey: 'vue' },
+    { id: 'tailwind-css', name: 'Tailwind CSS', categoryId: 'frontend', iconKey: 'tailwind-css' },
+    { id: 'postgresql', name: 'PostgreSQL', categoryId: 'data', iconKey: 'postgresql' },
+    { id: 'mysql', name: 'MySQL', categoryId: 'data', iconKey: 'mysql' },
+    { id: 'redis', name: 'Redis', categoryId: 'data', iconKey: 'redis' },
+    { id: 'docker', name: 'Docker', categoryId: 'devops', iconKey: 'docker' },
+    {
+      id: 'github-actions',
+      name: 'GitHub Actions',
+      categoryId: 'devops',
+      iconKey: 'github-actions',
+    },
+    { id: 'bash', name: 'Bash', categoryId: 'devops', iconKey: 'bash' },
+    { id: 'aws', name: 'AWS', categoryId: 'devops', iconKey: 'aws' },
     { id: 'git', name: 'Git', categoryId: 'tooling', iconKey: 'git' },
-    { id: 'vitest', name: 'Vitest', categoryId: 'tooling', iconKey: 'vitest' },
+    { id: 'postman', name: 'Postman', categoryId: 'tooling', iconKey: 'postman' },
+    { id: 'phpunit', name: 'PHPUnit', categoryId: 'tooling', iconKey: 'phpunit' },
+    { id: 'pytest', name: 'pytest', categoryId: 'tooling', iconKey: 'pytest' },
+    { id: 'antigravity', name: 'Antigravity', categoryId: 'ai', iconKey: 'antigravity' },
+    { id: 'chatgpt', name: 'ChatGPT', categoryId: 'ai', iconKey: 'openai' },
+    { id: 'claude', name: 'Claude', categoryId: 'ai', iconKey: 'claude' },
+    { id: 'opencode', name: 'OpenCode', categoryId: 'ai', iconKey: 'opencode' },
   ],
 
   skillCategories: [
-    { id: 'frontend', label: { id: 'Frontend', en: 'Frontend' } },
     { id: 'backend', label: { id: 'Backend', en: 'Backend' } },
-    { id: 'design', label: { id: 'Desain', en: 'Design' } },
+    { id: 'frontend', label: { id: 'Frontend', en: 'Frontend' } },
+    { id: 'data', label: { id: 'Data & Basis Data', en: 'Data & Databases' } },
+    { id: 'devops', label: { id: 'DevOps & Cloud', en: 'DevOps & Cloud' } },
     { id: 'tooling', label: { id: 'Perkakas', en: 'Tooling' } },
+    { id: 'ai', label: { id: 'AI', en: 'AI' } },
   ],
 
   specializations: [
     {
-      id: 'frontend-engineering',
-      title: { id: 'Rekayasa Frontend', en: 'Frontend Engineering' },
+      id: 'backend-engineering',
+      title: { id: 'Backend & API Engineer', en: 'Backend & API Engineer' },
       description: {
-        id: 'Membangun antarmuka yang aksesibel, responsif, dan mudah dirawat dengan React dan TypeScript.',
-        en: 'Building accessible, responsive, and maintainable interfaces with React and TypeScript.',
+        id: 'Merancang API, basis data, dan alur sistem yang aman, konsisten, dan mudah dipelihara.',
+        en: 'Designing secure, consistent, and maintainable APIs, databases, and system flows.',
       },
-      iconKey: 'code',
-      skillIds: ['react', 'typescript', 'tailwind-css'],
+      iconKey: 'server',
+      skillIds: ['php', 'laravel', 'nodejs', 'dotnet', 'postgresql', 'redis'],
     },
     {
-      id: 'fullstack-delivery',
-      title: { id: 'Pengiriman Fullstack', en: 'Fullstack Delivery' },
+      id: 'fullstack-engineering',
+      title: { id: 'Fullstack Engineer', en: 'Fullstack Engineer' },
       description: {
-        id: 'Menghubungkan antarmuka ke API dan basis data agar fitur benar-benar sampai ke pengguna akhir.',
-        en: 'Connecting interfaces to APIs and databases so features actually reach the end user.',
+        id: 'Menyatukan antarmuka dan backend menjadi produk utuh yang cepat digunakan dan mudah dikembangkan.',
+        en: 'Bringing interfaces and backends together into complete products that are fast to use and easy to evolve.',
       },
       iconKey: 'layers',
-      skillIds: ['nextjs', 'nodejs', 'postgresql'],
+      skillIds: ['react', 'typescript', 'vue', 'tailwind-css', 'laravel'],
+    },
+    {
+      id: 'devops-delivery',
+      title: { id: 'DevOps & Delivery', en: 'DevOps & Delivery' },
+      description: {
+        id: 'Membangun alur rilis yang konsisten dan aman lewat otomatisasi pengujian, kontainerisasi, dan deployment.',
+        en: 'Building consistent, safe release pipelines through automated testing, containerization, and deployment.',
+      },
+      iconKey: 'pipeline',
+      skillIds: ['docker', 'github-actions', 'bash', 'git'],
+    },
+    {
+      id: 'ai-native-workflow',
+      title: { id: 'AI-Native Workflow', en: 'AI-Native Workflow' },
+      description: {
+        id: 'Memakai AI sebagai mitra kerja untuk eksplorasi, implementasi, pengujian, dan dokumentasi yang lebih cepat dan teliti.',
+        en: 'Using AI as a working partner to explore, implement, test, and document faster and more carefully.',
+      },
+      iconKey: 'chip',
+      skillIds: ['antigravity', 'chatgpt', 'claude', 'opencode'],
     },
   ],
 
   experiences: [
     {
-      id: 'internship-frontend',
+      id: 'peduly-internship',
       kind: 'internship',
-      title: { id: 'Magang Pengembang Frontend', en: 'Frontend Developer Intern' },
-      organization: { name: 'PT Contoh Teknologi', href: 'https://contoh.com/pt-contoh' },
-      period: { start: '2025-06', end: '2025-08' },
-      location: { city: 'Jakarta', country: 'Indonesia', mode: 'hybrid' },
-      summary: {
-        id: 'Mengembangkan komponen antarmuka untuk dasbor internal bersama tim produk dan desain.',
-        en: 'Built interface components for an internal dashboard alongside the product and design teams.',
-      },
-      highlights: [
-        {
-          id: 'Memangkas waktu muat halaman dasbor sekitar 30 persen.',
-          en: 'Cut the dashboard page load time by roughly 30 percent.',
-        },
-        {
-          id: 'Menulis dokumentasi komponen yang dipakai ulang oleh tiga tim.',
-          en: 'Wrote component documentation reused by three teams.',
-        },
-      ],
-      skillIds: ['react', 'typescript', 'tailwind-css'],
-      links: [
-        { label: { id: 'Lihat demo', en: 'View demo' }, href: 'https://contoh.com/demo/magang' },
-      ],
-      media: [
-        {
-          src: internshipDemo,
+      title: { id: 'Web Developer Intern', en: 'Web Developer Intern' },
+      organization: {
+        name: 'PT Peduly Gotong Royong',
+        href: 'https://peduly.com',
+        logo: {
+          src: pedulyLogo,
           alt: {
-            id: 'Tangkapan layar demo dasbor saat magang',
-            en: 'Screenshot of the internship dashboard demo',
+            id: 'Logo PT Peduly Gotong Royong',
+            en: 'PT Peduly Gotong Royong logo',
           },
-          width: 1200,
-          height: 750,
+          width: 256,
+          height: 256,
         },
-      ],
-    },
-    {
-      id: 'freelance-ui',
-      kind: 'freelance',
-      title: { id: 'Insinyur UI Lepas', en: 'Freelance UI Engineer' },
-      role: { id: 'Kontraktor lepas', en: 'Independent contractor' },
-      organization: { name: 'Klien UMKM Contoh', href: 'https://contoh.com/klien-umkm' },
-      period: { start: '2024-09', end: null },
-      location: { city: 'Bandung', country: 'Indonesia', mode: 'remote' },
+      },
+      period: { start: '2025-09', end: '2026-01' },
+      location: { city: 'Surabaya', country: 'Indonesia' },
       summary: {
-        id: 'Merancang dan membangun situs pemesanan untuk beberapa usaha kecil.',
-        en: 'Designed and built booking sites for several small businesses.',
+        id: 'Membangun fitur backend dan antarmuka untuk platform sosial dan operasional Peduly.',
+        en: "Built backend features and interfaces for Peduly's social and operations platforms.",
       },
       highlights: [
         {
-          id: 'Menyatukan sistem desain ringan untuk mempercepat pekerjaan berikutnya.',
-          en: 'Consolidated a lightweight design system to speed up the next engagements.',
+          id: 'Mengembangkan 10 fitur utama dan 32 endpoint RESTful API dengan Laravel dan MySQL untuk peduly.com, admin, dan desk.',
+          en: 'Developed 10 core features and 32 RESTful API endpoints with Laravel and MySQL for peduly.com, admin, and desk.',
         },
-      ],
-      skillIds: ['nextjs', 'figma', 'tailwind-css'],
-      links: [
         {
-          label: { id: 'Studi kasus', en: 'Case study' },
-          href: 'https://contoh.com/studi-kasus/klien-umkm',
+          id: 'Merefaktor pembayaran Midtrans ke Service Pattern serta menambahkan idempotency check dan perbaikan concurrency callback untuk mencegah duplikasi transaksi.',
+          en: 'Refactored Midtrans payments into a Service Pattern and added idempotency checks plus concurrency fixes to prevent duplicate transactions.',
+        },
+        {
+          id: 'Merancang RBAC, 2FA OTP via email, Activity Logs, QR Code Attendance, dan pembuatan sertifikat otomatis.',
+          en: 'Designed RBAC, email OTP 2FA, Activity Logs, QR Code Attendance, and automated certificate generation.',
+        },
+        {
+          id: 'Membangun antarmuka React dan TypeScript, merapikan komponen dengan Tailwind CSS dan Material UI, serta membuat ToastManager terpusat.',
+          en: 'Built React and TypeScript interfaces, reorganized components with Tailwind CSS and Material UI, and created a centralized ToastManager.',
+        },
+        {
+          id: 'Menyiapkan pipeline GitHub Actions CI/CD untuk deployment staging dan menuntaskan 20 bug sistem, termasuk 3 bug kritis.',
+          en: 'Set up GitHub Actions CI/CD for staging deployments and resolved 20 system bugs, including 3 critical ones.',
         },
       ],
+      skillIds: [
+        'php',
+        'laravel',
+        'mysql',
+        'react',
+        'typescript',
+        'tailwind-css',
+        'github-actions',
+      ],
+      links: [{ label: { id: 'peduly.com', en: 'peduly.com' }, href: 'https://peduly.com' }],
     },
     {
-      id: 'hackathon-2025',
+      id: 'samsung-solve-for-tomorrow-2025',
       kind: 'competition',
-      title: { id: 'Hackathon Nasional 2025', en: 'National Hackathon 2025' },
-      role: { id: 'Ketua Tim', en: 'Team Lead' },
-      organization: { name: 'Penyelenggara Contoh', href: 'https://contoh.com/hackathon' },
+      title: { id: 'Samsung Solve for Tomorrow 2025', en: 'Samsung Solve for Tomorrow 2025' },
+      role: { id: 'Mobile Developer', en: 'Mobile Developer' },
+      organization: {
+        name: 'Samsung Indonesia',
+        logo: {
+          src: samsungLogo,
+          alt: { id: 'Logo Samsung Indonesia', en: 'Samsung Indonesia logo' },
+          width: 600,
+          height: 600,
+        },
+      },
       period: { start: '2025-10', end: '2025-10' },
-      location: { city: 'Surabaya', country: 'Indonesia', mode: 'onsite' },
       summary: {
-        id: 'Memimpin tim berisi empat orang membangun aplikasi kasir dalam 36 jam.',
-        en: 'Led a four-person team to build a point-of-sale app in 36 hours.',
+        id: 'Finalis kategori mahasiswa lewat FITAMORA, aplikasi Android dengan deteksi postur berbasis AI MediaPipe.',
+        en: 'University-category finalist with FITAMORA, an Android app with AI posture detection powered by MediaPipe.',
       },
       highlights: [
         {
-          id: 'Memenangkan kategori produk untuk usaha mikro.',
-          en: 'Won the category for micro-business products.',
+          id: 'Membuat aplikasi Android native dengan deteksi postur AI MediaPipe.',
+          en: 'Built a native Android app with AI posture detection using MediaPipe.',
+        },
+        {
+          id: 'Mencapai babak final Samsung Solve for Tomorrow 2025 kategori Mahasiswa.',
+          en: 'Reached the finals of Samsung Solve for Tomorrow 2025 in the university category.',
         },
       ],
-      skillIds: ['react', 'typescript', 'nodejs'],
       award: {
-        rank: 2,
-        label: { id: 'Juara 2', en: '2nd Place' },
+        label: { id: 'Finalis', en: 'Finalist' },
         scope: { id: 'Nasional', en: 'National' },
-        organizer: 'Penyelenggara Contoh',
+        organizer: 'Samsung Indonesia',
       },
-      media: [
-        {
-          src: hackathonAward,
-          alt: {
-            id: 'Tim menerima penghargaan hackathon',
-            en: 'Team receiving the hackathon award',
-          },
-          width: 1200,
-          height: 750,
-        },
-        {
-          src: hackathonDemo,
-          alt: {
-            id: 'Demo aplikasi kasir saat penjurian',
-            en: 'Point-of-sale app demo during judging',
-          },
-          width: 1200,
-          height: 750,
-        },
-      ],
-      links: [
-        { label: { id: 'Lihat demo', en: 'View demo' }, href: 'https://contoh.com/demo/hackathon' },
-      ],
-      relatedProjectId: 'kasirin',
     },
   ],
 
   projectCategories: [
-    { id: 'web-app', label: { id: 'Aplikasi Web', en: 'Web App' } },
-    { id: 'ui-ux', label: { id: 'UI/UX', en: 'UI/UX' } },
-    { id: 'open-source', label: { id: 'Sumber Terbuka', en: 'Open Source' } },
+    { id: 'fullstack', label: { id: 'Fullstack', en: 'Fullstack' } },
+    { id: 'backend', label: { id: 'Backend & API', en: 'Backend & API' } },
+    { id: 'devops', label: { id: 'DevOps', en: 'DevOps' } },
   ],
 
   projects: [
     {
-      id: 'kasirin',
-      title: { id: 'Kasirin', en: 'Kasirin' },
+      id: 'github-analyzer',
+      title: { id: 'Github-Analyzer', en: 'Github-Analyzer' },
       tagline: {
-        id: 'Aplikasi kasir ringan untuk UMKM',
-        en: 'A lightweight point-of-sale app for small businesses',
+        id: 'Analisis dan visualisasi repositori GitHub',
+        en: 'GitHub repository analysis and visualization',
       },
       description: {
-        id: 'Aplikasi kasir web yang membantu warung mencatat penjualan harian dan stok tanpa perangkat khusus. Antarmukanya dirancang untuk layar kecil dan koneksi lambat.',
-        en: 'A web point-of-sale app that helps small shops record daily sales and stock without special hardware. The interface is designed for small screens and slow connections.',
+        id: 'Aplikasi full-stack untuk menganalisis statistik repositori GitHub dan memetakan struktur kode lintas bahasa sebagai graf AST. Backend terdistribusi .NET 10 dan worker asinkron berjalan di atas Redis Streams, dengan progres real-time lewat SSE.',
+        en: 'A full-stack app that analyzes GitHub repository statistics and maps cross-language code structure as AST graphs. A distributed .NET 10 backend and async worker run on Redis Streams, with real-time progress over SSE.',
       },
-      categoryIds: ['web-app', 'ui-ux'],
-      skillIds: ['react', 'typescript', 'tailwind-css'],
+      categoryIds: ['fullstack', 'backend'],
+      skillIds: ['dotnet', 'vue', 'typescript', 'postgresql', 'redis', 'docker'],
       cover: {
-        src: kasirinCover,
-        alt: { id: 'Tangkapan layar beranda Kasirin', en: 'Kasirin home screen screenshot' },
+        src: githubAnalyzerCover,
+        alt: {
+          id: 'Sampul proyek Github-Analyzer',
+          en: 'Github-Analyzer project cover',
+        },
         width: 1200,
         height: 750,
       },
       media: [
         {
-          src: kasirinShot1,
-          alt: { id: 'Halaman transaksi Kasirin', en: 'Kasirin transaction screen' },
+          src: githubAnalyzerAnalysis,
+          alt: {
+            id: 'Halaman analisis Github-Analyzer',
+            en: 'Github-Analyzer analysis screen',
+          },
           width: 1200,
           height: 750,
         },
         {
-          src: kasirinShot2,
-          alt: { id: 'Halaman laporan stok Kasirin', en: 'Kasirin stock report screen' },
+          src: githubAnalyzerGraph,
+          alt: {
+            id: 'Visualisasi graf Github-Analyzer',
+            en: 'Github-Analyzer graph visualization',
+          },
           width: 1200,
           height: 750,
         },
       ],
       links: [
-        { label: { id: 'Live', en: 'Live' }, href: 'https://contoh.com/kasirin' },
         {
           label: { id: 'Repositori', en: 'Repository' },
-          href: 'https://contoh.com/github/kasirin',
+          href: 'https://github.com/Jianyao17/Github-Analyzer',
         },
       ],
     },
     {
-      id: 'jadwal-kelas',
-      title: { id: 'Jadwal Kelas', en: 'Class Schedule' },
+      id: 'samba-nice-webui',
+      title: { id: 'Samba-Nice-WebUI', en: 'Samba-Nice-WebUI' },
       tagline: {
-        id: 'Penjadwalan kelas yang bisa dibagikan',
-        en: 'Shareable class scheduling',
+        id: 'Manajemen Samba Linux lewat browser',
+        en: 'Browser-based Samba management for Linux',
       },
       description: {
-        id: 'Alat sumber terbuka untuk menyusun jadwal kelas mingguan yang bisa dibagikan lewat tautan. Dosen dan mahasiswa melihat perubahan yang sama secara langsung.',
-        en: 'An open-source tool for composing weekly class schedules that can be shared by link. Lecturers and students see the same changes live.',
+        id: 'Layanan web Python untuk mengelola Samba share, direktori, serta akun dan grup Linux tanpa menyunting konfigurasi manual. Perubahan divalidasi dengan testparm dan dimuat ulang ke smbd tanpa downtime.',
+        en: 'A Python web service for managing Samba shares, directories, and Linux users and groups without editing configuration by hand. Changes are validated with testparm and reloaded into smbd without downtime.',
       },
-      categoryIds: ['web-app', 'open-source'],
-      skillIds: ['nextjs', 'typescript', 'postgresql'],
+      categoryIds: ['devops'],
+      skillIds: ['python', 'docker', 'bash', 'pytest', 'github-actions'],
       cover: {
-        src: jadwalKelasCover,
-        alt: { id: 'Tangkapan layar halaman jadwal kelas', en: 'Class schedule page screenshot' },
-        width: 1200,
-        height: 750,
-      },
-      links: [{ label: { id: 'Live', en: 'Live' }, href: 'https://contoh.com/jadwal-kelas' }],
-    },
-    {
-      id: 'studi-kasus-desain',
-      title: { id: 'Studi Kasus Desain', en: 'Design Case Study' },
-      tagline: {
-        id: 'Catatan proses desain antarmuka',
-        en: 'Notes on an interface design process',
-      },
-      description: {
-        id: 'Dokumentasi proses dari riset pengguna sampai prototipe akhir untuk sebuah aplikasi komunitas. Menjelaskan keputusan desain beserta hasil pengujiannya.',
-        en: 'Documentation of the process from user research to the final prototype for a community app. It explains the design decisions and the test results.',
-      },
-      categoryIds: ['ui-ux'],
-      skillIds: ['figma'],
-      cover: {
-        src: studiKasusCover,
-        alt: { id: 'Sampul studi kasus desain', en: 'Design case study cover' },
+        src: sambaWebuiCover,
+        alt: {
+          id: 'Sampul proyek Samba-Nice-WebUI',
+          en: 'Samba-Nice-WebUI project cover',
+        },
         width: 1200,
         height: 750,
       },
       links: [
         {
-          label: { id: 'Baca studi kasus', en: 'Read case study' },
-          href: 'https://contoh.com/studi-kasus-desain',
+          label: { id: 'Repositori', en: 'Repository' },
+          href: 'https://github.com/Jianyao17/Samba-Nice-WebUI',
+        },
+      ],
+    },
+    {
+      id: 'parkiran-web',
+      title: { id: 'Parkiran Web', en: 'Parkiran Web' },
+      tagline: {
+        id: 'Sistem manajemen parkir berbasis Laravel',
+        en: 'Laravel-based parking management system',
+      },
+      description: {
+        id: 'Aplikasi web untuk mengelola kendaraan, ruang parkir, dan pengguna dengan RBAC yang memisahkan hak akses admin dan pengguna. Status parkir diperbarui real-time lewat Livewire dan logika inti diuji dengan PHPUnit.',
+        en: 'A web app for managing vehicles, parking spaces, and users with RBAC separating admin and user access. Parking status updates in real time through Livewire, and core logic is covered by PHPUnit tests.',
+      },
+      categoryIds: ['backend', 'fullstack'],
+      skillIds: ['php', 'laravel', 'mysql', 'phpunit'],
+      cover: {
+        src: parkiranCover,
+        alt: {
+          id: 'Sampul proyek Parkiran Web',
+          en: 'Parkiran Web project cover',
+        },
+        width: 1200,
+        height: 750,
+      },
+      links: [
+        {
+          label: { id: 'Repositori', en: 'Repository' },
+          href: 'https://github.com/Jianyao17/Parkiran-Web',
         },
       ],
     },
@@ -332,76 +363,146 @@ export const portfolio: PortfolioContent = {
 
   education: [
     {
-      id: 's1-informatika',
+      id: 's1-informatika-untag',
       kind: 'degree',
       title: { id: 'S1 Teknik Informatika', en: 'B.Sc. in Informatics' },
-      institution: { name: 'Universitas Contoh', href: 'https://contoh.com/kampus' },
-      period: { start: '2022-08', end: null },
-      location: { city: 'Bandung', country: 'Indonesia' },
+      institution: {
+        name: 'Universitas 17 Agustus 1945 Surabaya',
+        logo: {
+          src: untagLogo,
+          alt: {
+            id: 'Logo Universitas 17 Agustus 1945 Surabaya',
+            en: 'Universitas 17 Agustus 1945 Surabaya logo',
+          },
+          width: 551,
+          height: 557,
+          fit: 'contain',
+        },
+      },
+      period: { start: '2022-09', end: '2026-08' },
+      location: { city: 'Surabaya', country: 'Indonesia' },
       description: {
-        id: 'Menempuh pendidikan sarjana dengan fokus rekayasa perangkat lunak dan interaksi manusia-komputer.',
-        en: 'Pursuing a bachelor degree focused on software engineering and human-computer interaction.',
+        id: 'Menempuh pendidikan sarjana dengan fokus rekayasa perangkat lunak, basis data, dan interaksi manusia-komputer.',
+        en: 'Pursued a bachelor degree focused on software engineering, databases, and human-computer interaction.',
       },
       highlights: [
         {
-          id: 'Asisten praktikum untuk mata kuliah pemrograman web.',
-          en: 'Teaching assistant for the web programming course.',
+          id: 'Lulus Cumlaude dengan IPK 3,68/4,00.',
+          en: 'Graduated Cumlaude with a 3.68/4.00 GPA.',
+        },
+        {
+          id: 'Mengembangkan sistem analisis lintas bahasa dan visualisasi graf untuk memetakan struktur repositori GitHub sebagai tugas akhir.',
+          en: 'Built a cross-language analysis and graph visualization system to map GitHub repository structure for the final thesis.',
         },
       ],
       degree: {
         level: 'S1',
         field: { id: 'Teknik Informatika', en: 'Informatics' },
-        gpa: { value: 3.72, scale: 4 },
+        gpa: { value: 3.68, scale: 4 },
       },
-      media: [
-        {
-          src: degreeCertificate,
-          alt: {
-            id: 'Gambar placeholder dokumen akademik',
-            en: 'Placeholder image of an academic document',
-          },
-          width: 1200,
-          height: 850,
-        },
-      ],
-      status: 'in-progress',
+      status: 'completed',
     },
     {
-      id: 'dicoding-web-dasar',
+      id: 'smk-yppi-sulung',
+      kind: 'training',
+      title: { id: 'Teknik Jaringan Komputer', en: 'Computer Network Engineering' },
+      institution: {
+        name: 'SMK YPPI Sulung',
+        logo: {
+          src: yppiLogo,
+          alt: { id: 'Logo SMK YPPI Sulung', en: 'SMK YPPI Sulung logo' },
+          width: 512,
+          height: 511,
+          fit: 'contain',
+        },
+      },
+      period: { start: '2019-07', end: '2022-06' },
+      description: {
+        id: 'Mempelajari administrasi jaringan komputer, instalasi sistem operasi, serta troubleshooting perangkat keras dan konektivitas jaringan.',
+        en: 'Studied computer network administration, operating system installation, and troubleshooting for hardware and network connectivity.',
+      },
+      status: 'completed',
+    },
+    {
+      id: 'bnsp-junior-web-developer',
+      kind: 'certification',
+      title: {
+        id: 'Sertifikat Kompetensi Junior Web Developer',
+        en: 'Junior Web Developer Competency Certificate',
+      },
+      institution: {
+        name: 'BNSP / LSP Teknologi Digital',
+        logo: {
+          src: bnspLogo,
+          alt: { id: 'Logo BNSP', en: 'BNSP logo' },
+          width: 500,
+          height: 500,
+          fit: 'contain',
+        },
+      },
+      period: { start: '2026-01', end: '2026-01' },
+      description: {
+        id: 'Sertifikasi kompetensi profesional untuk pengembangan aplikasi web.',
+        en: 'Professional competency certification for web application development.',
+      },
+      credential: {
+        issuedAt: '2026-01',
+        skillIds: ['php', 'laravel', 'javascript', 'typescript'],
+      },
+      status: 'completed',
+    },
+    {
+      id: 'dicoding-backend-javascript',
       kind: 'course',
       title: {
-        id: 'Belajar Dasar Pemrograman Web',
-        en: 'Web Programming Fundamentals',
+        id: 'Belajar Back-End Pemula dengan JavaScript',
+        en: 'Back-End Fundamentals with JavaScript',
       },
-      institution: { name: 'Dicoding Indonesia', href: 'https://contoh.com/dicoding' },
-      period: { start: '2024-03', end: '2024-03' },
+      institution: {
+        name: 'Dicoding Indonesia',
+        logo: {
+          src: dicodingLogo,
+          alt: { id: 'Logo Dicoding Indonesia', en: 'Dicoding Indonesia logo' },
+          width: 700,
+          height: 700,
+        },
+      },
+      period: { start: '2025-01', end: '2025-01' },
       description: {
-        id: 'Kelas dasar yang membahas struktur HTML, CSS, dan JavaScript untuk membangun halaman web pertama.',
-        en: 'An introductory course covering HTML, CSS, and JavaScript to build a first web page.',
+        id: 'Kelas pengantar pengembangan backend dengan JavaScript.',
+        en: 'An introductory course on backend development with JavaScript.',
       },
-      highlights: [
-        {
-          id: 'Menyelesaikan seluruh kuis dan proyek akhir dengan nilai baik.',
-          en: 'Completed all quizzes and the final project with a good score.',
-        },
-      ],
       credential: {
-        id: 'CERT-0001-2024',
-        url: 'https://contoh.com/sertifikat/0001',
-        issuedAt: '2024-03',
-        skillIds: ['typescript'],
+        issuedAt: '2025-01',
+        skillIds: ['javascript', 'nodejs'],
       },
-      media: [
-        {
-          src: dicodingCertificate,
-          alt: {
-            id: 'Sertifikat kelas dasar pemrograman web',
-            en: 'Certificate for the web programming fundamentals course',
-          },
-          width: 1200,
-          height: 850,
+      status: 'completed',
+    },
+    {
+      id: 'dicoding-aws-cloud-gen-ai',
+      kind: 'course',
+      title: {
+        id: 'Belajar Dasar Cloud dan Gen AI di AWS',
+        en: 'Cloud and Gen AI Fundamentals on AWS',
+      },
+      institution: {
+        name: 'Dicoding Indonesia',
+        logo: {
+          src: dicodingLogo,
+          alt: { id: 'Logo Dicoding Indonesia', en: 'Dicoding Indonesia logo' },
+          width: 700,
+          height: 700,
         },
-      ],
+      },
+      period: { start: '2025-01', end: '2025-01' },
+      description: {
+        id: 'Pengantar layanan cloud AWS dan pemanfaatan generative AI untuk alur kerja pengembangan.',
+        en: 'An introduction to AWS cloud services and using generative AI in development workflows.',
+      },
+      credential: {
+        issuedAt: '2025-01',
+        skillIds: ['aws'],
+      },
       status: 'completed',
     },
   ],
