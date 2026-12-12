@@ -24,6 +24,7 @@ export const portfolio: PortfolioContent = {
 
   profile: {
     name: 'Arief Wiradarma Tan',
+    domain: 'ariefwt.dev',
     role: { id: 'Software Engineer', en: 'Software Engineer' },
     location: { city: 'Surabaya', country: 'Indonesia' },
     email: 'ariefwt.dev@gmail.com',

@@ -84,6 +84,8 @@ export type SectionId = 'hero' | 'specializations' | 'experience' | 'projects' |
 
 export type Profile = {
   readonly name: string
+  /** Brand shown in the navbar; the UI accents the dot. */
+  readonly domain: string
   readonly role: LocalizedText
   readonly location: Place
   readonly email: string

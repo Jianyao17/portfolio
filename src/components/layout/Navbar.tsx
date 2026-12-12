@@ -24,28 +24,46 @@ export const Navbar = () => {
     { href: '#education', label: t('education.title') },
   ]
 
+  // "ariefwt.dev" is rendered with the dot in the accent colour.
+  const domain = content.profile.domain
+  const domainDot = domain.indexOf('.')
+  const brandName = domainDot === -1 ? domain : domain.slice(0, domainDot)
+  const brandTld = domainDot === -1 ? null : domain.slice(domainDot + 1)
+
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-bg">
-      <Container className="grid grid-cols-[auto_1fr_auto] items-center gap-x-1 px-4 py-3 sm:grid-cols-[1fr_auto_1fr] sm:gap-x-4 sm:px-8">
+      <Container className="grid grid-cols-[1fr_auto] items-center gap-x-1 px-4 py-3 sm:gap-x-4 sm:px-8 md:grid-cols-[1fr_auto_1fr]">
         <a
           href="#main-content"
           aria-label={content.profile.name}
-          className="hidden items-center justify-self-start sm:inline-flex"
+          className="group hidden min-h-10 items-center gap-2 justify-self-start rounded-md md:inline-flex"
         >
-          <span className="hidden font-serif text-sm font-semibold text-fg sm:inline">
-            {content.profile.name}
+          <span
+            aria-hidden="true"
+            className="sw-bg-gold h-1.5 w-1.5 shrink-0 rotate-45 transition-transform duration-300 group-hover:rotate-90 motion-reduce:transition-none"
+          />
+          <span className="font-serif text-base font-semibold tracking-tight text-fg">
+            {brandName}
+            {brandTld === null ? null : (
+              <>
+                <span className="text-accent">.</span>
+                <span className="font-normal text-muted transition-colors duration-200 group-hover:text-fg">
+                  {brandTld}
+                </span>
+              </>
+            )}
           </span>
         </a>
 
         <nav
           aria-label={t('nav.primary')}
-          className="flex min-w-0 items-center justify-start gap-0.5 sm:justify-center sm:gap-2"
+          className="flex min-w-0 items-center justify-start gap-0.5 sm:gap-2 md:justify-center"
         >
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-10 items-center rounded-full px-1.5 text-xs font-medium tracking-wide whitespace-nowrap text-muted transition-colors duration-200 hover:bg-surface hover:text-fg sm:px-3 sm:text-sm"
+              className="inline-flex min-h-10 items-center rounded-full px-2 text-sm font-medium tracking-wide whitespace-nowrap text-muted transition-colors duration-200 hover:bg-surface hover:text-fg sm:px-3"
             >
               <LocaleText text={link.label} />
             </a>
@@ -69,7 +87,7 @@ export const Navbar = () => {
             <span
               aria-hidden="true"
               className={cn(
-                'absolute inset-y-0.5 left-0.5 w-[calc(50%-0.125rem)] rounded-full bg-accent transition-transform duration-300 ease-out motion-reduce:transition-none',
+                'absolute top-0.5 left-0.5 aspect-square h-7 rounded-full bg-accent transition-transform duration-300 ease-out motion-reduce:transition-none sm:h-8',
                 locale === 'en' && 'translate-x-full',
               )}
             />
@@ -78,7 +96,7 @@ export const Navbar = () => {
                 key={value}
                 lang={value}
                 className={cn(
-                  'relative z-10 inline-flex min-h-8 min-w-7 items-center justify-center px-1 text-[0.65rem] font-medium transition-colors duration-200 sm:min-w-9 sm:px-2 sm:text-xs',
+                  'relative z-10 inline-flex h-7 w-7 items-center justify-center text-[0.7rem] font-medium transition-colors duration-200 sm:h-8 sm:w-8 sm:text-xs',
                   locale === value ? 'text-accent-fg' : 'text-muted',
                 )}
               >
