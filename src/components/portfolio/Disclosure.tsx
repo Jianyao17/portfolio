@@ -75,11 +75,18 @@ export const Disclosure = ({ summary, highlights, media, children }: DisclosureP
             >
               <div className="space-y-4 pt-2">
                 {highlights && highlights.length > 0 ? (
-                  <ul className="list-disc space-y-1 pl-5 text-sm text-muted marker:text-accent">
+                  <ul className="space-y-1 text-sm text-muted">
                     {/* Highlight strings change with the locale, so the index is the
                         only stable key; keying on the text itself would remount the row. */}
                     {highlights.map((highlight, index) => (
-                      <li key={index}>
+                      <li key={index} className="relative pl-5">
+                        {/* Drawn marker instead of list-disc: the highlight text is an
+                            inline-block (for the locale ripple), which would drop a
+                            native marker to the last wrapped line. */}
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-[0.55em] left-1.5 h-[0.35em] w-[0.35em] rounded-full bg-accent"
+                        />
                         <LocaleText text={highlight} />
                       </li>
                     ))}
