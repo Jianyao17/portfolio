@@ -38,7 +38,7 @@ export const Specializations = ({ specializations, skills }: SpecializationsProp
                 <a
                   href="#projects"
                   aria-label={item.title}
-                  className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum relative flex h-full flex-col rounded-[1.25rem] border border-border bg-surface/60 p-6 backdrop-blur-md sm:p-7"
+                  className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum relative flex h-full flex-col rounded-[1.25rem] border border-border bg-surface/75 p-6 sm:p-7"
                 >
                   <span aria-hidden="true" className="sw-card-sheen" />
                   <span className="sw-text-gold inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-bg">

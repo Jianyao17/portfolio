@@ -275,7 +275,13 @@
   mix-blend-mode: screen;
 }
 
-/* ---- moonlit vellum cards (project, specialization, timeline) ---- */
+/* ---- moonlit vellum cards (project, specialization, timeline) ----
+ *
+ * Cards deliberately avoid `backdrop-filter`: Chromium can leave a composited
+ * backdrop layer's contents stale after a theme or locale repaint (the card
+ * shows only its background until hover forces a re-raster), so the surface
+ * tint is raised instead of blurring what is behind the card.
+ */
 
 .sw-card-glow {
   transition:

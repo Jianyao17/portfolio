@@ -17,7 +17,7 @@ export const ProjectCard = ({ project, categories, skills, index, onOpen }: Proj
   const { t } = useLocale()
 
   return (
-    <article className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum sw-zoom relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[1.25rem] border border-border bg-surface/60 backdrop-blur-md">
+    <article className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum sw-zoom relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[1.25rem] border border-border bg-surface/75">
       <span aria-hidden="true" className="sw-card-sheen" />
       <button
         type="button"

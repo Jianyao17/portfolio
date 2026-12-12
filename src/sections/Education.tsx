@@ -44,7 +44,7 @@ export const Education = ({ education }: EducationProps) => {
           <ul className="mt-6 space-y-4">
             {education.map((entry) => (
               <li key={entry.id}>
-                <article className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum relative cursor-pointer rounded-[1.25rem] border border-border bg-surface/60 p-5 backdrop-blur-md sm:p-6 [&_a]:relative [&_a]:z-10">
+                <article className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum relative cursor-pointer rounded-[1.25rem] border border-border bg-surface/75 p-5 sm:p-6 [&_a]:relative [&_a]:z-10">
                   <span aria-hidden="true" className="sw-card-sheen" />
                   <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-x-6 sm:gap-y-1">
                     <div className="min-w-0 sm:col-start-1 sm:row-start-1">

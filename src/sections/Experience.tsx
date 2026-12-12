@@ -86,7 +86,7 @@ export const Experience = ({ experiences }: ExperienceProps) => {
                   aria-hidden="true"
                   className="sw-bg-gold absolute top-7 left-[1px] h-3.5 w-3.5 rotate-45 rounded-[2px] ring-4 ring-bg"
                 />
-                <article className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum relative cursor-pointer rounded-[1.25rem] border border-border bg-surface/60 p-5 backdrop-blur-md sm:p-6 [&_a]:relative [&_a]:z-10">
+                <article className="sw-lift sw-hover-gold sw-card-glow sw-card-vellum relative cursor-pointer rounded-[1.25rem] border border-border bg-surface/75 p-5 sm:p-6 [&_a]:relative [&_a]:z-10">
                   <span aria-hidden="true" className="sw-card-sheen" />
                   <div className="flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-6">
                     <p className="sw-text-gold-ink text-[0.7rem] font-medium tracking-[0.2em] uppercase sm:col-start-1 sm:row-start-1">
