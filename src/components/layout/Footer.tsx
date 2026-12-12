@@ -36,9 +36,6 @@ export const Footer = ({ profile, socials }: FooterProps) => {
               <p className="font-serif text-lg font-semibold whitespace-nowrap text-fg">
                 {profile.name}
               </p>
-              <span aria-hidden="true" className="text-sm text-muted">
-                ·
-              </span>
               <p className="text-sm text-muted">
                 <LocaleText text={profile.role} />
               </p>
