@@ -1,5 +1,11 @@
 import avatarImage from '@/assets/img/profile.png'
-import bnspLogo from '@/assets/logo/bnsp.png'
+import dicodingAwsCert from '@/assets/img/cert/dicoding-aws-cloud-genai.png'
+import dicodingBackendCert from '@/assets/img/cert/dicoding-backend-js.png'
+import dicodingJsCert from '@/assets/img/cert/dicoding-js-dasar.png'
+import englishScoreCert from '@/assets/img/cert/englishscore-c1.png'
+import pedulyCert from '@/assets/img/cert/peduly-internship.png'
+import samsungCert from '@/assets/img/cert/samsung-sft-2025.png'
+import britishCouncilLogo from '@/assets/logo/british-council.png'
 import dicodingLogo from '@/assets/logo/dicoding.jpg'
 import pedulyLogo from '@/assets/logo/peduly.png'
 import samsungLogo from '@/assets/logo/samsung.png'
@@ -207,6 +213,17 @@ export const portfolio: PortfolioContent = {
         'tailwind-css',
         'github-actions',
       ],
+      media: [
+        {
+          src: pedulyCert,
+          alt: {
+            id: 'Sertifikat Magang Web Developer di PT Peduly Gotong Royong',
+            en: 'Web Developer Internship Certificate at PT Peduly Gotong Royong',
+          },
+          width: 2000,
+          height: 1414,
+        },
+      ],
       links: [{ label: { id: 'peduly.com', en: 'peduly.com' }, href: 'https://peduly.com' }],
     },
     {
@@ -243,6 +260,17 @@ export const portfolio: PortfolioContent = {
         scope: { id: 'Nasional', en: 'National' },
         organizer: 'Samsung Indonesia',
       },
+      media: [
+        {
+          src: samsungCert,
+          alt: {
+            id: 'Sertifikat Finalis Samsung Solve for Tomorrow 2025',
+            en: 'Samsung Solve for Tomorrow 2025 Finalist Certificate',
+          },
+          width: 1682,
+          height: 1190,
+        },
+      ],
     },
   ],
 
@@ -425,31 +453,43 @@ export const portfolio: PortfolioContent = {
       status: 'completed',
     },
     {
-      id: 'bnsp-junior-web-developer',
+      id: 'englishscore-cefr-c1',
       kind: 'certification',
       title: {
-        id: 'Sertifikat Kompetensi Junior Web Developer',
-        en: 'Junior Web Developer Competency Certificate',
+        id: 'EnglishScore Core Skills – CEFR C1, Skor 578',
+        en: 'EnglishScore Core Skills – CEFR C1, Score 578',
       },
       institution: {
-        name: 'BNSP / LSP Teknologi Digital',
+        name: 'British Council',
         logo: {
-          src: bnspLogo,
-          alt: { id: 'Logo BNSP', en: 'BNSP logo' },
-          width: 500,
-          height: 500,
+          src: britishCouncilLogo,
+          alt: { id: 'Logo British Council', en: 'British Council logo' },
+          width: 256,
+          height: 256,
           fit: 'contain',
         },
       },
-      period: { start: '2026-01', end: '2026-01' },
+      period: { start: '2026-05', end: '2026-05' },
       description: {
-        id: 'Sertifikasi kompetensi profesional untuk pengembangan aplikasi web.',
-        en: 'Professional competency certification for web application development.',
+        id: 'Sertifikasi kemampuan bahasa Inggris tingkat CEFR C1 (Advanced) dengan skor keseluruhan 578 (Listening 599, Reading 589, Vocabulary 585, Grammar 531).',
+        en: 'English proficiency certification at CEFR C1 (Advanced) level with an overall score of 578 (Listening 599, Reading 589, Vocabulary 585, Grammar 531).',
       },
       credential: {
-        issuedAt: '2026-01',
-        skillIds: ['php', 'laravel', 'javascript', 'typescript'],
+        id: '555ebad95642',
+        url: 'https://www.englishscore.com/verify',
+        issuedAt: '2026-05',
       },
+      media: [
+        {
+          src: englishScoreCert,
+          alt: {
+            id: 'Sertifikat EnglishScore Core Skills CEFR C1 Skor 578',
+            en: 'EnglishScore Core Skills CEFR C1 Score 578 Certificate',
+          },
+          width: 1191,
+          height: 1684,
+        },
+      ],
       status: 'completed',
     },
     {
@@ -468,15 +508,70 @@ export const portfolio: PortfolioContent = {
           height: 700,
         },
       },
-      period: { start: '2025-01', end: '2025-01' },
+      period: { start: '2025-05', end: '2025-05' },
       description: {
-        id: 'Kelas pengantar pengembangan backend dengan JavaScript.',
-        en: 'An introductory course on backend development with JavaScript.',
+        id: 'Membangun RESTful API dan web service menggunakan Node.js dan Hapi, deployment di Amazon EC2, serta pengujian API otomatis dengan Postman.',
+        en: 'Built RESTful APIs and web services using Node.js and Hapi, deployed on Amazon EC2, and wrote automated API tests with Postman.',
       },
       credential: {
-        issuedAt: '2025-01',
+        id: '81P2L0LWNZOY',
+        url: 'https://www.dicoding.com/certificates/81P2L0LWNZOY',
+        issuedAt: '2025-05',
+        expiresAt: '2028-05',
+        skillIds: ['javascript', 'nodejs', 'aws', 'postman'],
+      },
+      media: [
+        {
+          src: dicodingBackendCert,
+          alt: {
+            id: 'Sertifikat Belajar Back-End Pemula dengan JavaScript',
+            en: 'Back-End Fundamentals with JavaScript Certificate',
+          },
+          width: 1684,
+          height: 1191,
+        },
+      ],
+      status: 'completed',
+    },
+    {
+      id: 'dicoding-javascript-fundamentals',
+      kind: 'course',
+      title: {
+        id: 'Belajar Dasar Pemrograman JavaScript',
+        en: 'JavaScript Programming Fundamentals',
+      },
+      institution: {
+        name: 'Dicoding Indonesia',
+        logo: {
+          src: dicodingLogo,
+          alt: { id: 'Logo Dicoding Indonesia', en: 'Dicoding Indonesia logo' },
+          width: 700,
+          height: 700,
+        },
+      },
+      period: { start: '2025-06', end: '2025-06' },
+      description: {
+        id: 'Dasar pemrograman JavaScript meliputi struktur data, modularisasi ECMAScript, OOP, pemrograman fungsional, asinkronus, dan pengujian kode.',
+        en: 'JavaScript programming fundamentals covering data structures, ECMAScript modules, OOP, functional programming, asynchronous flows, and code testing.',
+      },
+      credential: {
+        id: 'JMZVEY8YRPN9',
+        url: 'https://www.dicoding.com/certificates/JMZVEY8YRPN9',
+        issuedAt: '2025-06',
+        expiresAt: '2028-06',
         skillIds: ['javascript', 'nodejs'],
       },
+      media: [
+        {
+          src: dicodingJsCert,
+          alt: {
+            id: 'Sertifikat Belajar Dasar Pemrograman JavaScript',
+            en: 'JavaScript Programming Fundamentals Certificate',
+          },
+          width: 1684,
+          height: 1191,
+        },
+      ],
       status: 'completed',
     },
     {
@@ -495,15 +590,29 @@ export const portfolio: PortfolioContent = {
           height: 700,
         },
       },
-      period: { start: '2025-01', end: '2025-01' },
+      period: { start: '2025-05', end: '2025-05' },
       description: {
         id: 'Pengantar layanan cloud AWS dan pemanfaatan generative AI untuk alur kerja pengembangan.',
         en: 'An introduction to AWS cloud services and using generative AI in development workflows.',
       },
       credential: {
-        issuedAt: '2025-01',
+        id: '1RXYE8MLKZVM',
+        url: 'https://www.dicoding.com/certificates/1RXYE8MLKZVM',
+        issuedAt: '2025-05',
+        expiresAt: '2028-05',
         skillIds: ['aws'],
       },
+      media: [
+        {
+          src: dicodingAwsCert,
+          alt: {
+            id: 'Sertifikat Belajar Dasar Cloud dan Gen AI di AWS',
+            en: 'Cloud and Gen AI Fundamentals on AWS Certificate',
+          },
+          width: 1684,
+          height: 1191,
+        },
+      ],
       status: 'completed',
     },
   ],
