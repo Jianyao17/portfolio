@@ -25,33 +25,37 @@ npm run test       # vitest run
 npm run test:watch
 ```
 
+Icon style is a build-time switch: `ICON_STYLE` in `vite.config.ts` decides whether skill icons use their
+brand colours (`colorful`, default) or the theme ink (`mono`). In dev the server restarts on the edit; in a
+build Vite inlines it as the `__ICON_STYLE__` global and drops the unused branch.
+
 **Rule: before handoff, `typecheck`, `lint`, `test`, and `build` must all pass.** Do not silence errors by adding
 `any`, disabling lint rules, or stubbing tests.
 
 ## 3. Repository map
 
-| Path                           | Responsibility                                                                                                                                                         |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/main.tsx`                 | DOM entry; mounts `<App />` in StrictMode.                                                                                                                             |
-| `src/app/App.tsx`              | App shell: `LocaleProvider` + skip link + `<PortfolioPage />`.                                                                                                         |
-| `src/app/PortfolioPage.tsx`    | Page composition: Navbar, `<main id="main-content">`, sections, Footer.                                                                                                |
-| `src/sections/`                | Page sections: Hero, Specializations, Experience, Projects, Education.                                                                                                 |
-| `src/components/layout/`       | Navbar, Footer, and Starfield (page background).                                                                                                                       |
-| `src/components/portfolio/`    | Feature components used by sections (cards, `ProjectDialog`, `Disclosure`, `CredentialPanel`, `OrganizationLogo`).                                                     |
-| `src/components/ui/`           | Shared primitives (`Container`, `SectionHeading`, `LocaleText`, `RevealOnScroll`, `SkillBadge`, `ThemeToggle`, `SkipLink`, `ImagePreview`, `SocialLinks`, `IconLink`). |
-| `src/components/icons/`        | Shared icons (`SkillIcon`, `SocialIcon`) in `index.tsx` as `currentColor` glyphs.                                                                                      |
-| `src/assets/`                  | Images imported by content: `img/` (profile, hero), `img/cert/` (certificates), `img/project/` (project shots), `logo/` (organization logos), `svg/` (design artwork). |
-| `src/content/`                 | `types.ts` (content model) + `index.ts` (one bilingual `portfolio` object).                                                                                            |
-| `src/i18n/`                    | `locales.ts` (config/storage/context/hook), `LocaleProvider`, dictionaries, and `localize.ts`.                                                                         |
-| `src/lib/theme.ts`             | App-wide light/dark theme store and `useTheme()` hook.                                                                                                                 |
-| `src/lib/cn.ts`                | `clsx` + `tailwind-merge` class helper.                                                                                                                                |
-| `src/lib/skills.ts`            | Id-to-label lookups for skills and project categories.                                                                                                                 |
-| `src/lib/format.ts`            | Locale-aware `YYYY-MM` range and place formatting.                                                                                                                     |
-| `src/lib/locale-ripple.ts`     | `useLocaleRipple` + the language-switch ripple origin store.                                                                                                           |
-| `src/styles/`                  | Tailwind entry (`index.css`) and design tokens (`tokens.css`).                                                                                                         |
-| `src/test/setup.ts`            | jest-dom, cleanup, jsdom polyfills.                                                                                                                                    |
-| `scripts/postbuild.mjs`        | Copies `dist/index.html` to `dist/404.html`.                                                                                                                           |
-| `.github/workflows/deploy.yml` | GitHub Pages build + deploy.                                                                                                                                           |
+| Path                           | Responsibility                                                                                                                                                                               |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/main.tsx`                 | DOM entry; mounts `<App />` in StrictMode.                                                                                                                                                   |
+| `src/app/App.tsx`              | App shell: `LocaleProvider` + skip link + `<PortfolioPage />`.                                                                                                                               |
+| `src/app/PortfolioPage.tsx`    | Page composition: Navbar, `<main id="main-content">`, sections, Footer.                                                                                                                      |
+| `src/sections/`                | Page sections: Hero, Specializations, Experience, Projects, Education.                                                                                                                       |
+| `src/components/layout/`       | Navbar, Footer, and Starfield (page background).                                                                                                                                             |
+| `src/components/portfolio/`    | Feature components used by sections (cards, `ProjectDialog`, `Disclosure`, `CredentialPanel`, `OrganizationLogo`).                                                                           |
+| `src/components/ui/`           | Shared primitives (`Container`, `SectionHeading`, `LocaleText`, `RevealOnScroll`, `SkillBadge`, `ThemeToggle`, `SkipLink`, `ImagePreview`, `SocialLinks`, `IconLink`).                       |
+| `src/components/icons/`        | Shared icons: `SkillIcon` maps each key to its own SVG asset (colour follows `ICON_STYLE`); `SocialIcon` keeps inline `currentColor` glyphs.                                                 |
+| `src/assets/`                  | Assets imported by the UI: `img/` (profile, hero), `img/cert/` (certificates), `img/project/` (project shots), `logo/` (organization logos), `icon/` (skill icons), `svg/` (design artwork). |
+| `src/content/`                 | `types.ts` (content model) + `index.ts` (one bilingual `portfolio` object).                                                                                                                  |
+| `src/i18n/`                    | `locales.ts` (config/storage/context/hook), `LocaleProvider`, dictionaries, and `localize.ts`.                                                                                               |
+| `src/lib/theme.ts`             | App-wide light/dark theme store and `useTheme()` hook.                                                                                                                                       |
+| `src/lib/cn.ts`                | `clsx` + `tailwind-merge` class helper.                                                                                                                                                      |
+| `src/lib/skills.ts`            | Id-to-label lookups for skills and project categories.                                                                                                                                       |
+| `src/lib/format.ts`            | Locale-aware `YYYY-MM` range and place formatting.                                                                                                                                           |
+| `src/lib/locale-ripple.ts`     | `useLocaleRipple` + the language-switch ripple origin store.                                                                                                                                 |
+| `src/styles/`                  | Tailwind entry (`index.css`) and design tokens (`tokens.css`).                                                                                                                               |
+| `src/test/setup.ts`            | jest-dom, cleanup, jsdom polyfills.                                                                                                                                                          |
+| `scripts/postbuild.mjs`        | Copies `dist/index.html` to `dist/404.html`.                                                                                                                                                 |
+| `.github/workflows/deploy.yml` | GitHub Pages build + deploy.                                                                                                                                                                 |
 
 ## 4. React best practices
 
@@ -85,6 +89,14 @@ npm run test:watch
   converts every raster import to WebP on demand (quality 80; `src/assets/logo/**` uses quality 90 at 96px
   height). Never add generated copies or absolute paths; keep per-file overrides (`?quality=90`) rare and
   justified.
+- Skill icons are **self-contained SVG assets** in `src/assets/icon/<key>.svg`, imported into the
+  `SKILL_ICONS` map in `src/components/icons/index.tsx`. Each file carries its own brand colour, so the default
+  (`colorful`) mode needs no CSS token and `SkillIcon` renders an `<img>`. In `mono` mode the same files are used
+  as CSS alpha masks painted with `currentColor`, so the icon follows the ink of its container (`text-*` on the
+  parent decides the colour). The mode is the `ICON_STYLE` constant in `vite.config.ts`; there is no second file
+  set. Add a new icon by dropping in the file and the typed import — the `Record<SkillIconKey, string>` makes a
+  missing file a compile error. Brand marks come from Simple Icons (CC0) and thesvg; generic glyphs live in the
+  same folder. No icon pack.
 - Light is the default palette on `:root`; dark is a single `[data-theme='dark']` token block.
 - Theme choice is app-wide: use `useTheme()` from `src/lib/theme.ts` and the shared `ThemeToggle` (styling via
   `className`). Never add per-section theme state, storage keys, or duplicate toggle logic.
@@ -158,6 +170,8 @@ npm run test:watch
 ### Do not
 
 - Do not add UI frameworks, icon packs, state managers, data-fetching libs, or CSS-in-JS.
+- Do not copy icon files from arbitrary sites: brand marks come from Simple Icons (CC0) and keep their
+  official shape and colour; anything else is authored locally.
 - Do not change `src/content/` when only changing presentation — content and presentation stay separate.
 - Do not introduce new global CSS or raw colors when a token/utility will do.
 - Do not create worktrees or branches unless the task asks for it.
