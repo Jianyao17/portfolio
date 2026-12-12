@@ -18,8 +18,9 @@ const id = {
   'experience.kind.competition': 'Lomba',
   'experience.kind.organization': 'Organisasi',
   'experience.kind.volunteer': 'Relawan',
-  'projects.title': 'Karya unggulan',
-  'projects.intro': 'Karya yang saya kerjakan, dari eksperimen backend sampai produk yang dipakai.',
+  'projects.title': 'Proyek',
+  'projects.intro':
+    'Kumpulan karya yang saya kerjakan, dari eksperimen backend sampai aplikasi web.',
   'projects.filterLabel': 'Filter tipe',
   'projects.filterAll': 'Semua',
   'projects.empty': 'Belum ada karya yang cocok dengan filter ini.',
@@ -76,8 +77,9 @@ const en: Record<UiStringKey, string> = {
   'experience.kind.competition': 'Competition',
   'experience.kind.organization': 'Organization',
   'experience.kind.volunteer': 'Volunteer',
-  'projects.title': 'Featured work',
-  'projects.intro': 'A look at work I have built, from backend experiments to products in use.',
+  'projects.title': 'Projects',
+  'projects.intro':
+    'A collection of work I have built, from backend experiments to web applications.',
   'projects.filterLabel': 'Filter type',
   'projects.filterAll': 'All',
   'projects.empty': 'No work matches this filter yet.',

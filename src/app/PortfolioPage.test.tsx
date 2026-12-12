@@ -29,7 +29,7 @@ describe('PortfolioPage', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getByRole('heading', { level: 2, name: 'Spesialisasi' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'Pengalaman' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: 'Karya unggulan' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Proyek' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'Edukasi' })).toBeInTheDocument()
   })
 
@@ -42,10 +42,7 @@ describe('PortfolioPage', () => {
       'href',
       '#experience',
     )
-    expect(within(nav).getByRole('link', { name: 'Karya unggulan' })).toHaveAttribute(
-      'href',
-      '#projects',
-    )
+    expect(within(nav).getByRole('link', { name: 'Proyek' })).toHaveAttribute('href', '#projects')
     expect(within(nav).getByRole('link', { name: 'Edukasi' })).toHaveAttribute('href', '#education')
   })
 
