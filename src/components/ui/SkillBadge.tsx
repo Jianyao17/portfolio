@@ -12,9 +12,9 @@ type SkillBadgeProps = {
 }
 
 /**
- * Shared skill badge: a filled, brand-coloured icon plus its label. Designs
- * restyle it through `className`; the icon colour is set by the variant tokens
- * through `data-skill` on the SVG.
+ * Shared skill badge: an icon asset plus its label. Designs restyle it through
+ * `className`; the icon colour follows the build-time icon style, so the badge
+ * only controls the ink it inherits in `mono` mode.
  */
 export const SkillBadge = ({ icon, children, className, iconClassName }: SkillBadgeProps) => (
   <span

@@ -23,7 +23,8 @@ export type DateRange = {
 }
 
 /**
- * Icon keys only. SVGs live in the UI, so content never depends on an icon pack.
+ * Icon keys only. The UI maps each key to its own SVG asset, so content never
+ * depends on an icon pack.
  */
 export type IconKey =
   | 'linkedin'

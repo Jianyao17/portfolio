@@ -28,18 +28,6 @@
   /* Moonlit vellum cards: top sheen and hover glow. */
   --sw-card-sheen: rgba(180, 138, 60, 0.62);
   --sw-card-glow: rgba(180, 138, 60, 0.5);
-  /* Skill icons: deep, warm brand hues; every value clears 3:1 on --bg. */
-  --skill-react: #0d6b7a;
-  --skill-typescript: #2d5aa8;
-  --skill-tailwind-css: #1a86a8;
-  --skill-nextjs: #3f3a58;
-  --skill-nodejs: #357a4a;
-  --skill-postgresql: #33658a;
-  --skill-figma: #b23a63;
-  --skill-git: #b0452b;
-  --skill-vitest: #6b7a2e;
-  --skill-code: #7f5d1e;
-  --skill-layers: #8f2f4c;
   --radius: 0.875rem;
   --font-stack: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   /* Document scrollbar, themed by the app-wide light/dark mode. */
@@ -66,18 +54,6 @@
   /* Moonlit vellum cards: dimmer sheen and glow on the night sky. */
   --sw-card-sheen: rgba(220, 183, 103, 0.62);
   --sw-card-glow: rgba(220, 183, 103, 0.3);
-  /* Skill icons: starlit versions of the same brands, no neon. */
-  --skill-react: #6fd6de;
-  --skill-typescript: #76a3ee;
-  --skill-tailwind-css: #2fa8b8;
-  --skill-nextjs: #cfc9bd;
-  --skill-nodejs: #6dbb7a;
-  --skill-postgresql: #5f9bbd;
-  --skill-figma: #e68aa8;
-  --skill-git: #e08a70;
-  --skill-vitest: #d6c25f;
-  --skill-code: #dcb767;
-  --skill-layers: #c26a88;
   --scrollbar-thumb: #3b4258;
   --scrollbar-track: #141a2a;
   color-scheme: dark;
@@ -112,52 +88,6 @@
 .sw-hover-accent:hover {
   border-color: var(--accent);
   color: var(--accent);
-}
-
-/* ---- skill icon colours (the shared SkillIcon exposes data-skill) ---- */
-
-[data-skill='react'] {
-  color: var(--skill-react);
-}
-
-[data-skill='typescript'] {
-  color: var(--skill-typescript);
-}
-
-[data-skill='tailwind-css'] {
-  color: var(--skill-tailwind-css);
-}
-
-[data-skill='nextjs'] {
-  color: var(--skill-nextjs);
-}
-
-[data-skill='nodejs'] {
-  color: var(--skill-nodejs);
-}
-
-[data-skill='postgresql'] {
-  color: var(--skill-postgresql);
-}
-
-[data-skill='figma'] {
-  color: var(--skill-figma);
-}
-
-[data-skill='git'] {
-  color: var(--skill-git);
-}
-
-[data-skill='vitest'] {
-  color: var(--skill-vitest);
-}
-
-[data-skill='code'] {
-  color: var(--skill-code);
-}
-
-[data-skill='layers'] {
-  color: var(--skill-layers);
 }
 
 /* ---- background ground: one sky, two times ----
