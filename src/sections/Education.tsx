@@ -2,7 +2,7 @@ import { Container } from '@/components/ui/Container'
 import { LocaleText } from '@/components/ui/LocaleText'
 import { Disclosure } from '@/components/portfolio/Disclosure'
 import { CredentialPanel } from '@/components/portfolio/CredentialPanel'
-import { OrganizationMark } from '@/components/portfolio/OrganizationMark'
+import { OrganizationLogo } from '@/components/portfolio/OrganizationLogo'
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 
@@ -69,7 +69,7 @@ export const Education = ({ education }: EducationProps) => {
                     </div>
 
                     <div className="flex min-w-0 items-center gap-2 sm:col-span-2 sm:row-start-2">
-                      <OrganizationMark organization={entry.institution} />
+                      <OrganizationLogo organization={entry.institution} />
                       <p className="min-w-0 text-sm text-muted">
                         {entry.institution.href ? (
                           <a
@@ -113,7 +113,7 @@ export const Education = ({ education }: EducationProps) => {
                         media={entry.credential ? undefined : entry.media}
                       >
                         {entry.credential ? (
-                          <CredentialPanel credential={entry.credential} image={entry.media?.[0]} />
+                          <CredentialPanel credential={entry.credential} media={entry.media} />
                         ) : null}
                       </Disclosure>
                     </div>

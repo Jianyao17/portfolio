@@ -37,10 +37,10 @@ npm run test:watch
 | `src/app/PortfolioPage.tsx`    | Page composition: Navbar, `<main id="main-content">`, sections, Footer.                                                                                                |
 | `src/sections/`                | Page sections: Hero, Specializations, Experience, Projects, Education.                                                                                                 |
 | `src/components/layout/`       | Navbar, Footer, and Starfield (page background).                                                                                                                       |
-| `src/components/portfolio/`    | Feature components used by sections (cards, `ProjectDialog`, `Disclosure`, credentials).                                                                               |
+| `src/components/portfolio/`    | Feature components used by sections (cards, `ProjectDialog`, `Disclosure`, `CredentialPanel`, `OrganizationLogo`).                                                     |
 | `src/components/ui/`           | Shared primitives (`Container`, `SectionHeading`, `LocaleText`, `RevealOnScroll`, `SkillBadge`, `ThemeToggle`, `SkipLink`, `ImagePreview`, `SocialLinks`, `IconLink`). |
 | `src/components/icons/`        | Shared icons (`SkillIcon`, `SocialIcon`) in `index.tsx` as `currentColor` glyphs.                                                                                      |
-| `src/assets/`                  | Placeholder images imported by content (profile, projects, experience, education) and design artwork.                                                                  |
+| `src/assets/`                  | Images imported by content: `img/` (profile, hero), `img/cert/` (certificates), `img/project/` (project shots), `logo/` (organization logos), `svg/` (design artwork). |
 | `src/content/`                 | `types.ts` (content model) + `index.ts` (one bilingual `portfolio` object).                                                                                            |
 | `src/i18n/`                    | `locales.ts` (config/storage/context/hook), `LocaleProvider`, dictionaries, and `localize.ts`.                                                                         |
 | `src/lib/theme.ts`             | App-wide light/dark theme store and `useTheme()` hook.                                                                                                                 |
@@ -81,6 +81,10 @@ npm run test:watch
 - Use **semantic tokens only**: `bg-bg`, `text-fg`, `text-muted`, `bg-surface`, `border-border`, `bg-accent`,
   `text-accent-fg`, `rounded-base`. Never raw hex/rgb in components.
 - Tokens live in `src/styles/tokens.css`; map them to utilities with `@theme inline` in `src/styles/index.css`.
+- Raster images are imported normally (`import cover from '@/assets/img/project/cover.jpg'`). `vite-imagetools`
+  converts every raster import to WebP on demand (quality 80; `src/assets/logo/**` uses quality 90 at 96px
+  height). Never add generated copies or absolute paths; keep per-file overrides (`?quality=90`) rare and
+  justified.
 - Light is the default palette on `:root`; dark is a single `[data-theme='dark']` token block.
 - Theme choice is app-wide: use `useTheme()` from `src/lib/theme.ts` and the shared `ThemeToggle` (styling via
   `className`). Never add per-section theme state, storage keys, or duplicate toggle logic.

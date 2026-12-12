@@ -3,7 +3,7 @@ import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { Container } from '@/components/ui/Container'
 import { LocaleText } from '@/components/ui/LocaleText'
 import { Disclosure } from '@/components/portfolio/Disclosure'
-import { OrganizationMark } from '@/components/portfolio/OrganizationMark'
+import { OrganizationLogo } from '@/components/portfolio/OrganizationLogo'
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 
@@ -107,7 +107,7 @@ export const Experience = ({ experiences }: ExperienceProps) => {
                     </div>
 
                     <div className="flex items-center gap-2 sm:col-span-2 sm:row-start-3">
-                      <OrganizationMark organization={entry.organization} />
+                      <OrganizationLogo organization={entry.organization} />
                       <p className="text-sm text-muted">
                         {entry.organization.href ? (
                           <a

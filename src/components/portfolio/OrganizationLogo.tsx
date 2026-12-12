@@ -1,12 +1,12 @@
 import { cn } from '@/lib/cn'
 import type { LocalizedPortfolioContent } from '@/i18n/localize'
 
-type OrganizationMarkProps = {
+type OrganizationLogoProps = {
   readonly organization: LocalizedPortfolioContent['experiences'][number]['organization']
 }
 
-/** Small round organization mark: its logo when available, otherwise an initial. */
-export const OrganizationMark = ({ organization }: OrganizationMarkProps) => (
+/** Small round organization logo: the logo when available, otherwise an initial. */
+export const OrganizationLogo = ({ organization }: OrganizationLogoProps) => (
   <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-logo">
     {organization.logo ? (
       <img

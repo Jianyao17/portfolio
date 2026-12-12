@@ -10,12 +10,16 @@ import { useLocale } from '@/i18n/locales'
 
 type CredentialPanelProps = {
   readonly credential: Resolved<Credential>
-  readonly image?: Resolved<ImageAsset>
+  readonly media?: readonly Resolved<ImageAsset>[]
 }
 
-/** Certificate block: image on the left, certificate properties and verify action on the right. */
-export const CredentialPanel = ({ credential, image }: CredentialPanelProps) => {
+/**
+ * Certificate block: the first image is the cover, the rest are thumbnails, and
+ * the certificate properties plus the verify action sit on the right.
+ */
+export const CredentialPanel = ({ credential, media = [] }: CredentialPanelProps) => {
   const { t, locale } = useLocale()
+  const [cover, ...extraMedia] = media
 
   const formatDate = (value: string) =>
     formatPeriod({ start: value, end: value }, locale, t('experience.present'), { long: true })
@@ -23,20 +27,38 @@ export const CredentialPanel = ({ credential, image }: CredentialPanelProps) => 
   return (
     <div
       className={cn(
-        'grid gap-4 sm:items-stretch sm:gap-5',
-        image && 'sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]',
+        'grid gap-4 sm:items-start sm:gap-5',
+        cover && 'sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]',
       )}
     >
-      {image ? (
-        <div className="relative aspect-[4/3] overflow-hidden rounded-base border border-border sm:aspect-auto">
-          <ImagePreview
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            triggerClassName="absolute inset-0"
-            className="h-full w-full object-cover"
-          />
+      {cover ? (
+        <div className="flex min-w-0 flex-col gap-2">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-base border border-border bg-bg">
+            <ImagePreview
+              src={cover.src}
+              alt={cover.alt}
+              width={cover.width}
+              height={cover.height}
+              triggerClassName="absolute inset-0"
+              className="h-full w-full object-contain"
+            />
+          </div>
+
+          {extraMedia.length > 0 ? (
+            <ul className="flex flex-wrap gap-2">
+              {extraMedia.map((item) => (
+                <li key={item.src}>
+                  <ImagePreview
+                    src={item.src}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    className="h-14 w-auto rounded-base border border-border bg-bg object-contain"
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       ) : null}
 
