@@ -21,7 +21,7 @@ export const Footer = ({ profile, socials }: FooterProps) => {
       <Container className="pb-12">
         <div aria-hidden="true" className="sw-rule h-px w-full opacity-50" />
         <div className="mt-10 flex flex-col gap-10 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
+          <div className="flex grow items-center gap-4">
             <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-border">
               <img
                 src={profileImage}
@@ -32,8 +32,10 @@ export const Footer = ({ profile, socials }: FooterProps) => {
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <p className="font-serif text-lg font-semibold text-fg">{profile.name}</p>
+            <div className="flex grow flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <p className="font-serif text-lg font-semibold whitespace-nowrap text-fg">
+                {profile.name}
+              </p>
               <span aria-hidden="true" className="text-sm text-muted">
                 ·
               </span>
