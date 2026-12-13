@@ -1,5 +1,5 @@
-import { motion, useReducedMotion, type Variants } from 'motion/react'
-import type { ReactNode } from 'react'
+import { motion, useInView, useReducedMotion, type Variants } from 'motion/react'
+import { useRef, type ReactNode } from 'react'
 
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const
 
@@ -52,18 +52,35 @@ type RevealStaggerListProps = {
 /** Staggers direct `RevealStaggerItem` children when the list enters view. */
 export const RevealStaggerList = ({ as = 'ul', className, children }: RevealStaggerListProps) => {
   const reduceMotion = useReducedMotion()
-  const List = as === 'ol' ? motion.ol : motion.ul
+  const ulRef = useRef<HTMLUListElement>(null)
+  const olRef = useRef<HTMLOListElement>(null)
+  const isInView = useInView(as === 'ol' ? olRef : ulRef, { once: true, amount: 0.1 })
+  const animateState = reduceMotion || isInView ? 'visible' : 'hidden'
+
+  if (as === 'ol') {
+    return (
+      <motion.ol
+        ref={olRef}
+        className={className}
+        variants={LIST_VARIANTS}
+        initial={reduceMotion ? false : 'hidden'}
+        animate={animateState}
+      >
+        {children}
+      </motion.ol>
+    )
+  }
 
   return (
-    <List
+    <motion.ul
+      ref={ulRef}
       className={className}
       variants={LIST_VARIANTS}
       initial={reduceMotion ? false : 'hidden'}
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      animate={animateState}
     >
       {children}
-    </List>
+    </motion.ul>
   )
 }
 
