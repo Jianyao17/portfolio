@@ -5,13 +5,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { imagetools } from 'vite-imagetools'
 
-const normalizeBasePath = 
-  (raw: string | undefined): string => 
-{
-  const value = (raw ?? '').trim()
-  const trimmed = value.replace(/^\/+/, '').replace(/\/+$/, '')
-  return trimmed === '' ? '/' : `/${trimmed}/`
-}
+import { createSeoHtmlPlugin, normalizeBasePath, normalizeSiteUrl } from './scripts/seo-plugin.ts'
 
 // Displayed at 24px in OrganizationLogo; 96px keeps it sharp on retina screens.
 const LOGO_DIRECTIVES = { format: 'webp', quality: '90', h: '96' }
@@ -25,14 +19,18 @@ const IMAGE_DIRECTIVES = { format: 'webp', quality: '80' }
  */
 const ICON_STYLE: 'colorful' | 'mono' = 'colorful'
 
+const basePath = normalizeBasePath(process.env.VITE_BASE_PATH)
+const siteUrl = normalizeSiteUrl(process.env.VITE_SITE_URL, basePath)
+
 export default defineConfig({
-  base: normalizeBasePath(process.env.VITE_BASE_PATH),
+  base: basePath,
   define: {
     __ICON_STYLE__: JSON.stringify(ICON_STYLE),
   },
   plugins: [
     react(),
     tailwindcss(),
+    createSeoHtmlPlugin(siteUrl),
     imagetools({
       // Every raster import becomes WebP without changing the import site.
       defaultDirectives: (url) =>
