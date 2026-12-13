@@ -1,7 +1,9 @@
+import { seoMetadata } from '@/content/seo'
 import type { Locale } from './locales'
 
 const id = {
-  'app.title': 'Portofolio',
+  'app.title': seoMetadata.title.id,
+  'app.description': seoMetadata.description.id,
   'a11y.skipToContent': 'Lewati ke konten utama',
   'toolbar.useIndonesian': 'Gunakan Bahasa Indonesia',
   'toolbar.useEnglish': 'Gunakan bahasa Inggris',
@@ -61,7 +63,8 @@ const id = {
 export type UiStringKey = keyof typeof id
 
 const en: Record<UiStringKey, string> = {
-  'app.title': 'Portfolio',
+  'app.title': seoMetadata.title.en,
+  'app.description': seoMetadata.description.en,
   'a11y.skipToContent': 'Skip to main content',
   'toolbar.useIndonesian': 'Use Indonesian',
   'toolbar.useEnglish': 'Use English',

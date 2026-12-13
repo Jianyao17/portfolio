@@ -49,10 +49,21 @@ describe('PortfolioPage', () => {
   it('switches the language from the navbar control', () => {
     renderDesign()
 
+    expect(document.documentElement.lang).toBe('id')
+    expect(document.title).toContain('Portofolio')
+    expect(
+      document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
+    ).toContain('Portofolio Arief Wiradarma Tan')
+
     fireEvent.click(screen.getByRole('button', { name: 'Gunakan bahasa Inggris' }))
 
     expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'Experience' })).toBeInTheDocument()
+    expect(document.documentElement.lang).toBe('en')
+    expect(document.title).toContain('Portfolio')
+    expect(
+      document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
+    ).toContain('Portfolio of Arief Wiradarma Tan')
   })
 
   it('opens a project dialog, steps through its media, and closes with escape', async () => {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
 import { portfolio } from '@/content'
+import { syncDocumentSeo } from '@/lib/seo'
 import { dictionaries, type UiStringKey } from './dictionaries'
 import { localizeContent } from './localize'
 import {
@@ -19,8 +20,11 @@ export const LocaleProvider = ({ children }: LocaleProviderProps) => {
   const [locale, setLocale] = useState<Locale>(resolveInitialLocale)
 
   useEffect(() => {
-    document.documentElement.lang = locale
-    document.title = dictionaries[locale]['app.title']
+    syncDocumentSeo(
+      locale,
+      dictionaries[locale]['app.title'],
+      dictionaries[locale]['app.description'],
+    )
     persistLocale(locale)
   }, [locale])
 
