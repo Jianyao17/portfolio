@@ -7,10 +7,18 @@ export type Theme = 'light' | 'dark'
 const STORAGE_KEY = 'portfolio.theme'
 const listeners = new Set<() => void>()
 
+export const isTheme = (value: unknown): value is Theme => value === 'light' || value === 'dark'
+
+/** Reads `?theme=` from a query string; the highest-priority source. */
+export const readQueryTheme = (search: string): Theme | null => {
+  const value = new URLSearchParams(search).get('theme')
+  return isTheme(value) ? value : null
+}
+
 const readStoredTheme = (): Theme | null => {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
-    return stored === 'light' || stored === 'dark' ? stored : null
+    return isTheme(stored) ? stored : null
   } catch {
     return null
   }
@@ -24,8 +32,8 @@ const readSystemTheme = (): Theme => {
   }
 }
 
-// Stored choice first, then the OS preference, then light.
-let theme: Theme = readStoredTheme() ?? readSystemTheme()
+// Query param first, then the stored choice, then the OS preference, then light.
+let theme: Theme = readQueryTheme(window.location.search) ?? readStoredTheme() ?? readSystemTheme()
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener)
@@ -36,6 +44,22 @@ const subscribe = (listener: () => void) => {
 
 const getTheme = () => theme
 
+/** Keeps `?theme=` in the address bar in step with the toggle, when it is already used. */
+const syncQueryTheme = (next: Theme): void => {
+  try {
+    const url = new URL(window.location.href)
+
+    if (!url.searchParams.has('theme')) {
+      return
+    }
+
+    url.searchParams.set('theme', next)
+    window.history.replaceState(window.history.state, '', url)
+  } catch {
+    // URL/history access can be restricted; the in-memory theme still works.
+  }
+}
+
 /** Switches the theme and remembers the choice. Every mounted toggle updates. */
 export const toggleTheme = (): void => {
   theme = theme === 'dark' ? 'light' : 'dark'
@@ -45,6 +69,8 @@ export const toggleTheme = (): void => {
   } catch {
     // Storage can be unavailable (private mode); the in-memory theme still works.
   }
+
+  syncQueryTheme(theme)
 
   listeners.forEach((listener) => listener())
 }
