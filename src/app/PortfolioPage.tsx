@@ -1,6 +1,3 @@
-// Official "Secrets of the Silent Witch" key visuals (© Matsuri Isora / Nanna Fujimi / Studio Gokumi),
-// used as placeholder artwork for this portfolio; replace with licensed art before any public deploy.
-
 import { Fragment, type ReactNode } from 'react'
 
 import type { SectionId } from '@/content/types'
@@ -19,7 +16,7 @@ export const PortfolioPage = () => {
   const { content } = useLocale()
 
   const sections: Partial<Record<SectionId, ReactNode>> = {
-    hero: <Hero profile={content.profile} hero={content.hero} />,
+    hero: <Hero profile={content.profile} hero={content.hero} projects={content.projects} />,
     specializations: (
       <Specializations specializations={content.specializations} skills={content.skills} />
     ),
