@@ -1,5 +1,7 @@
+import { motion, useReducedMotion } from 'motion/react'
+
 import { useLocale } from '@/i18n/locales'
-import { useTheme } from '@/lib/theme'
+import { toggleThemeWithTransition, useTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
 
 type ThemeToggleProps = {
@@ -40,13 +42,14 @@ const SunIcon = () => (
 )
 
 export const ThemeToggle = ({ className }: ThemeToggleProps) => {
-  const { isDark, toggleTheme } = useTheme()
+  const { isDark } = useTheme()
   const { t } = useLocale()
+  const reduceMotion = useReducedMotion()
 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={(event) => toggleThemeWithTransition(event.currentTarget)}
       aria-label={t('theme.toggle')}
       aria-pressed={isDark}
       className={cn(
@@ -54,7 +57,15 @@ export const ThemeToggle = ({ className }: ThemeToggleProps) => {
         className,
       )}
     >
-      {isDark ? <SunIcon /> : <MoonIcon />}
+      <motion.span
+        key={isDark ? 'sun' : 'moon'}
+        initial={reduceMotion ? false : { rotate: -45, scale: 0.75, opacity: 0 }}
+        animate={{ rotate: 0, scale: 1, opacity: 1 }}
+        transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeOut' }}
+        className="inline-flex items-center justify-center"
+      >
+        {isDark ? <SunIcon /> : <MoonIcon />}
+      </motion.span>
     </button>
   )
 }

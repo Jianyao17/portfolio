@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { useReducedMotion } from 'motion/react'
 
 import { useTheme } from '@/lib/theme'
@@ -25,11 +25,13 @@ type ShootingStar = {
   readonly maxLife: number
 }
 
-const STAR_COUNT = 110
+const STAR_COUNT_DARK = 110
+const STAR_COUNT_LIGHT = 65
 const TWO_PI = Math.PI * 2
 const CONSTELLATION_RADIUS = 400
 const CONSTELLATION_LIMIT = 4
-const CONSTELLATION_ALPHA = 0.22
+const CONSTELLATION_ALPHA_DARK = 0.22
+const CONSTELLATION_ALPHA_LIGHT = 0.14
 const FIRST_SHOOTING_MIN = 12000
 const FIRST_SHOOTING_SPREAD = 9000
 /** Slow diagonal drift: roughly 2–8 px/s before depth scaling. */
@@ -43,8 +45,8 @@ const PARALLAX_EASE = 0.06
 
 const wrapUnit = (value: number) => ((value % 1) + 1) % 1
 
-const createStars = (): Star[] =>
-  Array.from({ length: STAR_COUNT }, () => {
+const createStars = (count: number, isDark: boolean): Star[] =>
+  Array.from({ length: count }, () => {
     const depth = 0.3 + Math.random() * 0.7
     const driftSpeed = (DRIFT_MIN + Math.random() * DRIFT_RANGE) * depth
     const driftAngle = DRIFT_ANGLE + (Math.random() - 0.5) * 2 * DRIFT_JITTER
@@ -55,8 +57,8 @@ const createStars = (): Star[] =>
       depth,
       driftX: Math.cos(driftAngle) * driftSpeed,
       driftY: Math.sin(driftAngle) * driftSpeed,
-      radius: 0.5 + Math.random() * 1.2,
-      alpha: 0.25 + Math.random() * 0.6,
+      radius: isDark ? 0.5 + Math.random() * 1.2 : 0.7 + Math.random() * 1.25,
+      alpha: isDark ? 0.25 + Math.random() * 0.6 : 0.22 + Math.random() * 0.3,
       phase: Math.random() * TWO_PI,
       speed: TWO_PI / (8 + Math.random() * 6),
     }
@@ -71,19 +73,17 @@ const getContext = (canvas: HTMLCanvasElement): CanvasRenderingContext2D | null 
 }
 
 /**
- * Decorative night sky. Fixed behind the content, aria-hidden and non-interactive.
- * Colours are read from the variant tokens; nothing is hardcoded here.
+ * Decorative sky layer: night stars in dark mode and sunlit celestial motes
+ * over parchment in light mode. Fixed behind the content, aria-hidden and
+ * non-interactive. Colours are read from the variant tokens; nothing is
+ * hardcoded here.
  */
 export const Starfield = () => {
   const { isDark } = useTheme()
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const reduceMotion = useReducedMotion()
 
-  useEffect(() => {
-    if (!isDark) {
-      return
-    }
-
+  useLayoutEffect(() => {
     const canvas = canvasRef.current
     if (canvas === null) {
       return
@@ -99,13 +99,17 @@ export const Starfield = () => {
     }
 
     const styles = window.getComputedStyle(canvas)
-    const starColor = styles.getPropertyValue('--fg').trim()
+    const starColor = isDark
+      ? styles.getPropertyValue('--fg').trim()
+      : styles.getPropertyValue('--chart-ink').trim() ||
+        styles.getPropertyValue('--gold-ink').trim()
     const lineColor = styles.getPropertyValue('--gold').trim() || starColor
     if (starColor === '') {
       return
     }
 
-    const stars = createStars()
+    const stars = createStars(isDark ? STAR_COUNT_DARK : STAR_COUNT_LIGHT, isDark)
+    const constellationAlpha = isDark ? CONSTELLATION_ALPHA_DARK : CONSTELLATION_ALPHA_LIGHT
     const pointer = { x: 0, y: 0, active: false }
     const parallax = { x: 0, y: 0 }
     let width = 1
@@ -127,9 +131,7 @@ export const Starfield = () => {
       canvas.height = Math.round(height * ratio)
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
 
-      if (reduceMotion) {
-        drawStatic()
-      }
+      drawStatic()
     }
 
     const drawStars = (seconds: number, animated: boolean) => {
@@ -165,7 +167,7 @@ export const Starfield = () => {
         return
       }
 
-      context.globalAlpha = CONSTELLATION_ALPHA
+      context.globalAlpha = constellationAlpha
       context.strokeStyle = lineColor
       context.lineWidth = 0.6
       context.beginPath()
@@ -244,8 +246,10 @@ export const Starfield = () => {
       context.clearRect(0, 0, width, height)
       drawStars(now * 0.001, true)
       drawConstellation()
-      spawnShooting(now)
-      drawShooting(delta)
+      if (isDark) {
+        spawnShooting(now)
+        drawShooting(delta)
+      }
 
       rafId = window.requestAnimationFrame(drawFrame)
     }
@@ -316,12 +320,13 @@ export const Starfield = () => {
     <>
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="sw-ground absolute inset-0" />
-        {/* Dark keeps the animated canvas; light never mounts it. */}
-        {isDark ? (
-          <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-        ) : (
-          <div className="sw-grain absolute inset-0" />
+        {!isDark && (
+          <>
+            <div className="sw-grain absolute inset-0" />
+            <div className="sw-astrolabe absolute inset-0" />
+          </>
         )}
+        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       </div>
       {/* Page-wide constellation band: it scrolls with the hero, so its mask can
           fade it out below the hero instead of pinning it to the viewport. The
