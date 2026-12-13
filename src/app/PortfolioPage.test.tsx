@@ -74,10 +74,14 @@ describe('PortfolioPage', () => {
     const dialog = screen.getByRole('dialog', { name: 'Github-Analyzer' })
     expect(within(dialog).getByRole('button', { name: 'Tutup' })).toHaveFocus()
     expect(
-      within(dialog).getByRole('img', { name: 'Halaman analisis Github-Analyzer' }),
+      within(dialog).getByRole('img', {
+        name: 'Ringkasan README dan statistik repositori di Github-Analyzer',
+      }),
     ).toBeInTheDocument()
     expect(
-      within(dialog).getByRole('img', { name: 'Visualisasi graf Github-Analyzer' }),
+      within(dialog).getByRole('img', {
+        name: 'Panel relasi node pada visualisasi graf Github-Analyzer',
+      }),
     ).toBeInTheDocument()
     expect(within(dialog).getByRole('button', { name: 'Gambar berikutnya' })).toBeInTheDocument()
 
@@ -90,7 +94,11 @@ describe('PortfolioPage', () => {
     renderDesign()
 
     fireEvent.click(screen.getByRole('button', { name: 'Lihat detail: Github-Analyzer' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Halaman analisis Github-Analyzer' }))
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Ringkasan README dan statistik repositori di Github-Analyzer',
+      }),
+    )
 
     expect(screen.getByRole('dialog', { name: 'Pratinjau gambar' })).toBeInTheDocument()
 
@@ -111,7 +119,11 @@ describe('PortfolioPage', () => {
     renderDesign()
 
     fireEvent.click(screen.getByRole('button', { name: 'Lihat detail: Github-Analyzer' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Halaman analisis Github-Analyzer' }))
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Ringkasan README dan statistik repositori di Github-Analyzer',
+      }),
+    )
 
     const preview = screen.getByRole('dialog', { name: 'Pratinjau gambar' })
     fireEvent.click(within(preview).getByRole('button', { name: 'Tutup' }))

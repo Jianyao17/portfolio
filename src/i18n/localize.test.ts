@@ -39,9 +39,11 @@ describe('localizeContent', () => {
     expect(experience?.period.end).toBe(portfolio.experiences[0]?.period.end)
     expect(typeof experience?.period.end).toBe('string')
 
-    const projectWithoutMedia = content.projects.find((project) => project.media === undefined)
-    expect(projectWithoutMedia).toBeDefined()
-    expect(projectWithoutMedia?.media).toBeUndefined()
+    const educationWithoutCredential = content.education.find(
+      (item) => item.credential === undefined,
+    )
+    expect(educationWithoutCredential).toBeDefined()
+    expect(educationWithoutCredential?.credential).toBeUndefined()
   })
 
   it('does not mutate the source content', () => {

@@ -1,21 +1,37 @@
+import yppiLogo from '@/assets/logo/yppi.png'
+import untagLogo from '@/assets/logo/untag.png'
+import pedulyLogo from '@/assets/logo/peduly.png'
+import samsungLogo from '@/assets/logo/samsung.png'
+import dicodingLogo from '@/assets/logo/dicoding.jpg'
+import britishLogo from '@/assets/logo/british-council.png'
 import avatarImage from '@/assets/img/profile.png'
-import dicodingAwsCert from '@/assets/img/cert/dicoding-aws-cloud-genai.png'
+
+import samsungCert from '@/assets/img/cert/samsung-sft-2025.png'
 import dicodingBackendCert from '@/assets/img/cert/dicoding-backend-js.png'
+import dicodingAwsCert from '@/assets/img/cert/dicoding-aws-cloud-genai.png'
 import dicodingJsCert from '@/assets/img/cert/dicoding-js-dasar.png'
 import englishScoreCert from '@/assets/img/cert/englishscore-c1.png'
 import pedulyCert from '@/assets/img/cert/peduly-internship.png'
-import samsungCert from '@/assets/img/cert/samsung-sft-2025.png'
-import britishCouncilLogo from '@/assets/logo/british-council.png'
-import dicodingLogo from '@/assets/logo/dicoding.jpg'
-import pedulyLogo from '@/assets/logo/peduly.png'
-import samsungLogo from '@/assets/logo/samsung.png'
-import untagLogo from '@/assets/logo/untag.png'
-import yppiLogo from '@/assets/logo/yppi.png'
-import githubAnalyzerCover from '@/assets/svg/github-analyzer.svg'
-import githubAnalyzerAnalysis from '@/assets/svg/github-analyzer-analysis.svg'
-import githubAnalyzerGraph from '@/assets/svg/github-analyzer-graph.svg'
-import sambaWebuiCover from '@/assets/svg/samba-nice-webui.svg'
-import parkiranCover from '@/assets/svg/parkiran-web.svg'
+
+
+import githubAnalyzerCover from '@/assets/img/project/github-analyzer/graph-1.png'
+import githubAnalyzerOverview from '@/assets/img/project/github-analyzer/overview.png'
+import githubAnalyzerNewAnalysis from '@/assets/img/project/github-analyzer/new-analysis.png'
+import githubAnalyzerGraph from '@/assets/img/project/github-analyzer/graph-2.png'
+import githubAnalyzerSearch from '@/assets/img/project/github-analyzer/search-blur.png'
+
+import sambaWebuiCover from '@/assets/img/project/samba-nice-webui/dashboard.png'
+import sambaWebuiShares from '@/assets/img/project/samba-nice-webui/shares.png'
+import sambaWebuiShareEditor from '@/assets/img/project/samba-nice-webui/share-editor.png'
+import sambaWebuiUsers from '@/assets/img/project/samba-nice-webui/users.png'
+import sambaWebuiHistory from '@/assets/img/project/samba-nice-webui/history.png'
+
+import parkiranCover from '@/assets/img/project/parkiran-web/parkir-masuk.png'
+import parkiranExit from '@/assets/img/project/parkiran-web/parkir-keluar.png'
+import parkiranSpaces from '@/assets/img/project/parkiran-web/ruang-parkir.png'
+import parkiranAdminParking from '@/assets/img/project/parkiran-web/admin-parkiran.png'
+import parkiranAdminSpaces from '@/assets/img/project/parkiran-web/admin-ruang-parkir.png'
+import parkiranAdminUsers from '@/assets/img/project/parkiran-web/admin-user.png'
 
 import type { PortfolioContent } from './types'
 
@@ -64,12 +80,12 @@ export const portfolio: PortfolioContent = {
 
   hero: {
     headline: {
-      id: 'Sistem yang mulus untuk pengguna serta rapi untuk developer.',
-      en: 'Systems that stay smooth for users and clean for developers.',
+      id: 'Merancang sistem yang mulus untuk pengguna serta rapi untuk developer.',
+      en: 'Designing systems that stay smooth for users and clean for developers.',
     },
     intro: {
-      id: 'Perkenalkan saya Arief, seorang software engineer dengan pengalaman membangun aplikasi web end-to-end, dari API dan basis data hingga antarmuka dan alur rilis. Saya terbiasa bekerja dengan clean code, pengujian otomatis, dan desain sistem yang mudah dikembangkan.',
-      en: "Hi! I'm Arief, a software engineer with experience building end-to-end web applications, from APIs and databases to interfaces and release pipelines. I work with clean code, automated testing, and system design that is easy to maintain and extend.",
+      id: 'Perkenalkan saya Arief, seorang software engineer dengan pengalaman membangun aplikasi web end-to-end, dari API dan basis data hingga antarmuka dan alur rilis. Saya terbiasa bekerja dengan clean code, pengujian otomatis, dan mendesain sistem yang mudah dikembangkan.',
+      en: "Hi! I'm Arief, a software engineer with experience building end-to-end web applications, from APIs and databases to interfaces and release pipelines. I work with clean code, automated testing, and designing system that is easy to maintain and extend.",
     },
   },
 
@@ -88,22 +104,22 @@ export const portfolio: PortfolioContent = {
     { id: 'mysql', name: 'MySQL', categoryId: 'data', iconKey: 'mysql' },
     { id: 'redis', name: 'Redis', categoryId: 'data', iconKey: 'redis' },
     { id: 'docker', name: 'Docker', categoryId: 'devops', iconKey: 'docker' },
+    { id: 'bash', name: 'Bash', categoryId: 'devops', iconKey: 'bash' },
+    { id: 'aws', name: 'AWS', categoryId: 'devops', iconKey: 'aws' },
+    { id: 'git', name: 'Git', categoryId: 'tooling', iconKey: 'git' },
+    { id: 'pytest', name: 'pytest', categoryId: 'tooling', iconKey: 'pytest' },
+    { id: 'phpunit', name: 'PHPUnit', categoryId: 'tooling', iconKey: 'phpunit' },
+    { id: 'postman', name: 'Postman', categoryId: 'tooling', iconKey: 'postman' },
     {
       id: 'github-actions',
       name: 'GitHub Actions',
       categoryId: 'devops',
       iconKey: 'github-actions',
     },
-    { id: 'bash', name: 'Bash', categoryId: 'devops', iconKey: 'bash' },
-    { id: 'aws', name: 'AWS', categoryId: 'devops', iconKey: 'aws' },
-    { id: 'git', name: 'Git', categoryId: 'tooling', iconKey: 'git' },
-    { id: 'postman', name: 'Postman', categoryId: 'tooling', iconKey: 'postman' },
-    { id: 'phpunit', name: 'PHPUnit', categoryId: 'tooling', iconKey: 'phpunit' },
-    { id: 'pytest', name: 'pytest', categoryId: 'tooling', iconKey: 'pytest' },
     { id: 'antigravity', name: 'Antigravity', categoryId: 'ai', iconKey: 'antigravity' },
+    { id: 'opencode', name: 'OpenCode', categoryId: 'ai', iconKey: 'opencode' },
     { id: 'chatgpt', name: 'ChatGPT', categoryId: 'ai', iconKey: 'openai' },
     { id: 'claude', name: 'Claude', categoryId: 'ai', iconKey: 'claude' },
-    { id: 'opencode', name: 'OpenCode', categoryId: 'ai', iconKey: 'opencode' },
   ],
 
   skillCategories: [
@@ -275,9 +291,9 @@ export const portfolio: PortfolioContent = {
   ],
 
   projectCategories: [
-    { id: 'fullstack', label: { id: 'Fullstack', en: 'Fullstack' } },
+    { id: 'web-app', label: { id: 'Aplikasi Web', en: 'Web App' } },
     { id: 'backend', label: { id: 'Backend & API', en: 'Backend & API' } },
-    { id: 'devops', label: { id: 'DevOps', en: 'DevOps' } },
+    { id: 'homelab', label: { id: 'Homelab', en: 'Homelab' } },
   ],
 
   projects: [
@@ -292,35 +308,53 @@ export const portfolio: PortfolioContent = {
         id: 'Aplikasi full-stack untuk menganalisis statistik repositori GitHub dan memetakan struktur kode lintas bahasa sebagai graf AST. Backend terdistribusi .NET 10 dan worker asinkron berjalan di atas Redis Streams, dengan progres real-time lewat SSE.',
         en: 'A full-stack app that analyzes GitHub repository statistics and maps cross-language code structure as AST graphs. A distributed .NET 10 backend and async worker run on Redis Streams, with real-time progress over SSE.',
       },
-      categoryIds: ['fullstack', 'backend'],
+      categoryIds: ['web-app', 'backend'],
       skillIds: ['dotnet', 'vue', 'typescript', 'postgresql', 'redis', 'docker'],
       cover: {
         src: githubAnalyzerCover,
         alt: {
-          id: 'Sampul proyek Github-Analyzer',
-          en: 'Github-Analyzer project cover',
+          id: 'Graf kode Github-Analyzer dengan panel sumber UserController',
+          en: 'Github-Analyzer code graph with the UserController source panel',
         },
-        width: 1200,
-        height: 750,
+        width: 1920,
+        height: 953,
       },
       media: [
         {
-          src: githubAnalyzerAnalysis,
+          src: githubAnalyzerOverview,
           alt: {
-            id: 'Halaman analisis Github-Analyzer',
-            en: 'Github-Analyzer analysis screen',
+            id: 'Ringkasan README dan statistik repositori di Github-Analyzer',
+            en: 'README overview and repository statistics in Github-Analyzer',
           },
-          width: 1200,
-          height: 750,
+          width: 1920,
+          height: 953,
+        },
+        {
+          src: githubAnalyzerNewAnalysis,
+          alt: {
+            id: 'Formulir analisis repositori baru di Github-Analyzer',
+            en: 'New repository analysis form in Github-Analyzer',
+          },
+          width: 1920,
+          height: 953,
         },
         {
           src: githubAnalyzerGraph,
           alt: {
-            id: 'Visualisasi graf Github-Analyzer',
-            en: 'Github-Analyzer graph visualization',
+            id: 'Panel relasi node pada visualisasi graf Github-Analyzer',
+            en: 'Node relations panel in the Github-Analyzer graph visualization',
           },
-          width: 1200,
-          height: 750,
+          width: 1920,
+          height: 953,
+        },
+        {
+          src: githubAnalyzerSearch,
+          alt: {
+            id: 'Pencarian node pada graf kode Github-Analyzer',
+            en: 'Node search in the Github-Analyzer code graph',
+          },
+          width: 1920,
+          height: 953,
         },
       ],
       links: [
@@ -341,17 +375,55 @@ export const portfolio: PortfolioContent = {
         id: 'Layanan web Python untuk mengelola Samba share, direktori, serta akun dan grup Linux tanpa menyunting konfigurasi manual. Perubahan divalidasi dengan testparm dan dimuat ulang ke smbd tanpa downtime.',
         en: 'A Python web service for managing Samba shares, directories, and Linux users and groups without editing configuration by hand. Changes are validated with testparm and reloaded into smbd without downtime.',
       },
-      categoryIds: ['devops'],
+      categoryIds: ['homelab'],
       skillIds: ['python', 'docker', 'bash', 'pytest', 'github-actions'],
       cover: {
         src: sambaWebuiCover,
         alt: {
-          id: 'Sampul proyek Samba-Nice-WebUI',
-          en: 'Samba-Nice-WebUI project cover',
+          id: 'Dasbor Samba-Nice-WebUI dengan status daemon dan daftar share',
+          en: 'Samba-Nice-WebUI dashboard with daemon status and share list',
         },
-        width: 1200,
-        height: 750,
+        width: 1920,
+        height: 953,
       },
+      media: [
+        {
+          src: sambaWebuiShares,
+          alt: {
+            id: 'Daftar share Samba beserta hak akses dan pengguna',
+            en: 'Samba share list with access rights and users',
+          },
+          width: 1920,
+          height: 953,
+        },
+        {
+          src: sambaWebuiShareEditor,
+          alt: {
+            id: 'Editor konfigurasi share Samba',
+            en: 'Samba share configuration editor',
+          },
+          width: 1920,
+          height: 953,
+        },
+        {
+          src: sambaWebuiUsers,
+          alt: {
+            id: 'Manajemen pengguna dan grup Linux',
+            en: 'Linux user and group management',
+          },
+          width: 1920,
+          height: 953,
+        },
+        {
+          src: sambaWebuiHistory,
+          alt: {
+            id: 'Riwayat perubahan konfigurasi Samba',
+            en: 'Samba configuration change history',
+          },
+          width: 1920,
+          height: 953,
+        },
+      ],
       links: [
         {
           label: { id: 'Repositori', en: 'Repository' },
@@ -370,17 +442,64 @@ export const portfolio: PortfolioContent = {
         id: 'Aplikasi web untuk mengelola kendaraan, ruang parkir, dan pengguna dengan RBAC yang memisahkan hak akses admin dan pengguna. Status parkir diperbarui real-time lewat Livewire dan logika inti diuji dengan PHPUnit.',
         en: 'A web app for managing vehicles, parking spaces, and users with RBAC separating admin and user access. Parking status updates in real time through Livewire, and core logic is covered by PHPUnit tests.',
       },
-      categoryIds: ['backend', 'fullstack'],
+      categoryIds: ['backend', 'web-app'],
       skillIds: ['php', 'laravel', 'mysql', 'phpunit'],
       cover: {
         src: parkiranCover,
         alt: {
-          id: 'Sampul proyek Parkiran Web',
-          en: 'Parkiran Web project cover',
+          id: 'Halaman input parkir masuk untuk petugas',
+          en: 'Vehicle entry page for parking attendants',
         },
-        width: 1200,
-        height: 750,
+        width: 1920,
+        height: 953,
       },
+      media: [
+        {
+          src: parkiranExit,
+          alt: {
+            id: 'Daftar kendaraan aktif dan tombol keluar',
+            en: 'Active vehicle list with checkout actions',
+          },
+          width: 1920,
+          height: 953,
+        },
+        {
+          src: parkiranSpaces,
+          alt: {
+            id: 'Daftar ruang parkir beserta status keterisian',
+            en: 'Parking space list with occupancy status',
+          },
+          width: 1920,
+          height: 953,
+        },
+        {
+          src: parkiranAdminParking,
+          alt: {
+            id: 'Riwayat parkir kendaraan di panel admin',
+            en: 'Vehicle parking history in the admin panel',
+          },
+          width: 1920,
+          height: 953,
+        },
+        {
+          src: parkiranAdminSpaces,
+          alt: {
+            id: 'Pengelolaan data ruang parkir di panel admin',
+            en: 'Parking space management in the admin panel',
+          },
+          width: 1920,
+          height: 953,
+        },
+        {
+          src: parkiranAdminUsers,
+          alt: {
+            id: 'Pengelolaan pengguna dan hak akses di panel admin',
+            en: 'User and role management in the admin panel',
+          },
+          width: 1920,
+          height: 953,
+        },
+      ],
       links: [
         {
           label: { id: 'Repositori', en: 'Repository' },
@@ -462,7 +581,7 @@ export const portfolio: PortfolioContent = {
       institution: {
         name: 'British Council',
         logo: {
-          src: britishCouncilLogo,
+          src: britishLogo,
           alt: { id: 'Logo British Council', en: 'British Council logo' },
           width: 256,
           height: 256,
