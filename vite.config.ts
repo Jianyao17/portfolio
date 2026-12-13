@@ -19,6 +19,13 @@ const IMAGE_DIRECTIVES = { format: 'webp', quality: '80' }
  */
 const ICON_STYLE: 'colorful' | 'mono' = 'colorful'
 
+/**
+ * Hero project showcase visibility. `show` renders the auto-advancing project
+ * showcase beside the headline; `hide` collapses the hero to a single column.
+ * Surfaced to the app as `__HERO_IMAGE__`.
+ */
+const HERO_IMAGE: 'show' | 'hide' = 'show'
+
 const basePath = normalizeBasePath(process.env.VITE_BASE_PATH)
 const siteUrl = normalizeSiteUrl(process.env.VITE_SITE_URL, basePath)
 
@@ -26,6 +33,7 @@ export default defineConfig({
   base: basePath,
   define: {
     __ICON_STYLE__: JSON.stringify(ICON_STYLE),
+    __HERO_IMAGE__: JSON.stringify(HERO_IMAGE),
   },
   plugins: [
     react(),
