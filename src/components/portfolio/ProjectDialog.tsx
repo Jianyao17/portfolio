@@ -124,7 +124,7 @@ export const ProjectDialog = ({
           </svg>
         </button>
 
-        <div className="relative aspect-[8/5] overflow-hidden">
+        <div className="relative aspect-[2/1] overflow-hidden">
           <ImagePreview
             src={project.cover.src}
             alt={project.cover.alt}
@@ -161,6 +161,7 @@ export const ProjectDialog = ({
                       href={link.href}
                       icon={linkIcon(link.href, link.iconKey)}
                       label={link.label}
+                      showExternalArrow
                     />
                   </li>
                 ))}
@@ -200,7 +201,7 @@ export const ProjectDialog = ({
                       alt={item.alt}
                       width={item.width}
                       height={item.height}
-                      className="aspect-[4/3] w-full rounded-base border border-border object-cover"
+                      className="aspect-[16/9] w-full rounded-base border border-border object-cover"
                     />
                   </figure>
                 ))}
@@ -212,7 +213,7 @@ export const ProjectDialog = ({
                     type="button"
                     onClick={() => scrollMedia(-1)}
                     aria-label={t('projects.previousImage')}
-                    className="absolute top-1/2 left-2 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-fg backdrop-blur transition-colors duration-200 hover:border-accent hover:text-accent"
+                    className="absolute top-1/2 left-2 z-20 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-fg backdrop-blur transition-colors duration-200 hover:border-accent hover:text-accent"
                   >
                     <Arrow direction="left" />
                   </button>
@@ -220,7 +221,7 @@ export const ProjectDialog = ({
                     type="button"
                     onClick={() => scrollMedia(1)}
                     aria-label={t('projects.nextImage')}
-                    className="absolute top-1/2 right-2 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-fg backdrop-blur transition-colors duration-200 hover:border-accent hover:text-accent"
+                    className="absolute top-1/2 right-2 z-20 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/85 text-fg backdrop-blur transition-colors duration-200 hover:border-accent hover:text-accent"
                   >
                     <Arrow direction="right" />
                   </button>
