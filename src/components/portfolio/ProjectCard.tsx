@@ -26,7 +26,7 @@ export const ProjectCard = ({ project, categories, skills, index, onOpen }: Proj
         className="absolute inset-0 z-10 cursor-pointer rounded-[1.25rem]"
       />
 
-      <div className="relative aspect-[8/5] overflow-hidden">
+      <div className="relative aspect-[2/1] overflow-hidden">
         <img
           src={project.cover.src}
           alt={project.cover.alt}
@@ -34,11 +34,6 @@ export const ProjectCard = ({ project, categories, skills, index, onOpen }: Proj
           height={project.cover.height}
           loading="lazy"
           className="h-full w-full object-cover"
-        />
-        <div aria-hidden="true" className="sw-cover-tint pointer-events-none absolute inset-0" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-linear-to-t from-surface/75 via-transparent to-transparent"
         />
       </div>
 
