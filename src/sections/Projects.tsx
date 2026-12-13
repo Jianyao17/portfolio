@@ -5,7 +5,11 @@ import { Container } from '@/components/ui/Container'
 import { LocaleText } from '@/components/ui/LocaleText'
 import { ProjectCard } from '@/components/portfolio/ProjectCard'
 import { ProjectDialog } from '@/components/portfolio/ProjectDialog'
-import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
+import {
+  RevealOnScroll,
+  RevealStaggerItem,
+  RevealStaggerList,
+} from '@/components/ui/RevealOnScroll'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 
 import type { ProjectCategoryId } from '@/content/types'
@@ -63,8 +67,8 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="scroll-mt-24 py-12 sm:py-16">
-      <RevealOnScroll>
-        <Container>
+      <Container>
+        <RevealOnScroll>
           <SectionHeading
             id="projects-title"
             index="04"
@@ -107,32 +111,32 @@ export const Projects = ({ projects, categories, skills }: ProjectsProps) => {
               </div>
             </div>
           ) : null}
+        </RevealOnScroll>
 
-          {visibleProjects.length === 0 ? (
-            <p className="mt-8 text-sm text-muted">
-              <LocaleText text={t('projects.empty')} />
-            </p>
-          ) : (
-            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleProjects.map((project) => {
-                const sourceIndex = projects.findIndex((item) => item.id === project.id) + 1
+        {visibleProjects.length === 0 ? (
+          <p className="mt-8 text-sm text-muted">
+            <LocaleText text={t('projects.empty')} />
+          </p>
+        ) : (
+          <RevealStaggerList className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleProjects.map((project) => {
+              const sourceIndex = projects.findIndex((item) => item.id === project.id) + 1
 
-                return (
-                  <li key={project.id}>
-                    <ProjectCard
-                      project={project}
-                      categories={categories}
-                      skills={skills}
-                      index={sourceIndex}
-                      onOpen={() => openProject(project)}
-                    />
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-        </Container>
-      </RevealOnScroll>
+              return (
+                <RevealStaggerItem key={project.id}>
+                  <ProjectCard
+                    project={project}
+                    categories={categories}
+                    skills={skills}
+                    index={sourceIndex}
+                    onOpen={() => openProject(project)}
+                  />
+                </RevealStaggerItem>
+              )
+            })}
+          </RevealStaggerList>
+        )}
+      </Container>
 
       <AnimatePresence>
         {activeProject ? (

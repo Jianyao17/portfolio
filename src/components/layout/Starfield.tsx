@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 
 import { useTheme } from '@/lib/theme'
 
@@ -82,6 +82,8 @@ export const Starfield = () => {
   const { isDark } = useTheme()
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const reduceMotion = useReducedMotion()
+  const { scrollY } = useScroll()
+  const chartOffsetY = useTransform(scrollY, [0, 700], [0, 48])
 
   useLayoutEffect(() => {
     const canvas = canvasRef.current
@@ -331,12 +333,13 @@ export const Starfield = () => {
       {/* Page-wide constellation band: it scrolls with the hero, so its mask can
           fade it out below the hero instead of pinning it to the viewport. The
           frame clips the part that runs off the right edge (no sideways scroll). */}
-      <div
+      <motion.div
         aria-hidden="true"
+        style={reduceMotion ? undefined : { y: chartOffsetY }}
         className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[46rem] overflow-hidden"
       >
         <div className="sw-chart" />
-      </div>
+      </motion.div>
     </>
   )
 }

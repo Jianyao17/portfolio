@@ -8,7 +8,7 @@ type ScrollToTopButtonProps = {
   readonly className?: string
 }
 
-/** Mobile-only floating control that returns the page to the top. */
+/** Floating control that returns the page to the top once scrolled. */
 export const ScrollToTopButton = ({ className }: ScrollToTopButtonProps) => {
   const { t } = useLocale()
   const reduceMotion = useReducedMotion()

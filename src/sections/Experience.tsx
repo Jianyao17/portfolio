@@ -1,10 +1,14 @@
-import { motion, useReducedMotion, type Variants } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 
 import { Container } from '@/components/ui/Container'
 import { LocaleText } from '@/components/ui/LocaleText'
 import { Disclosure } from '@/components/portfolio/Disclosure'
 import { OrganizationLogo } from '@/components/portfolio/OrganizationLogo'
-import { RevealOnScroll } from '@/components/ui/RevealOnScroll'
+import {
+  RevealOnScroll,
+  RevealStaggerItem,
+  RevealStaggerList,
+} from '@/components/ui/RevealOnScroll'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 
 import { externalLinkProps } from '@/lib/links'
@@ -27,16 +31,6 @@ const KIND_LABEL_KEYS: Record<ExperienceKind, UiStringKey> = {
 
 type ExperienceProps = {
   readonly experiences: LocalizedPortfolioContent['experiences']
-}
-
-const LIST_VARIANTS: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-}
-
-const ITEM_VARIANTS: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
 }
 
 export const Experience = ({ experiences }: ExperienceProps) => {
@@ -66,22 +60,12 @@ export const Experience = ({ experiences }: ExperienceProps) => {
             initial={reduceMotion ? false : { scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
             viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: reduceMotion ? 0 : 0.8, ease: 'easeOut' }}
+            transition={{ duration: reduceMotion ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
           />
 
-          <motion.ol
-            className="relative space-y-8"
-            variants={LIST_VARIANTS}
-            initial={reduceMotion ? false : 'hidden'}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
-          >
+          <RevealStaggerList as="ol" className="relative space-y-8">
             {experiences.map((entry) => (
-              <motion.li
-                key={entry.id}
-                className="relative pl-8"
-                variants={reduceMotion ? undefined : ITEM_VARIANTS}
-              >
+              <RevealStaggerItem key={entry.id} className="relative pl-8">
                 <span
                   aria-hidden="true"
                   className="sw-bg-gold absolute top-7 left-[1px] h-3.5 w-3.5 rotate-45 rounded-[2px] ring-4 ring-bg"
@@ -154,9 +138,9 @@ export const Experience = ({ experiences }: ExperienceProps) => {
                     />
                   </div>
                 </article>
-              </motion.li>
+              </RevealStaggerItem>
             ))}
-          </motion.ol>
+          </RevealStaggerList>
         </div>
       </Container>
     </section>

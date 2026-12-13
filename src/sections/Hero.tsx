@@ -49,8 +49,8 @@ export const Hero = ({ profile, hero }: HeroProps) => {
               <span aria-hidden="true" className="sw-bg-gold h-1.5 w-1.5 rotate-45" />
               <LocaleText text={formatPlace(profile.location)} />
             </p>
-            <h1 className="mt-5 max-w-[19ch] font-serif text-4xl leading-[1.06] font-semibold tracking-tight text-fg sm:text-5xl lg:text-6xl">
-              <LocaleText text={hero.headline} />
+            <h1 className="mt-5 flex font-serif text-4xl leading-[1.06] font-semibold tracking-tight text-fg sm:text-5xl lg:text-6xl">
+              <LocaleText text={hero.headline} className="flex-1" />
             </h1>
           </motion.div>
 
@@ -58,9 +58,9 @@ export const Hero = ({ profile, hero }: HeroProps) => {
             initial={reduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration, ease: 'easeOut', delay: reduceMotion ? 0 : 0.08 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-muted"
+            className="mt-6 flex text-base leading-relaxed text-muted"
           >
-            <LocaleText text={hero.intro} />
+            <LocaleText text={hero.intro} className="flex-1" />
           </motion.p>
 
           <motion.div

@@ -1,3 +1,5 @@
+import { motion, useScroll } from 'motion/react'
+
 import { cn } from '@/lib/cn'
 import { setLocaleWaveOrigin } from '@/lib/locale-ripple'
 
@@ -17,6 +19,7 @@ const LOCALE_LABEL_KEYS: Record<Locale, UiStringKey> = {
 
 export const Navbar = () => {
   const { content, locale, setLocale, t } = useLocale()
+  const { scrollYProgress } = useScroll()
 
   const links = [
     { href: '#experience', label: t('experience.title') },
@@ -32,6 +35,11 @@ export const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-bg">
+      <motion.span
+        aria-hidden="true"
+        style={{ scaleX: scrollYProgress }}
+        className="sw-bg-gold pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left opacity-75"
+      />
       <Container className="grid grid-cols-[1fr_auto] items-center gap-x-1 px-4 py-3 sm:gap-x-4 sm:px-8 md:grid-cols-[1fr_auto_1fr]">
         <a
           href="#main-content"
@@ -71,7 +79,7 @@ export const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-2 justify-self-end">
-          <ScrollToTopButton className="max-sm:fixed max-sm:right-4 max-sm:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] max-sm:z-40 sm:hidden" />
+          <ScrollToTopButton className="fixed right-4 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] z-40 sm:right-6 sm:bottom-6 sm:h-11 sm:w-11 sm:[&_svg]:h-5 sm:[&_svg]:w-5" />
 
           <ThemeToggle className="max-sm:fixed max-sm:right-4 max-sm:bottom-[max(1rem,env(safe-area-inset-bottom))] max-sm:z-40 max-sm:h-14 max-sm:w-14 max-sm:rounded-full max-sm:border-border max-sm:bg-surface max-sm:shadow-lg sm:h-9 sm:w-9 sm:rounded-full sm:bg-surface max-sm:[&_svg]:h-7 max-sm:[&_svg]:w-7" />
 
