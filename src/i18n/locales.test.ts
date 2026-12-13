@@ -28,9 +28,9 @@ describe('locale resolution', () => {
 
   it('falls back to the persisted locale, then the default', () => {
     window.history.replaceState(null, '', '/')
-    expect(resolveInitialLocale()).toBe('id')
-
-    window.localStorage.setItem(LOCALE_STORAGE_KEY, 'en')
     expect(resolveInitialLocale()).toBe('en')
+
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, 'id')
+    expect(resolveInitialLocale()).toBe('id')
   })
 })

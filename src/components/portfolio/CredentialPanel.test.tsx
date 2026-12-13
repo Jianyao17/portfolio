@@ -37,7 +37,7 @@ describe('CredentialPanel', () => {
 
     fireEvent.click(cover)
 
-    const dialog = screen.getByRole('dialog', { name: 'Pratinjau gambar' })
+    const dialog = screen.getByRole('dialog', { name: 'Image preview' })
     expect(within(dialog).getByRole('img', { name: 'Sertifikat kompetensi' })).toBeInTheDocument()
 
     fireEvent.keyDown(document, { key: 'Escape' })
@@ -50,7 +50,7 @@ describe('CredentialPanel', () => {
     renderPanel()
 
     expect(screen.getByText('BNSP-2026-001')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Verifikasi sertifikat' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Verify certificate' })).toHaveAttribute(
       'href',
       'https://example.com/verify/bnsp-2026-001',
     )
