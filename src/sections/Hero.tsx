@@ -1,5 +1,5 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 
 import { Container } from '@/components/ui/Container'
 import { LocaleText } from '@/components/ui/LocaleText'
@@ -25,6 +25,8 @@ type HeroShowcaseProps = {
 
 const HeroShowcase = ({ projects, reduceMotion }: HeroShowcaseProps) => {
   const { t } = useLocale()
+  const showcaseRef = useRef<HTMLElement | null>(null)
+  const isInView = useInView(showcaseRef, { amount: 0.1 })
   const [activeIndex, setActiveIndex] = useState(0)
   const [paused, setPaused] = useState(false)
 
@@ -33,19 +35,20 @@ const HeroShowcase = ({ projects, reduceMotion }: HeroShowcaseProps) => {
   const currentProject = projects[safeIndex]
 
   useEffect(() => {
-    if (projectCount <= 1 || paused || reduceMotion) return
+    if (projectCount <= 1 || paused || reduceMotion || !isInView) return
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % projectCount)
     }, SLIDE_INTERVAL_MS)
 
     return () => window.clearInterval(timer)
-  }, [projectCount, paused, reduceMotion])
+  }, [projectCount, paused, reduceMotion, isInView])
 
   if (!currentProject) return null
 
   return (
     <motion.figure
+      ref={showcaseRef}
       initial={reduceMotion ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.45, ease: 'easeOut', delay: reduceMotion ? 0 : 0.04 }}
@@ -56,7 +59,7 @@ const HeroShowcase = ({ projects, reduceMotion }: HeroShowcaseProps) => {
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      <div className="group relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-2xl border border-border/25 bg-surface/20 backdrop-blur-xs lg:aspect-auto lg:min-h-0">
+      <div className="group relative aspect-[4/3] w-full flex-1 overflow-hidden rounded-2xl border border-border/25 bg-surface/35 lg:aspect-auto lg:min-h-0">
         <a
           href="#projects"
           aria-label={`${currentProject.title} — ${t('hero.viewProjects')}`}
@@ -81,7 +84,7 @@ const HeroShowcase = ({ projects, reduceMotion }: HeroShowcaseProps) => {
                   src={currentProject.cover.src}
                   alt=""
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full scale-105 rounded-xl object-cover opacity-30 blur-2xl"
+                  className="pointer-events-none absolute inset-0 h-full w-full scale-105 rounded-xl object-cover opacity-30 blur-xl will-change-transform"
                 />
                 <img
                   src={currentProject.cover.src}

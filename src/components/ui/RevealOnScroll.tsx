@@ -9,12 +9,11 @@ const LIST_VARIANTS: Variants = {
 }
 
 const ITEM_VARIANTS: Variants = {
-  hidden: { opacity: 0, y: 16, scale: 0.985 },
+  hidden: { opacity: 0, y: 14 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
-    transition: { duration: 0.45, ease: REVEAL_EASE },
+    transition: { duration: 0.42, ease: REVEAL_EASE },
   },
 }
 

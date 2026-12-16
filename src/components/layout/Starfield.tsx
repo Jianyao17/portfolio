@@ -42,6 +42,8 @@ const DRIFT_JITTER = 0.22
 /** Deepest stars shift at most this far with the pointer. */
 const PARALLAX_MAX = 11
 const PARALLAX_EASE = 0.06
+/** 30fps is indistinguishable for slow-drifting stars and halves GPU work during scroll. */
+const FRAME_INTERVAL_MS = 1000 / 30
 
 const wrapUnit = (value: number) => ((value % 1) + 1) % 1
 
@@ -128,7 +130,7 @@ export const Starfield = () => {
       const rect = canvas.getBoundingClientRect()
       width = Math.max(rect.width, 1)
       height = Math.max(rect.height, 1)
-      const ratio = Math.min(window.devicePixelRatio || 1, 2)
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
       canvas.width = Math.round(width * ratio)
       canvas.height = Math.round(height * ratio)
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
@@ -241,6 +243,12 @@ export const Starfield = () => {
     }
 
     const drawFrame = (now: number) => {
+      rafId = window.requestAnimationFrame(drawFrame)
+
+      if (lastTime !== 0 && now - lastTime < FRAME_INTERVAL_MS) {
+        return
+      }
+
       const delta = lastTime === 0 ? 16 : Math.min(now - lastTime, 64)
       lastTime = now
 
@@ -252,8 +260,6 @@ export const Starfield = () => {
         spawnShooting(now)
         drawShooting(delta)
       }
-
-      rafId = window.requestAnimationFrame(drawFrame)
     }
 
     const start = () => {
@@ -320,7 +326,10 @@ export const Starfield = () => {
 
   return (
     <>
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden will-change-transform contain-strict"
+      >
         <div className="sw-ground absolute inset-0" />
         {!isDark && (
           <>
